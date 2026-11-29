@@ -50,6 +50,7 @@ spec:
             - {name: GAMEMODE, value: survival}
             - {name: DIFFICULTY, value: normal}
             - {name: ALLOW_CHEATS, value: "false"}
+            - {name: WHITE_LIST}   # empty, like the other servers: no allowlist (online-mode still needs an Xbox login)
             - {name: MAX_PLAYERS, value: "20"}
             - {name: VIEW_DISTANCE, value: "10"}
             - {name: TICK_DISTANCE, value: "4"}

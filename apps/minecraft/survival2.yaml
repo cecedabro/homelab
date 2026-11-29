@@ -48,7 +48,7 @@ spec:
             - {name: VERSION, value: LATEST}
             - {name: SERVER_NAME, value: Cedrics Survival 2}
             - {name: GAMEMODE, value: survival}
-            - {name: DIFFICULTY, value: normal}
+            - {name: DIFFICULTY, value: easy}
             - {name: ALLOW_CHEATS, value: "false"}
             - {name: WHITE_LIST}   # empty, like the other servers: no allowlist (online-mode still needs an Xbox login)
             - {name: MAX_PLAYERS, value: "20"}

@@ -1,0 +1,128 @@
+# Second survival world ("Cedrics Survival 2"). Same recipe as the first two servers (NetherNet, see
+# service-nethernet.yaml) but a plain Deployment instead of the Helm chart, so the TCP probes below are
+# part of the manifest and survive a redeploy. LAN only for now: 192.168.50.115, TCP 19132 + UDP 32000-32019.
+# After the FIRST start /data/server.properties must get two lines (done by hand, they live on the volume):
+#   transport=nethernet
+#   server-udp-ports=192.168.50.115:32000-32019:32000-32019
+# Undo: remove `- minecraft/survival2.yaml` from apps/kustomization.yaml and delete these objects
+# (`kubectl -n minecraft delete deploy,svc,pvc -l app=minecraft-survival2`; the PVC holds the world).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: minecraft-survival2-datadir
+  namespace: minecraft
+  labels: {app: minecraft-survival2}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minecraft-survival2
+  namespace: minecraft
+  labels: {app: minecraft-survival2}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: minecraft-survival2}
+  template:
+    metadata:
+      labels: {app: minecraft-survival2}
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k3s-worker-01
+      containers:
+        - name: minecraft
+          image: itzg/minecraft-bedrock-server:latest@sha256:705d414670f9524c8258c86c5fa4873a0faf8fe0fbe99e75c2a0f2432bbed0e8
+          imagePullPolicy: IfNotPresent
+          stdin: true
+          tty: true
+          env:
+            - {name: EULA, value: "true"}
+            - {name: VERSION, value: LATEST}
+            - {name: SERVER_NAME, value: Cedrics Survival 2}
+            - {name: GAMEMODE, value: survival}
+            - {name: DIFFICULTY, value: normal}
+            - {name: ALLOW_CHEATS, value: "false"}
+            - {name: MAX_PLAYERS, value: "20"}
+            - {name: VIEW_DISTANCE, value: "10"}
+            - {name: TICK_DISTANCE, value: "4"}
+            - {name: PLAYER_IDLE_TIMEOUT, value: "30"}
+            - {name: MAX_THREADS, value: "8"}
+            - {name: LEVEL_TYPE, value: DEFAULT}
+            - {name: LEVEL_NAME, value: level}
+            - {name: DEFAULT_PLAYER_PERMISSION_LEVEL, value: member}
+            - {name: TEXTUREPACK_REQUIRED, value: "false"}
+            - {name: ONLINE_MODE, value: "true"}
+            - {name: EMIT_SERVER_TELEMETRY, value: "false"}
+            - {name: ENABLE_LAN_VISIBILITY, value: "false"}
+            - {name: SERVER_PORT, value: "19132"}
+          ports:
+            - {name: signaling, containerPort: 19132, protocol: TCP}
+          livenessProbe:
+            tcpSocket: {port: 19132}
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            failureThreshold: 6
+          readinessProbe:
+            tcpSocket: {port: 19132}
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {cpu: "2", memory: 2Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - {name: datadir, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: datadir
+          persistentVolumeClaim:
+            claimName: minecraft-survival2-datadir
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: minecraft-survival2-nethernet
+  namespace: minecraft
+  labels: {app: minecraft-survival2}
+  annotations:
+    metallb.io/loadBalancerIPs: "192.168.50.115"
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Cluster
+  selector: {app: minecraft-survival2}
+  ports:
+    - {name: signaling, port: 19132, targetPort: 19132, protocol: TCP}
+    - {name: udp-32000, port: 32000, targetPort: 32000, protocol: UDP}
+    - {name: udp-32001, port: 32001, targetPort: 32001, protocol: UDP}
+    - {name: udp-32002, port: 32002, targetPort: 32002, protocol: UDP}
+    - {name: udp-32003, port: 32003, targetPort: 32003, protocol: UDP}
+    - {name: udp-32004, port: 32004, targetPort: 32004, protocol: UDP}
+    - {name: udp-32005, port: 32005, targetPort: 32005, protocol: UDP}
+    - {name: udp-32006, port: 32006, targetPort: 32006, protocol: UDP}
+    - {name: udp-32007, port: 32007, targetPort: 32007, protocol: UDP}
+    - {name: udp-32008, port: 32008, targetPort: 32008, protocol: UDP}
+    - {name: udp-32009, port: 32009, targetPort: 32009, protocol: UDP}
+    - {name: udp-32010, port: 32010, targetPort: 32010, protocol: UDP}
+    - {name: udp-32011, port: 32011, targetPort: 32011, protocol: UDP}
+    - {name: udp-32012, port: 32012, targetPort: 32012, protocol: UDP}
+    - {name: udp-32013, port: 32013, targetPort: 32013, protocol: UDP}
+    - {name: udp-32014, port: 32014, targetPort: 32014, protocol: UDP}
+    - {name: udp-32015, port: 32015, targetPort: 32015, protocol: UDP}
+    - {name: udp-32016, port: 32016, targetPort: 32016, protocol: UDP}
+    - {name: udp-32017, port: 32017, targetPort: 32017, protocol: UDP}
+    - {name: udp-32018, port: 32018, targetPort: 32018, protocol: UDP}
+    - {name: udp-32019, port: 32019, targetPort: 32019, protocol: UDP}

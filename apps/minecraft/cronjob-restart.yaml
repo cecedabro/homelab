@@ -50,4 +50,5 @@ spec:
                 - |
                   kubectl rollout restart deployment/minecraft-bedrock-minecraft-bedrock -n minecraft
                   kubectl rollout restart deployment/minecraft-creative-minecraft-bedrock -n minecraft
+                  kubectl rollout restart deployment/minecraft-survival2 -n minecraft
           restartPolicy: Never

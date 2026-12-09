@@ -205,3 +205,7 @@ bottom of `apps/minecraft/values.yaml`.
 | ntfy topic (alerts) | OpenBao `monitoring/ntfy` |
 | k3s backup passphrase | OpenBao `kube-system/k3s-backup` (+ password manager) |
 | B2 key + crypt password (off-site) | OpenBao `backup/b2` (+ password manager: needed to restore if the cluster is gone) |
+
+## When something breaks
+Write it up as an incident file (`docs/incidents/README.md`): symptom, evidence, cause, fix, a
+"Next time" quick check. Check that folder first, the problem may have happened before.

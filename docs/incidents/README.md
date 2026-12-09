@@ -1,0 +1,33 @@
+# Incidents and fixes
+
+Every bug, outage or odd behaviour that gets investigated or fixed gets one file here, so the next
+time it happens (it usually does) we start from what worked instead of from zero.
+
+**Rule: no fix is finished until its incident file exists.** Whoever fixes it (Cédric or Claude) writes it
+in the same session, and commits it together with any manifest change.
+
+## How to write one
+1. Copy `TEMPLATE.md` to `docs/incidents/YYYY-MM-DD-short-slug.md` (date = day it was noticed).
+2. Fill in every heading. Short and concrete beats complete: exact commands, exact log lines, numbers.
+   Write "unknown" instead of guessing. Never paste secrets, tokens or passwords.
+3. Add one line to the index below (newest first) and set `Status`.
+4. If the fix changed the cluster (manifest, config, restart procedure), also add a row with undo steps
+   to `docs/changes-YYYY-MM.md` as usual and link the two.
+5. If it can recur, put the quick check + fix in the file's "Next time" section. That section is what
+   gets read first.
+6. A recurring problem is the same file, not a new one: add a dated line under "Recurrences".
+
+## Rules for the investigation itself
+- Check this folder (and `git log --grep`) for earlier cases before starting; say so if there are none.
+- Gather evidence before restarting anything (logs, counters, status), then restart. A restart wipes
+  the evidence.
+- Restart pods of Flux-managed plain manifests with `kubectl -n <ns> delete pod -l app=<name>`, not
+  `rollout restart` (Flux strips the annotation and restarts the pod a second time; see operations.md).
+- Do not claim a root cause you did not show. "Fixed by restart, cause unknown" is a valid result.
+
+## Index (newest first)
+| Date | Incident | Status |
+|---|---|---|
+| 2026-12-09 | [qBittorrent: no traffic until the pod is restarted](2026-12-09-qbittorrent-no-traffic.md) | Mitigated (restart); cause open |
+| 2026-10-13 | Minecraft Bedrock 1.26.52 switched to NetherNet, players could not connect (no file; see `docs/changes-2026-10.md` "Minecraft" and `apps/minecraft/service-nethernet.yaml`) | Fixed |
+| 2026-07/08 | qBittorrent + gluetun with ProtonVPN kept failing (commits `7f240d3`, `d9cbaf5`, `f4e17eb`, `9e860da`); fixed by switching to Mullvad (`d4f3390`) | Fixed |

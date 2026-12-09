@@ -28,6 +28,16 @@ Before the restart (12:30-12:40):
   gluetun problems (commits `7f240d3`, `d9cbaf5`, `f4e17eb`, `9e860da`), solved by moving to Mullvad
   (`d4f3390`). No recorded case of "stalls until restart" on Mullvad.
 
+### Follow-up the same day (seeding looked dead after the restart)
+- The 30 old torrents were all restored with their files present. Their saved `last_upload` times are
+  6-7 Dec, so uploading worked until about then and stopped around the stall.
+- 12:49: tun0 about 3 kB/s down, 9 kB/s up, only 6-9 TCP peer connections for 30 torrents. Several torrents
+  have leechers (e.g. GoT S02 60, Hacksaw Ridge 27), so upload should ramp up as trackers are re-announced.
+- Mullvad has no inbound port forwarding: we only upload to peers we connect to ourselves, so seeding is
+  slow and bursty by design. A well-seeded new torrent (The Dark Knight 4K) downloaded at about 4.4 MB/s,
+  so the outbound path works.
+- qBittorrent's per-torrent state (Seeding/Stalled/Error/Missing files) could not be read without its login.
+
 ## Cause
 Unknown. Hypotheses, none proven: (1) the pod's long-lived WireGuard/NAT state goes stale after weeks
 (Mullvad offers no inbound port forwarding, so peers can only be reached outbound); (2) qBittorrent's

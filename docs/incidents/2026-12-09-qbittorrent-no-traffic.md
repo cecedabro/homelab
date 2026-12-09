@@ -61,6 +61,11 @@ After the second (Flux-triggered) restart `tun0` received about 4.4 MB/s while t
 3. Fix: `kubectl --context homelab -n media delete pod -l app=qbittorrent`, wait for 2/2 Ready, re-run step 1.
 
 ## Prevention / follow-ups
+- Done 2026-12-09 (Cédric agreed): qBittorrent network interface set to `tun0` and "reannounce when IP or
+  port changed" enabled (hypothesis 2: a socket bound to a stale VPN address would otherwise go silent).
+  Logged in `docs/changes-2026-10.md`. If the stall comes back with these set, hypothesis 2 is out.
+- Haps Crime Doesn't Pay itself is a thin swarm (all 6 indexer results have 3-9 seeders, 4 indexers enabled
+  and healthy in Prowlarr); with no inbound port, thin swarms often never connect. Not a cluster fault.
 - Proposed: a Prometheus alert on `tun0` receive rate staying near 0 for 30 min while Radarr/Sonarr have a queue.
 - Proposed: a gluetun-side healthcheck that tests real traffic, or a weekly pod restart (like Minecraft's Monday job).
 - Proposed: next time it happens, capture the gluetun log and qBittorrent log lines from the minutes

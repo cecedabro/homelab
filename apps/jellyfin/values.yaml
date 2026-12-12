@@ -71,6 +71,12 @@ volumes:
   - name: nas
     persistentVolumeClaim:
       claimName: nfs-media
+  # Transcode chunks are throwaway: keep them on the node's local disk instead of the 3-way
+  # replicated Longhorn cache volume (which filled up to 100% during long 4K streams, 2026-12).
+  # Jellyfin's TranscodingTempPath (encoding.xml on the config volume) points here.
+  - name: transcode
+    emptyDir:
+      sizeLimit: 10Gi
 
 volumeMounts:
   - name: nas
@@ -79,3 +85,5 @@ volumeMounts:
   - name: nas
     mountPath: /media/tv
     subPath: tv
+  - name: transcode
+    mountPath: /transcode

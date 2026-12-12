@@ -28,6 +28,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Status |
 |---|---|---|
+| 2026-12-12 | [Jellyfin cache volume fills to 100% during long 4K streams](2026-12-12-jellyfin-cache-pvc-full.md) | Fixed (to be confirmed) |
 | 2026-12-12 | [Minecraft: two servers crash-loop after restart (server-udp-ports)](2026-12-12-minecraft-udp-ports-crashloop.md) | Fixed |
 | 2026-12-09 | [qBittorrent: no traffic until the pod is restarted](2026-12-09-qbittorrent-no-traffic.md) | Mitigated (restart); cause open |
 | 2026-10-13 | Minecraft Bedrock 1.26.52 switched to NetherNet, players could not connect (no file; see `docs/changes-2026-10.md` "Minecraft" and `apps/minecraft/service-nethernet.yaml`) | Fixed |

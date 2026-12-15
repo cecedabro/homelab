@@ -37,7 +37,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: ruilingen
-          image: ghcr.io/cecedabro/ruilingen-portaal:dev-20261215205831-6cd36bd # {"$imagepolicy": "flux-system:ruilingen-test"}
+          image: ghcr.io/cecedabro/ruilingen-portaal:dev-20261215211617-44170b0 # {"$imagepolicy": "flux-system:ruilingen-test"}
           ports:
             - name: http
               containerPort: 8000

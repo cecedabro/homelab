@@ -13,7 +13,7 @@ spec:
   # Two pods, replaced one at a time: no downtime on a deploy or a node drain. Each runs
   # `alembic upgrade head` at start (an advisory lock lets one migrate at a time), so every
   # migration must also work for the release that is still running (docs/architecture.md).
-  replicas: 0 # TEMPORARY: SQLite -> Postgres move in progress, then back to 2
+  replicas: 2
   strategy:
     type: RollingUpdate
     rollingUpdate:

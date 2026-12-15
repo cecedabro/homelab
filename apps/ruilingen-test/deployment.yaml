@@ -13,7 +13,7 @@ spec:
   # Two pods, replaced one at a time: no downtime on a deploy or a node drain. Each runs
   # `alembic upgrade head` at start (an advisory lock lets one migrate at a time), so every
   # migration must also work for the release that is still running (docs/architecture.md).
-  replicas: 0   # TEMPORARY: SQLite -> Postgres move in progress, then back to 2
+  replicas: 0 # TEMPORARY: SQLite -> Postgres move in progress, then back to 2
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -37,7 +37,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: ruilingen
-          image: ghcr.io/cecedabro/ruilingen-portaal:dev-20261215201216-0f030ad # {"$imagepolicy": "flux-system:ruilingen-test"}
+          image: ghcr.io/cecedabro/ruilingen-portaal:dev-20261215204240-edc1b65 # {"$imagepolicy": "flux-system:ruilingen-test"}
           ports:
             - name: http
               containerPort: 8000
@@ -52,7 +52,7 @@ spec:
               value: none
           envFrom:
             - secretRef:
-                name: ruilingen-test-app  # SESSION_SECRET, PLANNING_EMAIL, DATABASE_URL
+                name: ruilingen-test-app # SESSION_SECRET, PLANNING_EMAIL, DATABASE_URL
           volumeMounts:
             - name: tmp
               mountPath: /tmp

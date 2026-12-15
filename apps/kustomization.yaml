@@ -15,6 +15,7 @@ resources:
   - nextcloud/externalsecret.yaml
   - qbittorrent/externalsecret.yaml
   - ruilingen/externalsecret.yaml
+  - ruilingen-test/externalsecret.yaml
   - backup-offsite/externalsecret.yaml
   - prometheus/externalsecret-ntfy.yaml
   - traefik/externalsecret-basic-auth-monitoring.yaml
@@ -45,6 +46,9 @@ resources:
   - open-webui/namespace.yaml
   - ruilingen/pvc.yaml
   - ruilingen/deployment.yaml
+  - ruilingen-test/namespace.yaml
+  - ruilingen-test/pvc.yaml
+  - ruilingen-test/deployment.yaml
   # load balancer IPs
   - metallb/address-pool.yaml
   # storage jobs
@@ -61,6 +65,7 @@ resources:
   - network-policies/portainer.yaml
   - network-policies/portfolio.yaml
   - network-policies/ruilingen.yaml
+  - network-policies/ruilingen-test.yaml
   - network-policies/open-webui.yaml
   - hva/networkpolicy-portfolio-db.yaml
   - openbao/networkpolicy.yaml

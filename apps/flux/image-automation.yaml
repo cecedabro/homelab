@@ -164,3 +164,17 @@ spec:
     extract: '$ver'
   policy:
     semver: {range: ">=0.1.0"}
+---
+# Test copy of ruilingen (https://test.ruilingen.app): follows EVERY main build
+# (tag main-<YYYYMMDDHHmmss>-<sha>), unlike the production policy above that only follows releases.
+# Reuses the ImageRepository "ruilingen". Marker lives in apps/ruilingen-test/deployment.yaml.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata: {name: ruilingen-test, namespace: flux-system}
+spec:
+  imageRepositoryRef: {name: ruilingen}
+  filterTags:
+    pattern: '^main-(?P<ts>[0-9]{14})-[a-f0-9]+$'
+    extract: '$ts'
+  policy:
+    numerical: {order: asc}

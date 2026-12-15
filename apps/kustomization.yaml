@@ -16,6 +16,7 @@ resources:
   - qbittorrent/externalsecret.yaml
   - ruilingen/externalsecret.yaml
   - ruilingen-test/externalsecret.yaml
+  - ruilingen-test/externalsecret-db.yaml
   - backup-offsite/externalsecret.yaml
   - prometheus/externalsecret-ntfy.yaml
   - traefik/externalsecret-basic-auth-monitoring.yaml
@@ -49,6 +50,7 @@ resources:
   - ruilingen-test/namespace.yaml
   - ruilingen-test/pvc.yaml
   - ruilingen-test/deployment.yaml
+  - ruilingen-test/postgres.yaml
   # load balancer IPs
   - metallb/address-pool.yaml
   # storage jobs

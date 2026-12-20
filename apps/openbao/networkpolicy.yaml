@@ -36,6 +36,7 @@ spec:
         - ipBlock: {cidr: 10.42.1.0/32}   # k3s-worker-01
         - ipBlock: {cidr: 10.42.2.0/32}   # k3s-worker-02
         - ipBlock: {cidr: 10.42.3.0/32}   # k3s-worker-03
+        - ipBlock: {cidr: 10.42.6.0/32}   # k3s-worker-04
         - ipBlock: {cidr: 10.42.4.0/32}   # k3s-gpu-01
         - ipBlock: {cidr: 10.42.5.0/32}   # k3s-uwv-01
         - ipBlock: {cidr: 10.42.7.0/32}   # k3s-uwv-02

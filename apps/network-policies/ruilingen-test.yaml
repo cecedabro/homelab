@@ -54,6 +54,10 @@ spec:
     - ipBlock:
         cidr: 10.42.3.1/32
     - ipBlock:
+        cidr: 10.42.6.0/32
+    - ipBlock:
+        cidr: 10.42.6.1/32
+    - ipBlock:
         cidr: 10.42.4.0/32
     - ipBlock:
         cidr: 10.42.4.1/32

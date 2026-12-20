@@ -52,6 +52,8 @@ spec:
               command: ["sh", "-ec"]
               args:
                 - |
+                  # a fresh pod needs a few seconds before the NetworkPolicy lets it in
+                  n=0; until pg_isready -q || [ $n -ge 12 ]; do n=$((n+1)); sleep 5; done
                   mkdir -p /dumps/hourly /dumps/daily
                   d=$(date -u +%Y%m%d); h=$(date -u +%H)
                   f=/dumps/hourly/ruilingen-$d-$h.dump

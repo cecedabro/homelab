@@ -69,6 +69,11 @@ rescheduling pods. `kubectl` doesn't work on worker nodes (no kubeconfig there).
 
 ## Adding a node
 1. Install k3s agent (or server, see the HA plan in architecture.md).
+   Worker join (run on the new node; token is on cp-01 in `/var/lib/rancher/k3s/server/node-token`):
+   ```bash
+   curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.35.5+k3s1 K3S_URL=https://192.168.50.10:6443 K3S_TOKEN=<token> sh -
+   ```
+   Needs `open-iscsi nfs-common` installed first.
 2. **Blacklist Longhorn devices for multipath** (Ubuntu ships multipathd):
    ```bash
    printf 'blacklist {\n    devnode "^sd[a-z0-9]+"\n}\n' | sudo tee -a /etc/multipath.conf

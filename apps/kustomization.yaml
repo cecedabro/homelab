@@ -15,6 +15,7 @@ resources:
   - nextcloud/externalsecret.yaml
   - qbittorrent/externalsecret.yaml
   - ruilingen/externalsecret.yaml
+  - ruilingen/externalsecret-db.yaml
   - ruilingen-test/externalsecret.yaml
   - ruilingen-test/externalsecret-db.yaml
   - backup-offsite/externalsecret.yaml
@@ -47,6 +48,8 @@ resources:
   - open-webui/namespace.yaml
   - ruilingen/pvc.yaml
   - ruilingen/deployment.yaml
+  - ruilingen/postgres.yaml
+  - ruilingen/db-backup.yaml
   - ruilingen-test/namespace.yaml
   - ruilingen-test/pvc.yaml
   - ruilingen-test/deployment.yaml

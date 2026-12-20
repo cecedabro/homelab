@@ -1,0 +1,90 @@
+# Hourly pg_dump of the Ruilingen database (custom format, restore with pg_restore).
+# Files live on PVC ruilingen-db-dumps (Longhorn default group: also in the nightly Longhorn backup
+# to the NAS and the B2 copy):
+#   /dumps/hourly/ruilingen-YYYYmmdd-HH.dump   last 72 kept
+#   /dumps/daily/ruilingen-YYYYmmdd.dump       the 03:xx run, last 14 kept
+# Pod label ruilingen-db-client=true lets it through the db-ingress NetworkPolicy.
+# Restore: start a pod with that label that mounts the PVC, then
+#   pg_restore --clean --if-exists -h ruilingen-db -U <user> -d <db> /dumps/hourly/<file>
+# Undo: kubectl -n ruilingen delete cronjob ruilingen-db-dump (the PVC keeps the files).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ruilingen-db-dumps
+  namespace: ruilingen
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ruilingen-db-dump
+  namespace: ruilingen
+spec:
+  schedule: "7 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            ruilingen-db-client: "true"
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            runAsGroup: 999
+            fsGroup: 999
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: dump
+              image: postgres:16.15
+              command: ["sh", "-ec"]
+              args:
+                - |
+                  mkdir -p /dumps/hourly /dumps/daily
+                  d=$(date -u +%Y%m%d); h=$(date -u +%H)
+                  f=/dumps/hourly/ruilingen-$d-$h.dump
+                  pg_dump -Fc -f "$f.tmp"
+                  pg_restore --list "$f.tmp" >/dev/null   # refuse to keep a broken dump
+                  mv "$f.tmp" "$f"
+                  if [ "$h" = "03" ]; then cp "$f" /dumps/daily/ruilingen-$d.dump; fi
+                  ls -1t /dumps/hourly | tail -n +73 | while read x; do rm -f "/dumps/hourly/$x"; done
+                  ls -1t /dumps/daily | tail -n +15 | while read x; do rm -f "/dumps/daily/$x"; done
+                  find /dumps -name '*.tmp' -mmin +60 -delete
+                  ls -l "$f"
+              env:
+                - {name: PGHOST, value: ruilingen-db}
+                - name: PGUSER
+                  valueFrom: {secretKeyRef: {name: ruilingen-db, key: POSTGRES_USER}}
+                - name: PGDATABASE
+                  valueFrom: {secretKeyRef: {name: ruilingen-db, key: POSTGRES_DB}}
+                - name: PGPASSWORD
+                  valueFrom: {secretKeyRef: {name: ruilingen-db, key: POSTGRES_PASSWORD}}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              resources:
+                requests: {cpu: 10m, memory: 64Mi}
+                limits: {memory: 256Mi}
+              volumeMounts:
+                - {name: dumps, mountPath: /dumps}
+                - {name: tmp, mountPath: /tmp}
+          volumes:
+            - name: dumps
+              persistentVolumeClaim:
+                claimName: ruilingen-db-dumps
+            - name: tmp
+              emptyDir: {}

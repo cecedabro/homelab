@@ -8,6 +8,7 @@
 | [changes/README.md](changes/README.md) | change log with undo steps, one file per month; [INDEX.md](changes/INDEX.md) by category, [TIMELINE.md](TIMELINE.md) by date |
 | [monitoring-plan.md](monitoring-plan.md) | monitoring plan (monitoring session) |
 | [music-stack-plan.md](music-stack-plan.md) | Lidarr/Navidrome plan (music-stack session) |
+| [scopeo-plan.md](scopeo-plan.md) | Scopeo: invite-only request portal (plan, nothing built) |
 | [z400-power-management.md](z400-power-management.md) | power settings of the HP Z400 GPU node |
 | [maintenance/README.md](maintenance/README.md) | full-shutdown/move runbook of 2026-12-11 |
 | [open-followups.md](open-followups.md) | open projects and long-lived facts mirrored from the memory notes |

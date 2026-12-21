@@ -1,6 +1,6 @@
 # Repo restructure plan: make the repo easy for agents (and you) to work in
 
-Status: **plan only, nothing changed** (written 2026-12-21). Nothing in this plan moves a file that Flux
+Status: see "Status per phase" at the end of this file (written 2026-12-21). Nothing in this plan moves a file that Flux
 applies until its own step says so, and no step changes the running cluster.
 
 ## Goal
@@ -231,3 +231,14 @@ Recommended additions (owner to accept or strike):
 Agents may do without asking, but must log (change row plus undo steps): manifest changes in git that Flux
 applies for non-protected apps, restarts of non-protected pods with the documented command, scratch-copy
 rehearsals, and read-only investigation.
+
+## 12. Status per phase (updated 2026-12-21)
+
+| Phase | Status | Commit / note |
+|---|---|---|
+| 1 truth and entry point | done | `802d662` (README, AGENTS.md, CLAUDE.md rule block, docs/README.md) |
+| 2 docs by task | done | `1366825` (change log split by month with INDEX and TIMELINE, runbooks, architecture split; old files kept as stubs/indexes) |
+| 3 per-app READMEs and ADRs | done | `414d771` (every `apps/` folder has a README, five decisions) |
+| 4 tooling and CI | done | `1d06c35` (`scripts/check.sh`, GitHub Actions green, PR template, `scripts.cli` and `.DS_Store` removed) |
+| 6 keep it true | done | docs-health runbook, `docs/open-followups.md` |
+| 5 folder consolidation | not started | needs a quiet checkout, before/after `kubectl kustomize` render must be identical |

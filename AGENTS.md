@@ -24,7 +24,9 @@ docs linked below; load only the one you need.
 | Task runbooks (unseal, restart, add app/node, restore) | [docs/operations.md](docs/operations.md) |
 | Past bugs and fixes | [docs/incidents/README.md](docs/incidents/README.md) |
 | History of cluster changes with undo steps | `docs/changes/` (index: `docs/changes/INDEX.md`, by date: `docs/TIMELINE.md`) |
-| One app | `apps/<name>/README.md` |
+| One app | `apps/<name>/README.md` (template `apps/README-TEMPLATE.md`) |
+| Runbooks, decisions, open follow-ups | `docs/runbooks/`, `docs/decisions/`, `docs/open-followups.md` |
+| Monthly docs check | `docs/runbooks/docs-health.md` |
 
 ## Areas and owners
 Sessions share one checkout. Stay in your area; ask the main infrastructure chat for anything shared.

@@ -8,7 +8,7 @@
 3. Compare the stack and services lists with `kubectl get ns` and `apps/kustomization.yaml`.
 4. Every app folder has a README that still matches reality (restart command, storage, secrets).
 5. Move finished plans to `docs/plans/done/`; keep the status line of each plan current.
-6. Check the Claude memory folder for facts that only live there and copy useful ones into docs.
+6. Check the Claude memory folder for facts that only live there and copy useful ones into `docs/open-followups.md`.
 
 ## Verify
 `scripts/check.sh` is green; the date in README.md ("Last checked") is updated.

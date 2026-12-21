@@ -71,11 +71,18 @@ spec:
           envFrom:
             - secretRef:
                 name: woodshed-app
+            - secretRef:
+                name: woodshed-music
+                optional: true
           env: &env
             - name: APP_ENV
               value: production
             - name: MEDIA_DIR
               value: /data/media
+            - name: NAVIDROME_URL
+              value: http://navidrome.media.svc.cluster.local:4533
+            - name: LIDARR_URL
+              value: http://lidarr.media.svc.cluster.local:8686
           securityContext: *restricted
           resources:
             requests: {cpu: 25m, memory: 128Mi}
@@ -92,6 +99,9 @@ spec:
           envFrom:
             - secretRef:
                 name: woodshed-app
+            - secretRef:
+                name: woodshed-music
+                optional: true
           env: *env
           livenessProbe:
             httpGet: {path: /healthz, port: http}

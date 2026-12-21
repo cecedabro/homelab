@@ -7,6 +7,7 @@ labels:
 resources:
   - namespace.yaml
   - postgres.yaml
+  - externalsecret-music.yaml
   - app.yaml
   - networkpolicy.yaml
   - ingress.yaml

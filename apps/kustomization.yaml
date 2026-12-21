@@ -13,9 +13,9 @@ resources:
   - prometheus/gpu-exporter.yaml
   - prometheus/smart-exporter.yaml
   - hva/externalsecret-portfolio-db.yaml
-  - jellyfin/externalsecret-api.yaml
+  - media/jellyfin/externalsecret-api.yaml
   - nextcloud/externalsecret.yaml
-  - qbittorrent/externalsecret.yaml
+  - media/qbittorrent/externalsecret.yaml
   - ruilingen/externalsecret.yaml
   - ruilingen/externalsecret-db.yaml
   - ruilingen-test/externalsecret.yaml
@@ -31,17 +31,17 @@ resources:
   - platform/traefik/ingresses.yaml
   # workloads not managed by Helm
   - platform/cloudflare/deployment.yaml
-  - flaresolverr/deployment.yaml
-  - bazarr/deployment.yaml
-  - lidarr/deployment.yaml
-  - navidrome/deployment.yaml
+  - media/flaresolverr/deployment.yaml
+  - media/bazarr/deployment.yaml
+  - media/lidarr/deployment.yaml
+  - media/navidrome/deployment.yaml
   - ai-agent
   - scrum-agent
   - woodshed
   - dewdrop
   - weatherstation
   - searxng
-  - qbittorrent/deployment.yaml
+  - media/qbittorrent/deployment.yaml
   - platform/k3s-backup/cronjob.yaml
   - platform/system-upgrade
   - platform/backup-offsite/cronjob.yaml
@@ -101,15 +101,15 @@ configMapGenerator:
   - {name: descheduler-values, namespace: flux-system, files: [values.yaml=platform/descheduler/values.yaml]}
   - {name: external-secrets-values, namespace: flux-system, files: [values.yaml=platform/external-secrets/values.yaml]}
   - {name: cert-manager-values, namespace: flux-system, files: [values.yaml=platform/cert-manager/values.yaml]}
-  - {name: radarr-values, namespace: flux-system, files: [values.yaml=radarr/values.yaml]}
-  - {name: sonarr-values, namespace: flux-system, files: [values.yaml=sonarr/values.yaml]}
-  - {name: readarr-values, namespace: flux-system, files: [values.yaml=readarr/values.yaml]}
-  - {name: prowlarr-values, namespace: flux-system, files: [values.yaml=prowlarr/values.yaml]}
-  - {name: jellyfin-values, namespace: flux-system, files: [values.yaml=jellyfin/values.yaml]}
+  - {name: radarr-values, namespace: flux-system, files: [values.yaml=media/radarr/values.yaml]}
+  - {name: sonarr-values, namespace: flux-system, files: [values.yaml=media/sonarr/values.yaml]}
+  - {name: readarr-values, namespace: flux-system, files: [values.yaml=media/readarr/values.yaml]}
+  - {name: prowlarr-values, namespace: flux-system, files: [values.yaml=media/prowlarr/values.yaml]}
+  - {name: jellyfin-values, namespace: flux-system, files: [values.yaml=media/jellyfin/values.yaml]}
   - {name: nextcloud-values, namespace: flux-system, files: [values.yaml=nextcloud/values.yaml]}
   - {name: portainer-values, namespace: flux-system, files: [values.yaml=platform/portainer/values.yaml]}
   - {name: openbao-values, namespace: flux-system, files: [values.yaml=platform/openbao/values.yaml]}
   - {name: metallb-values, namespace: flux-system, files: [values.yaml=platform/metallb/values.yaml]}
   - {name: longhorn-values, namespace: flux-system, files: [values.yaml=platform/longhorn/values.yaml]}
   - {name: open-webui-values, namespace: flux-system, files: [values.yaml=open-webui/values.yaml]}
-  - {name: seerr-values, namespace: flux-system, files: [values.yaml=seerr/values.yaml]}
+  - {name: seerr-values, namespace: flux-system, files: [values.yaml=media/seerr/values.yaml]}

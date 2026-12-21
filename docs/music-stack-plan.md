@@ -56,9 +56,9 @@ Navidrome rescans.
 **Phase 1: core**
 1. `/media/music` on the NFS volume, same filesystem as `/media/downloads` (hardlinks). NAS folder and permissions:
    main chat.
-2. `apps/lidarr/` (Flux, same pattern as Sonarr). Quality profile: FLAC first, MP3 320 as fallback, upgrade until FLAC.
+2. `apps/media/lidarr/` (Flux, same pattern as Sonarr). Quality profile: FLAC first, MP3 320 as fallback, upgrade until FLAC.
 3. Prowlarr: add Lidarr as application; qBittorrent category `music-lidarr`.
-4. `apps/navidrome/` (small PVC for its DB, music mounted read-only).
+4. `apps/media/navidrome/` (small PVC for its DB, music mounted read-only).
 5. Hostname + login for Navidrome (Traefik/Cloudflare/Access): hand to the main chat.
 6. Test with one album; incident/change-log entries.
 

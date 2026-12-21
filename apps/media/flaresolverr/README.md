@@ -4,7 +4,7 @@
 Solves Cloudflare challenges for Prowlarr indexers. Internal only.
 
 ## Owner area
-media. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+media. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `deployment.yaml`, image pinned by digest.
@@ -28,7 +28,7 @@ None.
 Prowlarr uses it (LB 192.168.50.109).
 
 ## Known gotchas and incidents
-Pinned to v3.5.2 on purpose. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Pinned to v3.5.2 on purpose. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 `kubectl -n media get pods -l app=flaresolverr`; Prowlarr indexer test passes.

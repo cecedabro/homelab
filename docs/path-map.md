@@ -22,3 +22,16 @@ incident files and some comments inside manifests and values files still say the
 | `apps/portainer/` | `apps/platform/portainer/` | 2026-12-21 |
 | `apps/system-upgrade/` | `apps/platform/system-upgrade/` | 2026-12-21 |
 | `apps/traefik/` | `apps/platform/traefik/` | 2026-12-21 |
+| `apps/bazarr/` | `apps/media/bazarr/` | 2026-12-21 |
+| `apps/flaresolverr/` | `apps/media/flaresolverr/` | 2026-12-21 |
+| `apps/jellyfin/` | `apps/media/jellyfin/` | 2026-12-21 |
+| `apps/lidarr/` | `apps/media/lidarr/` | 2026-12-21 |
+| `apps/navidrome/` | `apps/media/navidrome/` | 2026-12-21 |
+| `apps/prowlarr/` | `apps/media/prowlarr/` | 2026-12-21 |
+| `apps/qbittorrent/` | `apps/media/qbittorrent/` | 2026-12-21 |
+| `apps/radarr/` | `apps/media/radarr/` | 2026-12-21 |
+| `apps/readarr/` | `apps/media/readarr/` | 2026-12-21 |
+| `apps/seerr/` | `apps/media/seerr/` | 2026-12-21 |
+| `apps/sonarr/` | `apps/media/sonarr/` | 2026-12-21 |
+| `apps/nfs-media/` | `apps/media/nfs-media/` | 2026-12-21 |
+| `apps/media-shared/` | `apps/media/media-shared/` | 2026-12-21 |

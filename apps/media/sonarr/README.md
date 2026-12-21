@@ -4,7 +4,7 @@
 TV manager, https://sonarr.home.cedricschippers.dev.
 
 ## Owner area
-media. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+media. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here.
@@ -28,7 +28,7 @@ None in git.
 Prowlarr, qBittorrent (LB .111), Jellyfin, Seerr, Bazarr.
 
 ## Known gotchas and incidents
-UID 1000 for hardlinks. [incident 2026-12-16](../../docs/incidents/2026-12-16-torrents-stalled-no-seeders.md). Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+UID 1000 for hardlinks. [incident 2026-12-16](../../../docs/incidents/2026-12-16-torrents-stalled-no-seeders.md). Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 UI loads; queue and imports work.

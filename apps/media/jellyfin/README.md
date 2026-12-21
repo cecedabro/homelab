@@ -4,7 +4,7 @@
 Media server, https://jellyfin.home.cedricschippers.dev and public jellyfin.cedricschippers.dev via the tunnel.
 
 ## Owner area
-media. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+media. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret-api.yaml`, `pvc-recover.yaml` (one-off, not applied).
@@ -28,7 +28,7 @@ OpenBao `media/jellyfin` -> `jellyfin-api` (Radarr/Sonarr scans).
 NAS NFS, GPU node, Radarr/Sonarr.
 
 ## Known gotchas and incidents
-Runs as UID 1000. See [incident 2026-12-12](../../docs/incidents/2026-12-12-jellyfin-cache-pvc-full.md). Jellyfin is the one public app: pinned placement needs the owner's yes. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Runs as UID 1000. See [incident 2026-12-12](../../../docs/incidents/2026-12-12-jellyfin-cache-pvc-full.md). Jellyfin is the one public app: pinned placement needs the owner's yes. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 Play a file; `kubectl -n media exec deploy/jellyfin -- du -sh /transcode`.

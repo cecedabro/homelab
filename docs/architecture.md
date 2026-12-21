@@ -27,7 +27,7 @@ undo them) see [changes/](changes/README.md).
 
  Internal names:  https://<app>.home.cedricschippers.dev  ──►  Traefik 192.168.50.100
  Remote (you):    Tailscale on the nodes (subnet routing)
- Minecraft:       phone ─► mom's Fritz!Box ─► Pi 2 relay ─(Tailscale)─► NodePort  (see apps/minecraft)
+ Minecraft:       phone ─► mom's Fritz!Box ─► Pi 2 relay ─(Tailscale)─► NodePort  (see apps/projects/minecraft)
 ```
 
 All nodes run Ubuntu 24.04 and k3s v1.35. `k3s-gpu-01` is tainted `dedicated=gpu`: only pods that tolerate it

@@ -12,9 +12,9 @@ resources:
   - grafana/externalsecret.yaml
   - prometheus/gpu-exporter.yaml
   - prometheus/smart-exporter.yaml
-  - hva/externalsecret-portfolio-db.yaml
+  - projects/hva/externalsecret-portfolio-db.yaml
   - media/jellyfin/externalsecret-api.yaml
-  - nextcloud/externalsecret.yaml
+  - projects/nextcloud/externalsecret.yaml
   - media/qbittorrent/externalsecret.yaml
   - ruilingen/externalsecret.yaml
   - ruilingen/externalsecret-db.yaml
@@ -35,21 +35,21 @@ resources:
   - media/bazarr/deployment.yaml
   - media/lidarr/deployment.yaml
   - media/navidrome/deployment.yaml
-  - ai-agent
-  - scrum-agent
-  - woodshed
-  - dewdrop
-  - weatherstation
-  - searxng
+  - projects/ai-agent
+  - projects/scrum-agent
+  - projects/woodshed
+  - projects/dewdrop
+  - projects/weatherstation
+  - projects/searxng
   - media/qbittorrent/deployment.yaml
   - platform/k3s-backup/cronjob.yaml
   - platform/system-upgrade
   - platform/backup-offsite/cronjob.yaml
-  - minecraft/cronjob-restart.yaml
-  - minecraft/service-nethernet.yaml
-  - minecraft/survival2.yaml
+  - projects/minecraft/cronjob-restart.yaml
+  - projects/minecraft/service-nethernet.yaml
+  - projects/minecraft/survival2.yaml
   - ruilingen/namespace.yaml
-  - open-webui/namespace.yaml
+  - projects/open-webui/namespace.yaml
   - ruilingen/pvc.yaml
   - ruilingen/deployment.yaml
   - ruilingen/postgres.yaml
@@ -76,7 +76,7 @@ resources:
   - platform/network-policies/ruilingen.yaml
   - platform/network-policies/ruilingen-test.yaml
   - platform/network-policies/open-webui.yaml
-  - hva/networkpolicy-portfolio-db.yaml
+  - projects/hva/networkpolicy-portfolio-db.yaml
   - platform/openbao/networkpolicy.yaml
   # Flux HelmReleases (+ their chart sources)
   - platform/flux/helm-repositories.yaml
@@ -106,10 +106,10 @@ configMapGenerator:
   - {name: readarr-values, namespace: flux-system, files: [values.yaml=media/readarr/values.yaml]}
   - {name: prowlarr-values, namespace: flux-system, files: [values.yaml=media/prowlarr/values.yaml]}
   - {name: jellyfin-values, namespace: flux-system, files: [values.yaml=media/jellyfin/values.yaml]}
-  - {name: nextcloud-values, namespace: flux-system, files: [values.yaml=nextcloud/values.yaml]}
+  - {name: nextcloud-values, namespace: flux-system, files: [values.yaml=projects/nextcloud/values.yaml]}
   - {name: portainer-values, namespace: flux-system, files: [values.yaml=platform/portainer/values.yaml]}
   - {name: openbao-values, namespace: flux-system, files: [values.yaml=platform/openbao/values.yaml]}
   - {name: metallb-values, namespace: flux-system, files: [values.yaml=platform/metallb/values.yaml]}
   - {name: longhorn-values, namespace: flux-system, files: [values.yaml=platform/longhorn/values.yaml]}
-  - {name: open-webui-values, namespace: flux-system, files: [values.yaml=open-webui/values.yaml]}
+  - {name: open-webui-values, namespace: flux-system, files: [values.yaml=projects/open-webui/values.yaml]}
   - {name: seerr-values, namespace: flux-system, files: [values.yaml=media/seerr/values.yaml]}

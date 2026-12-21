@@ -34,7 +34,7 @@ Network: ASUS RT-AX82U + 8-port gigabit switch. Remote access: Tailscale. The ol
 ## Services
 Media (Jellyfin, Sonarr, Radarr, Prowlarr, Readarr, Bazarr, Seerr, qBittorrent behind a Mullvad VPN, FlareSolverr),
 music (Lidarr, Navidrome), Nextcloud, Grafana/Prometheus, Homepage, OpenBao, Portainer, Open WebUI, local AI agent,
-the portfolio site, two Minecraft Bedrock servers (see `apps/minecraft/minecraft-bedrock-relay.md`), Ruilingen
+the portfolio site, two Minecraft Bedrock servers (see `apps/projects/minecraft/minecraft-bedrock-relay.md`), Ruilingen
 (`ruilingen`, `ruilingen-test`), weatherstation/dewdrop/woodshed/scrum-agent/searxng.
 
 ## Repo layout

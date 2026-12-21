@@ -8,7 +8,7 @@
 
 The Bedrock chart's probes are patched by hand (NetherNet transport). **Don't** run
 `helm upgrade` on the minecraft releases without re-applying the patch, see the note at the
-bottom of `apps/minecraft/values.yaml`.
+bottom of `apps/projects/minecraft/values.yaml`.
 
 ## Verify
 

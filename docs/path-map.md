@@ -35,3 +35,13 @@ incident files and some comments inside manifests and values files still say the
 | `apps/sonarr/` | `apps/media/sonarr/` | 2026-12-21 |
 | `apps/nfs-media/` | `apps/media/nfs-media/` | 2026-12-21 |
 | `apps/media-shared/` | `apps/media/media-shared/` | 2026-12-21 |
+| `apps/ai-agent/` | `apps/projects/ai-agent/` | 2026-12-21 |
+| `apps/dewdrop/` | `apps/projects/dewdrop/` | 2026-12-21 |
+| `apps/scrum-agent/` | `apps/projects/scrum-agent/` | 2026-12-21 |
+| `apps/searxng/` | `apps/projects/searxng/` | 2026-12-21 |
+| `apps/weatherstation/` | `apps/projects/weatherstation/` | 2026-12-21 |
+| `apps/woodshed/` | `apps/projects/woodshed/` | 2026-12-21 |
+| `apps/open-webui/` | `apps/projects/open-webui/` | 2026-12-21 |
+| `apps/hva/` | `apps/projects/hva/` | 2026-12-21 |
+| `apps/nextcloud/` | `apps/projects/nextcloud/` | 2026-12-21 |
+| `apps/minecraft/` | `apps/projects/minecraft/` | 2026-12-21 |

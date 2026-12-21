@@ -34,8 +34,8 @@ Main infrastructure chat (cluster, Flux, storage, network, secrets, docs structu
 Sonarr, Radarr, Prowlarr, Readarr, Bazarr, Seerr, qBittorrent); music-stack (Lidarr, Navidrome); monitoring
 (Prometheus, Grafana, Alertmanager, Homepage alerts, `docs/monitoring-plan.md`); hardware (nodes, disks, NAS);
 Ruilingen peer (own repo `cecedabro/ruilingen-portaal`, `apps/ruilingen*`; owner approval needed, see rules);
-weatherstation and local AI agent peers (own repos; `apps/weatherstation`, `apps/ai-agent`, `apps/dewdrop`,
-`apps/woodshed`, `apps/scrum-agent`, `apps/searxng`).
+weatherstation and local AI agent peers (own repos; `apps/projects/weatherstation`, `apps/projects/ai-agent`, `apps/projects/dewdrop`,
+`apps/projects/woodshed`, `apps/projects/scrum-agent`, `apps/projects/searxng`).
 
 ## How to make a change
 1. `git pull --rebase --autostash`, read the app README and `docs/incidents/` for earlier cases.

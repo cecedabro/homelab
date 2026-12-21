@@ -4,7 +4,7 @@
 School team Scrum bot (repo `cecedabro/scrum-agent`): app, worker, 10-minute tick CronJob, Postgres.
 
 ## Owner area
-agents (peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+agents (peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomization folder with `app.yaml`, `worker.yaml`, `tick.yaml`, `postgres.yaml`, `externalsecret.yaml`, `networkpolicy.yaml`. Image via Flux image automation.
@@ -28,7 +28,7 @@ OpenBao via `externalsecret.yaml`; extra tokens by hand (not in git).
 GitHub, ghcr.io.
 
 ## Known gotchas and incidents
-Image v1.0.0 mix-up recorded in the change log (2026-11-15). Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Image v1.0.0 mix-up recorded in the change log (2026-11-15). Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 `kubectl -n scrum-agent get pods,cronjob`.

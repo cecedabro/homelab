@@ -4,7 +4,7 @@
 Guitar practice app, https://guitar.home.cedricschippers.dev (repo `cecedabro/woodshed`).
 
 ## Owner area
-agents (peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+agents (peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomization folder: `app.yaml`, `ingress.yaml`, `postgres.yaml`, `networkpolicy.yaml`. Image via Flux image automation.
@@ -28,7 +28,7 @@ Via the folder's manifests; check `app.yaml`.
 GitHub image.
 
 ## Known gotchas and incidents
-Own repo; other session owns code. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Own repo; other session owns code. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 UI loads.

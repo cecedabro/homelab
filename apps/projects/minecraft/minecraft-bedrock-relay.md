@@ -310,7 +310,7 @@ cd ~/homelab
 # 1. Apply updated values
 helm upgrade minecraft-bedrock itzg/minecraft-bedrock \
   --namespace minecraft \
-  -f apps/minecraft/values.yaml
+  -f apps/projects/minecraft/values.yaml
 
 # 2. Remove broken probes (must run after every helm upgrade)
 kubectl patch deployment minecraft-bedrock-minecraft-bedrock -n minecraft --type='json' -p='[
@@ -322,7 +322,7 @@ kubectl patch deployment minecraft-bedrock-minecraft-bedrock -n minecraft --type
 kubectl get pods -n minecraft -w
 ```
 
-This is also saved as `apps/minecraft/upgrade.sh`.
+This is also saved as `apps/projects/minecraft/upgrade.sh`.
 
 ### Scale up / down
 

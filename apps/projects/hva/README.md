@@ -4,7 +4,7 @@
 Portfolio site database secret and NetworkPolicy; the app is deployed from the portfolio repo.
 
 ## Owner area
-main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Only `externalsecret-portfolio-db.yaml` and `networkpolicy-portfolio-db.yaml` live here.
@@ -28,7 +28,7 @@ Portfolio repo deployment; see its docs.
 Cloudflare tunnel for the public site.
 
 ## Known gotchas and incidents
-Public site: changes to exposure need the owner's yes. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Public site: changes to exposure need the owner's yes. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 https://cedricschippers.dev answers.

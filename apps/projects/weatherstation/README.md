@@ -4,7 +4,7 @@
 Garden/weather app, https://weatherstation.home.cedricschippers.dev (repo `cecedabro/weatherstation`).
 
 ## Owner area
-agents (weatherstation peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+agents (weatherstation peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomization folder: `app.yaml`, `ingress.yaml`, `postgres.yaml`, `networkpolicy.yaml`. Image via Flux image automation.
@@ -28,7 +28,7 @@ Via Secrets in the folder's manifests/OpenBao; check `app.yaml`.
 GitHub image, ntfy maybe.
 
 ## Known gotchas and incidents
-Package on ghcr.io must be public. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Package on ghcr.io must be public. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 UI loads.

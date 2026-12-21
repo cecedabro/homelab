@@ -33,7 +33,7 @@ Sessions share one checkout. Stay in your area; ask the main infrastructure chat
 Main infrastructure chat (cluster, Flux, storage, network, secrets, docs structure); media-stack (`apps/media/` Jellyfin,
 Sonarr, Radarr, Prowlarr, Readarr, Bazarr, Seerr, qBittorrent); music-stack (Lidarr, Navidrome); monitoring
 (Prometheus, Grafana, Alertmanager, Homepage alerts, `docs/monitoring-plan.md`); hardware (nodes, disks, NAS);
-Ruilingen peer (own repo `cecedabro/ruilingen-portaal`, `apps/ruilingen/prod*`; owner approval needed, see rules);
+Ruilingen peer (own repo `cecedabro/ruilingen-portaal`, `apps/ruilingen/`; owner approval needed, see rules);
 weatherstation and local AI agent peers (own repos; `apps/projects/weatherstation`, `apps/projects/ai-agent`, `apps/projects/dewdrop`,
 `apps/projects/woodshed`, `apps/projects/scrum-agent`, `apps/projects/searxng`).
 

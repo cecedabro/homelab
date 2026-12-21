@@ -84,6 +84,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | Music: album covers and Led Zeppelin | [changes-2026-12.md](changes-2026-12.md#2026-12-21-17) |
 | 2026-12-21 | Seerr Guest account (2026-12-21, Cédric said do both) | [changes-2026-12.md](changes-2026-12.md#2026-12-21-23) |
 | 2026-12-21 | Seerr user Nassaukade (id 4) given auto-approve (2026-12-21, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-21-24) |
+| 2026-12-21 | Bazarr: Dutch subtitles for all movies | [changes-2026-12.md](changes-2026-12.md#2026-12-21-25) |
 
 ## [incident]
 

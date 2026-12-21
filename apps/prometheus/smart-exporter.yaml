@@ -41,13 +41,14 @@ spec:
         - name: smart-exporter
           image: quay.io/prometheuscommunity/smartctl-exporter:v0.15.0
           # Longhorn volumes show up on every node as /dev/sdX "VIRTUAL-DISK IET" iSCSI devices, which have no SMART:
-          # only real disks (any other vendor, and NVMe) are passed to the exporter.
+          # only real disks (any other vendor, and NVMe, but not empty card-reader slots) are passed to the exporter.
           command: ["/bin/sh", "-c"]
           args:
             - |
               set --
               for d in /sys/block/sd* /sys/block/nvme*; do
                 [ -e "$d" ] || continue
+                [ "$(cat $d/size 2>/dev/null)" = 0 ] && continue   # empty card-reader slot
                 case "$(cat $d/device/vendor 2>/dev/null)" in *IET*) continue;; esac
                 set -- "$@" --smartctl.device=/dev/$(basename $d)
               done

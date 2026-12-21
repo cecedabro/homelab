@@ -174,3 +174,60 @@ Each phase is one commit (or a few small ones). Phases 1 to 3 touch only documen
 4. CI on GitHub (needs Actions enabled) or only a local `scripts/check.sh`?
 5. Which actions always need your yes (the list in section 5 is a draft: add or remove items)?
 6. Should the weatherstation and AI-agent repos get the same treatment later?
+
+---
+
+## 10. Owner decisions (2026-12-21) and what they change
+
+1. **All phases, including phase 5 (folder consolidation).** Order: 1, 2, 3, 4, then 5 last. Phase 5 only starts
+   when no other session has uncommitted edits in the checkout, and not while a peer (Ruilingen) is mid-release.
+   Safety rule for phase 5: `kustomize build apps/` (and `clusters/homelab`) is rendered **before and after** every
+   move and the output must be identical; Flux objects are identified by kind/name/namespace, not by file path,
+   so a pure file move that renders identically changes nothing in the cluster. Move one app group per commit,
+   `git mv` only, check `kubectl -n flux-system get kustomization,helmrelease` after Flux syncs. Correction to
+   section 6: the duplicate-object risk only exists if a move changes an object's name or namespace, which this
+   phase forbids; the real risks are ConfigMap generators and `valuesFrom` paths, which the before/after render
+   catches.
+2. **Both `AGENTS.md` and `CLAUDE.md`.** `AGENTS.md` is the full agent guide; `CLAUDE.md` keeps the hard rules
+   (copied, short) and says "read AGENTS.md first". A CI check fails if the hard-rule block differs between them.
+3. **Monthly change logs with a permanent complete record.** New months go to `docs/changes/changes-YYYY-MM.md`.
+   Nothing is deleted or shortened: `changes-2026-10.md` is split into real months by entry date (October, and
+   the November and December entries it holds), keeping every row and undo step, with the old file name left as
+   a stub that links to the month files so old links work. Add `docs/changes/INDEX.md`, an appendix generated
+   from a category tag on each row (`[app-new]`, `[app-change]`, `[incident]`, `[node]`, `[storage]`,
+   `[network]`, `[secret]`, `[monitoring]`, `[backup]`, `[ruilingen]`, `[docs]`): one table per category listing
+   date, one-line summary, month file and anchor. `scripts/changes-index.sh` rebuilds it, and CI fails when it is
+   stale. Incidents get the same kind of appendix in `docs/incidents/README.md` (already indexed; add category
+   and month). A top-level `docs/TIMELINE.md` lists everything (changes and incidents) by date.
+4. **CI both ways.** `scripts/check.sh` runs locally and in GitHub Actions with identical checks.
+5. **Owner's must-ask list** (becomes a section in `AGENTS.md` and `CLAUDE.md`), see section 11.
+6. **Weatherstation and AI-agent repos: later.**
+
+## 11. Actions that always need the owner's yes (owner's list plus recommendations)
+
+Owner's list:
+- Deleting pods that matter, volumes (PVCs, PVs, Longhorn volumes), backups, namespaces, or whole apps.
+- Removing or changing special rights: RBAC roles and bindings, ServiceAccount permissions, privileged or
+  hostPath/hostNetwork pods, pinned node placement, and pinned versions or image policies.
+- Anything that interacts with Ruilingen: its deployments, database, secrets, image policy, scaling, and network
+  policies. Other people use it. Exception: read-only checks (logs, status, `/healthz`).
+- Anything that makes torrent traffic leave without the VPN: qBittorrent or any new torrent client, VPN sidecar
+  or gluetun config, `tun0` binding, network policies on the `media` namespace for those pods.
+
+Recommended additions (owner to accept or strike):
+- OpenBao: unseal keys, root token, policies, and any new or changed secret path; never print secret values.
+- Cloudflare tunnel, Access policies, public hostnames, DNS, the router, Tailscale and anything exposed to the
+  internet.
+- Node actions: drain, reboot, remove, replace, or changing control-plane count or the k3s datastore.
+- Flux: setting `prune: true`, suspending Flux for longer than a debugging session, changing sources or the
+  bootstrap folder.
+- Git: force push, history rewrite, merging someone else's PR, changing branch protection.
+- Backups and restore: changing schedules or targets, restoring over a live volume, running a restore on the
+  live database (restore drills run on scratch copies and need no ask).
+- Data-touching jobs: migrations, bulk imports or renames on the NAS (`/mnt/media-storage`).
+- Spending money or creating accounts or tokens at outside services, and sending anything to outside services.
+- Changing any agent permission or safety settings.
+
+Agents may do without asking, but must log (change row plus undo steps): manifest changes in git that Flux
+applies for non-protected apps, restarts of non-protected pods with the documented command, scratch-copy
+rehearsals, and read-only investigation.

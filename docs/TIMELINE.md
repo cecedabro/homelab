@@ -27,6 +27,8 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-21 | change [monitoring] | Monitoring Phase 5, backups and the monitoring stack itself | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-20) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 4a, uptime and apps | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-21) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 4b, Jellyfin streams | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-22) |
+| 2026-12-21 | change [app-change] | Seerr Guest account (2026-12-21, Cédric said do both) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-23) |
+| 2026-12-21 | incident | Seerr: requests from the Guest account never download | [incidents/2026-12-21-seerr-guest-requests-pending.md](incidents/2026-12-21-seerr-guest-requests-pending.md) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-1) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A verified | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-2) |
 | 2026-12-20 | change [ruilingen] | Ruilingen move rehearsal on a copy of the real data | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-3) |

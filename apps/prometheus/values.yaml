@@ -209,6 +209,63 @@ extraScrapeConfigs: |
         regex: longhorn-backend;manager
         action: keep
 
+  - job_name: probe-public
+    metrics_path: /probe
+    params: {module: [http_up]}
+    scrape_interval: 30s
+    static_configs:
+      - targets:
+          - https://ruilingen.app/
+          - https://test.ruilingen.app/
+          - https://dewdrop.cedricschippers.dev/
+          - https://jellyfin.cedricschippers.dev/
+          - https://hva-portfolio.cedricschippers.dev/
+        labels: {kind: public}
+    relabel_configs:
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [__param_target], target_label: instance}
+      - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
+  - job_name: probe-internal
+    metrics_path: /probe
+    params: {module: [http_up]}
+    scrape_interval: 30s
+    static_configs:
+      - targets:
+          - https://home.cedricschippers.dev/
+          - https://jellyfin.home.cedricschippers.dev/
+          - https://sonarr.home.cedricschippers.dev/
+          - https://radarr.home.cedricschippers.dev/
+          - https://prowlarr.home.cedricschippers.dev/
+          - https://readarr.home.cedricschippers.dev/
+          - https://qbittorrent.home.cedricschippers.dev/
+          - https://seerr.home.cedricschippers.dev/
+          - https://bazarr.home.cedricschippers.dev/
+          - https://lidarr.home.cedricschippers.dev/
+          - https://navidrome.home.cedricschippers.dev/
+          - https://grafana.home.cedricschippers.dev/
+          - https://prometheus.home.cedricschippers.dev/
+          - https://alertmanager.home.cedricschippers.dev/
+          - https://longhorn.home.cedricschippers.dev/
+          - https://portainer.home.cedricschippers.dev/
+          - https://nextcloud.home.cedricschippers.dev/
+          - https://chat.home.cedricschippers.dev/
+        labels: {kind: internal}
+    relabel_configs:
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [__param_target], target_label: instance}
+      - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
+  # external-secrets controllers (plain /metrics on port 8080)
+  - job_name: external-secrets
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces:
+          names: [external-secrets]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_container_port_name]
+        regex: metrics
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
   # Alertmanager and Grafana expose /metrics but carry no scrape annotation: scrape them by service name
   - job_name: monitoring-stack
     static_configs:
@@ -422,3 +479,30 @@ serverFiles:
             labels: {severity: warning}
             annotations:
               summary: "ExternalSecret {{ $labels.exported_namespace }}/{{ $labels.name }} is not synced for 15m (OpenBao sealed or secret path missing: docs/runbooks/secrets.md)."
+      - name: uptime
+        rules:
+          - alert: PublicSiteDown
+            expr: probe_success{job="probe-public"} == 0
+            for: 5m
+            labels: {severity: critical}
+            annotations:
+              summary: "PUBLIC site {{ $labels.instance }} is down for 5m. Check the Cloudflare tunnel (cloudflared pods) and the app."
+          - alert: InternalSiteDown
+            expr: probe_success{job="probe-internal"} == 0
+            for: 10m
+            labels: {severity: warning}
+            annotations:
+              summary: "{{ $labels.instance }} does not answer for 10m (app, Traefik or DNS)."
+          - alert: SiteCertificateExpiring
+            expr: (probe_ssl_earliest_cert_expiry - time()) < 14 * 86400
+            for: 1h
+            labels: {severity: warning}
+            annotations:
+              summary: "TLS certificate of {{ $labels.instance }} expires in {{ $value | humanizeDuration }}."
+          - alert: QbittorrentVpnDown
+            # the VPN (gluetun) interface tun0 is missing in the qBittorrent pod: torrent traffic must never leave without it
+            expr: kube_pod_info{namespace="media",pod=~"qbittorrent-.*"} unless on (namespace, pod) container_network_receive_bytes_total{namespace="media",interface="tun0"}
+            for: 5m
+            labels: {severity: critical}
+            annotations:
+              summary: "qBittorrent pod {{ $labels.pod }} has NO tun0 (VPN) interface. Check gluetun now (docs/runbooks/media-stack.md)."

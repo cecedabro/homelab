@@ -12,6 +12,7 @@ resources:
   - grafana/externalsecret.yaml
   - prometheus/gpu-exporter.yaml
   - prometheus/smart-exporter.yaml
+  - prometheus/blackbox-exporter.yaml
   - projects/hva/externalsecret-portfolio-db.yaml
   - media/jellyfin/externalsecret-api.yaml
   - projects/nextcloud/externalsecret.yaml

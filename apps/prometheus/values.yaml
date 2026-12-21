@@ -9,9 +9,9 @@ server:
   persistentVolume:
     enabled: true
     storageClass: longhorn
-    size: 20Gi
-  # keep the TSDB under 80% of the volume: oldest blocks are dropped first if it gets there
-  retentionSize: 16GB
+    size: 10Gi
+  # keep the TSDB under 80% of the 10 Gi volume (a resize to 20 Gi was refused by Longhorn 2026-12-21: replica disk over-provisioned): oldest blocks are dropped first if it gets there
+  retentionSize: 8GB
   resources:
     requests:
       cpu: 50m

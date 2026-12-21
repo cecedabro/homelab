@@ -18,6 +18,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-21 | change [docs] | Repo restructure phase 5, group 1 of 4 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-11) |
 | 2026-12-21 | change [docs] | Repo restructure phase 5, group 2 of 4 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-12) |
 | 2026-12-21 | change [docs] | Repo restructure phase 5, group 3 of 4 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-13) |
+| 2026-12-21 | change [app-change] | Music Phase 1 finished and tested | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-14) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-1) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A verified | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-2) |
 | 2026-12-20 | change [ruilingen] | Ruilingen move rehearsal on a copy of the real data | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-3) |

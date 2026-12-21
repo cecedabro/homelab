@@ -7,7 +7,7 @@ Copy this file to `apps/<name>/README.md` and keep every heading. Short and true
 ## Owner area
 (main infrastructure, media, music, monitoring, ruilingen, agents/weatherstation; protected apps are listed in AGENTS.md)
 ## Deployment
-(Helm via Flux HelmRelease in `apps/flux/helmreleases.yaml`, or plain manifests listed in `apps/kustomization.yaml`; files in this folder)
+(Helm via Flux HelmRelease in `apps/platform/flux/helmreleases.yaml`, or plain manifests listed in `apps/kustomization.yaml`; files in this folder)
 ## Namespace and node pinning
 ## Storage and backup group
 ## Secrets (OpenBao paths)

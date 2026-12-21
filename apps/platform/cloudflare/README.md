@@ -4,7 +4,7 @@
 cloudflared tunnel connectors: the only way in from the internet (jellyfin, portfolio, ruilingen).
 
 ## Owner area
-main infrastructure (owner approval for any change). Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+main infrastructure (owner approval for any change). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `deployment.yaml` (2 replicas, pinned version), `externalsecret.yaml`.
@@ -19,7 +19,7 @@ None.
 OpenBao `cloudflare/cloudflared-token` -> `TUNNEL_TOKEN`.
 
 ## Network policy
-`apps/network-policies/cloudflare.yaml`.
+`apps/platform/network-policies/cloudflare.yaml`.
 
 ## How to restart
 Delete one pod, wait until it is back, then the other: `kubectl -n cloudflare delete pod <pod>` (plain manifest).
@@ -28,7 +28,7 @@ Delete one pod, wait until it is back, then the other: `kubectl -n cloudflare de
 Cloudflare account, OpenBao.
 
 ## Known gotchas and incidents
-Cloudflare tunnel, Access and public hostnames need the owner's yes. Secret is read only at start. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Cloudflare tunnel, Access and public hostnames need the owner's yes. Secret is read only at start. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 Cloudflare dashboard shows the tunnel healthy; `https://ruilingen.app` answers.

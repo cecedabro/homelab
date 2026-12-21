@@ -7,7 +7,7 @@ Dashboards, https://grafana.home.cedricschippers.dev. Dashboards live in git (`d
 monitoring. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret.yaml`, `dashboard-overview.yaml`.
+Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret.yaml`, `dashboard-overview.yaml`.
 
 ## Namespace and node pinning
 `monitoring`.
@@ -19,7 +19,7 @@ Longhorn volume (default backup group).
 OpenBao `monitoring/grafana` -> `grafana-admin`.
 
 ## Network policy
-`apps/network-policies/monitoring.yaml`.
+`apps/platform/network-policies/monitoring.yaml`.
 
 ## How to restart
 `kubectl -n monitoring rollout restart deploy/grafana` (Helm release managed by Flux)

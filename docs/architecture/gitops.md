@@ -10,7 +10,7 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
                                     │
  clusters/homelab/   Flux itself + Kustomization "apps"
  apps/kustomization.yaml   what Flux applies: 45 plain manifests + 14 HelmReleases
- apps/flux/   HelmRepositories + HelmReleases (values = apps/<app>/values.yaml via ConfigMaps)
+ apps/platform/flux/   HelmRepositories + HelmReleases (values = apps/<app>/values.yaml via ConfigMaps)
 ```
 - **Flux v2.9.5** (namespace `flux-system`) reads this public repo without credentials and
   applies `apps/kustomization.yaml`. Helm apps are `HelmRelease`s that took over the releases
@@ -19,10 +19,10 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
   the object. Helm drift detection is off: hand patches on Helm-managed objects survive.
 - **Outside Flux** on purpose: Traefik (owned by k3s), the two Minecraft releases (hand-patched
   probes), PV/PVC manifests. Longhorn and MetalLB were added on 14 Oct (no restarts).
-- **k3s upgrades**: system-upgrade-controller (`apps/system-upgrade`) with Plans pinned to the
+- **k3s upgrades**: system-upgrade-controller (`apps/platform/system-upgrade`) with Plans pinned to the
   cluster's k3s version; Renovate proposes the bump, and the upgrade only runs on nodes you label
   `homelab/k3s-upgrade=allowed` (see [../runbooks/upgrade-k3s-and-os.md](../runbooks/upgrade-k3s-and-os.md)).
-- **Flux image automation** (`apps/flux/image-automation.yaml`): for apps built in their own repo
+- **Flux image automation** (`apps/platform/flux/image-automation.yaml`): for apps built in their own repo
   (ruilingen) Flux watches ghcr.io, rewrites the marked image line to the newest `main` build and
   commits that to this repo with a write deploy key (Secret `flux-system/homelab-git-write`).
 - **Renovate** (`renovate.json`) watches HelmRelease chart versions, the Flux install manifest

@@ -8,7 +8,7 @@
 
 Since 13 Oct 2026 Flux applies the repo. **Flux also commits to it** (image bumps for
 ruilingen, author `fluxcdbot`), so always `git pull` before you edit. The normal way to change anything is:
-1. Edit the file (`apps/<app>/values.yaml`, a manifest, or a version in `apps/flux/helmreleases.yaml`).
+1. Edit the file (`apps/<app>/values.yaml`, a manifest, or a version in `apps/platform/flux/helmreleases.yaml`).
 2. Commit + push to `main`. Flux picks it up within a minute (Helm values ConfigMaps trigger
    the upgrade immediately). Force it now with:
    ```bash
@@ -17,7 +17,7 @@ ruilingen, author `fluxcdbot`), so always `git pull` before you edit. The normal
 3. Check: `kubectl -n flux-system get kustomization,helmrelease`: everything `True`.
    A failure shows the reason in the STATUS column.
 
-**Don't** `helm upgrade` an app that Flux manages (see `apps/flux/helmreleases.yaml`); Flux
+**Don't** `helm upgrade` an app that Flux manages (see `apps/platform/flux/helmreleases.yaml`); Flux
 would undo it at the next sync. Only Traefik (k3s) and Minecraft are still updated by hand.
 
 **Emergency: stop Flux from touching things** (e.g. while debugging by hand):

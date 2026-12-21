@@ -19,7 +19,7 @@
    ```
 3. Check the link speed: `sudo ethtool <iface> | grep Speed` → `1000Mb/s` (alert NodeLinkNotGigabit).
 4. Add its flannel addresses (`10.42.<n>.0/32` and `.1/32`, see `kubectl get node -o
-   jsonpath='{.spec.podCIDR}'`) to `apps/network-policies/*.yaml` and `apps/openbao/networkpolicy.yaml`.
+   jsonpath='{.spec.podCIDR}'`) to `apps/platform/network-policies/*.yaml` and `apps/platform/openbao/networkpolicy.yaml`.
 
 ### Checklist used for k3s-worker-03/04 (2026-12-20)
 - Reserve the IP in the router (DHCP reservation, by MAC) and note it in README.md and AGENTS.md.

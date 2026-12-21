@@ -7,7 +7,7 @@ Book manager, https://readarr.home.cedricschippers.dev.
 media. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/flux/helmreleases.yaml`, values in `values.yaml` here.
+Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here.
 
 ## Namespace and node pinning
 `media`.
@@ -19,7 +19,7 @@ Config Longhorn volume; whole NAS via `existingClaim: nfs-media`.
 None in git.
 
 ## Network policy
-`apps/network-policies/media.yaml`.
+`apps/platform/network-policies/media.yaml`.
 
 ## How to restart
 `kubectl -n media rollout restart deploy/readarr` (Helm release managed by Flux)

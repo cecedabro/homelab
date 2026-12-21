@@ -7,7 +7,7 @@ Media server, https://jellyfin.home.cedricschippers.dev and public jellyfin.cedr
 media. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret-api.yaml`, `pvc-recover.yaml` (one-off, not applied).
+Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret-api.yaml`, `pvc-recover.yaml` (one-off, not applied).
 
 ## Namespace and node pinning
 `media`; pinned to `k3s-gpu-01` (GPU transcoding, toleration `dedicated=gpu`).
@@ -19,7 +19,7 @@ Config and cache Longhorn volumes, `emptyDir` 10 Gi at `/transcode`; NAS `movies
 OpenBao `media/jellyfin` -> `jellyfin-api` (Radarr/Sonarr scans).
 
 ## Network policy
-`apps/network-policies/media.yaml`.
+`apps/platform/network-policies/media.yaml`.
 
 ## How to restart
 `kubectl -n media rollout restart deploy/jellyfin` (Helm release managed by Flux)

@@ -4,10 +4,10 @@
 External Secrets Operator and the ClusterSecretStore `openbao` that turns OpenBao values into Kubernetes Secrets.
 
 ## Owner area
-main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `clustersecretstore-openbao.yaml`.
+Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `clustersecretstore-openbao.yaml`.
 
 ## Namespace and node pinning
 `external-secrets`.
@@ -28,7 +28,7 @@ None.
 OpenBao.
 
 ## Known gotchas and incidents
-OpenBao policies and paths need the owner's yes. Sealed OpenBao means new or changed secrets wait. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+OpenBao policies and paths need the owner's yes. Sealed OpenBao means new or changed secrets wait. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 `kubectl get externalsecret -A` shows `SecretSynced`.

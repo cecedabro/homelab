@@ -19,7 +19,7 @@ Postgres 5 Gi Longhorn plus `ruilingen-db-dumps` 2 Gi (hourly `pg_dump`, 72 hour
 OpenBao `ruilingen/app`, `ruilingen/db`; created by the owner, not in git.
 
 ## Network policy
-`apps/network-policies/ruilingen.yaml` (`db-ingress` allows only app pods on 5432).
+`apps/platform/network-policies/ruilingen.yaml` (`db-ingress` allows only app pods on 5432).
 
 ## How to restart
 Owner's yes first. Then `kubectl -n ruilingen delete pod -l app=ruilingen`.

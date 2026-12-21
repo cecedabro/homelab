@@ -7,7 +7,7 @@ Metrics and alert rules, Alertmanager to ntfy; GPU exporter DaemonSet on k3s-gpu
 monitoring. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret-ntfy.yaml`, `gpu-exporter.yaml`.
+Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret-ntfy.yaml`, `gpu-exporter.yaml`.
 
 ## Namespace and node pinning
 `monitoring`; GPU exporter pinned to `k3s-gpu-01`.
@@ -19,7 +19,7 @@ Prometheus volume in group `metrics` (trimmed, not backed up); Alertmanager on `
 OpenBao `monitoring/ntfy` -> `alertmanager-ntfy`.
 
 ## Network policy
-`apps/network-policies/monitoring.yaml`.
+`apps/platform/network-policies/monitoring.yaml`.
 
 ## How to restart
 `kubectl -n monitoring rollout restart deploy/prometheus-server` (Helm release managed by Flux)

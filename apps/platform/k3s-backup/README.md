@@ -4,7 +4,7 @@
 Nightly encrypted backup of the k3s SQLite datastore to the NAS.
 
 ## Owner area
-main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `cronjob.yaml`, `externalsecret.yaml`.
@@ -28,7 +28,7 @@ None.
 NAS.
 
 ## Known gotchas and incidents
-Keep the passphrase in the password manager too. Restore: [runbook](../../docs/runbooks/backups-and-restores.md). Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Keep the passphrase in the password manager too. Restore: [runbook](../../../docs/runbooks/backups-and-restores.md). Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 `kubectl -n kube-system get jobs`.

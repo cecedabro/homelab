@@ -19,7 +19,7 @@ Portfolio Postgres lives in the portfolio repo's deployment.
 OpenBao `hva/portfolio-db-secret`.
 
 ## Network policy
-`networkpolicy-portfolio-db.yaml`, `apps/network-policies/hva.yaml`, `portfolio.yaml`.
+`networkpolicy-portfolio-db.yaml`, `apps/platform/network-policies/hva.yaml`, `portfolio.yaml`.
 
 ## How to restart
 Portfolio repo deployment; see its docs.

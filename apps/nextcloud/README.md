@@ -7,7 +7,7 @@ Files, https://nextcloud.home.cedricschippers.dev (LB 192.168.50.108).
 main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret.yaml`, `nfs-pvc.yaml`.
+Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret.yaml`, `nfs-pvc.yaml`.
 
 ## Namespace and node pinning
 `nextcloud`.
@@ -19,7 +19,7 @@ Longhorn config plus the NAS (`nfs-pvc.yaml`, 3600 Gi, no backup).
 OpenBao `nextcloud/nextcloud-admin`.
 
 ## Network policy
-`apps/network-policies/nextcloud.yaml`.
+`apps/platform/network-policies/nextcloud.yaml`.
 
 ## How to restart
 `kubectl -n nextcloud rollout restart deploy/nextcloud` (Helm release managed by Flux)

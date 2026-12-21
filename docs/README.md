@@ -11,6 +11,7 @@
 | [z400-power-management.md](z400-power-management.md) | power settings of the HP Z400 GPU node |
 | [maintenance/README.md](maintenance/README.md) | full-shutdown/move runbook of 2026-12-11 |
 | [open-followups.md](open-followups.md) | open projects and long-lived facts mirrored from the memory notes |
+| [path-map.md](path-map.md) | old to new folder paths after the `apps/` regrouping |
 | [decisions/README.md](decisions/README.md) | short ADRs: Postgres per app, Longhorn 3 replicas, MetalLB, Flux prune false, one OpenBao |
 | [repo-restructure-plan.md](repo-restructure-plan.md) | this documentation restructure: plan, decisions, status |
 | [changes-2026-10.md](changes-2026-10.md) | stub: the old single change log, now split by month |

@@ -6,9 +6,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   # secrets plumbing
-  - external-secrets/clustersecretstore-openbao.yaml
-  - cert-manager/externalsecret-cloudflare.yaml
-  - cloudflare/externalsecret.yaml
+  - platform/external-secrets/clustersecretstore-openbao.yaml
+  - platform/cert-manager/externalsecret-cloudflare.yaml
+  - platform/cloudflare/externalsecret.yaml
   - grafana/externalsecret.yaml
   - prometheus/gpu-exporter.yaml
   - hva/externalsecret-portfolio-db.yaml
@@ -19,17 +19,17 @@ resources:
   - ruilingen/externalsecret-db.yaml
   - ruilingen-test/externalsecret.yaml
   - ruilingen-test/externalsecret-db.yaml
-  - backup-offsite/externalsecret.yaml
+  - platform/backup-offsite/externalsecret.yaml
   - prometheus/externalsecret-ntfy.yaml
-  - traefik/externalsecret-basic-auth-monitoring.yaml
-  - traefik/externalsecret-basic-auth-longhorn.yaml
-  - k3s-backup/externalsecret.yaml
+  - platform/traefik/externalsecret-basic-auth-monitoring.yaml
+  - platform/traefik/externalsecret-basic-auth-longhorn.yaml
+  - platform/k3s-backup/externalsecret.yaml
   # certificates and ingress
-  - cert-manager/clusterissuers.yaml
-  - traefik/home-certificate.yaml
-  - traefik/ingresses.yaml
+  - platform/cert-manager/clusterissuers.yaml
+  - platform/traefik/home-certificate.yaml
+  - platform/traefik/ingresses.yaml
   # workloads not managed by Helm
-  - cloudflare/deployment.yaml
+  - platform/cloudflare/deployment.yaml
   - flaresolverr/deployment.yaml
   - bazarr/deployment.yaml
   - lidarr/deployment.yaml
@@ -41,9 +41,9 @@ resources:
   - weatherstation
   - searxng
   - qbittorrent/deployment.yaml
-  - k3s-backup/cronjob.yaml
-  - system-upgrade
-  - backup-offsite/cronjob.yaml
+  - platform/k3s-backup/cronjob.yaml
+  - platform/system-upgrade
+  - platform/backup-offsite/cronjob.yaml
   - minecraft/cronjob-restart.yaml
   - minecraft/service-nethernet.yaml
   - minecraft/survival2.yaml
@@ -58,29 +58,29 @@ resources:
   - ruilingen-test/deployment.yaml
   - ruilingen-test/postgres.yaml
   # load balancer IPs
-  - metallb/address-pool.yaml
+  - platform/metallb/address-pool.yaml
   # storage jobs
-  - longhorn/recurring-backup.yaml
-  - longhorn/recurring-trim.yaml
+  - platform/longhorn/recurring-backup.yaml
+  - platform/longhorn/recurring-trim.yaml
   # network policies
-  - network-policies/cloudflare.yaml
-  - network-policies/homepage.yaml
-  - homepage/pwa/pwa-configmap.yaml
-  - network-policies/hva.yaml
-  - network-policies/media.yaml
-  - network-policies/monitoring.yaml
-  - network-policies/nextcloud.yaml
-  - network-policies/portainer.yaml
-  - network-policies/portfolio.yaml
-  - network-policies/ruilingen.yaml
-  - network-policies/ruilingen-test.yaml
-  - network-policies/open-webui.yaml
+  - platform/network-policies/cloudflare.yaml
+  - platform/network-policies/homepage.yaml
+  - platform/homepage/pwa/pwa-configmap.yaml
+  - platform/network-policies/hva.yaml
+  - platform/network-policies/media.yaml
+  - platform/network-policies/monitoring.yaml
+  - platform/network-policies/nextcloud.yaml
+  - platform/network-policies/portainer.yaml
+  - platform/network-policies/portfolio.yaml
+  - platform/network-policies/ruilingen.yaml
+  - platform/network-policies/ruilingen-test.yaml
+  - platform/network-policies/open-webui.yaml
   - hva/networkpolicy-portfolio-db.yaml
-  - openbao/networkpolicy.yaml
+  - platform/openbao/networkpolicy.yaml
   # Flux HelmReleases (+ their chart sources)
-  - flux/helm-repositories.yaml
-  - flux/helmreleases.yaml
-  - flux/image-automation.yaml
+  - platform/flux/helm-repositories.yaml
+  - platform/flux/helmreleases.yaml
+  - platform/flux/image-automation.yaml
 
 # values.yaml files -> ConfigMaps in flux-system for the HelmReleases. The watch label makes
 # Flux upgrade the release as soon as the ConfigMap changes.
@@ -94,21 +94,21 @@ configMapGenerator:
     namespace: monitoring
     options: {disableNameSuffixHash: true}
     files: [grafana/dashboards/cluster-overview.json, grafana/dashboards/gpu.json]
-  - {name: homepage-values, namespace: flux-system, files: [values.yaml=homepage/values.yaml]}
+  - {name: homepage-values, namespace: flux-system, files: [values.yaml=platform/homepage/values.yaml]}
   - {name: grafana-values, namespace: flux-system, files: [values.yaml=grafana/values.yaml]}
   - {name: prometheus-values, namespace: flux-system, files: [values.yaml=prometheus/values.yaml]}
-  - {name: descheduler-values, namespace: flux-system, files: [values.yaml=descheduler/values.yaml]}
-  - {name: external-secrets-values, namespace: flux-system, files: [values.yaml=external-secrets/values.yaml]}
-  - {name: cert-manager-values, namespace: flux-system, files: [values.yaml=cert-manager/values.yaml]}
+  - {name: descheduler-values, namespace: flux-system, files: [values.yaml=platform/descheduler/values.yaml]}
+  - {name: external-secrets-values, namespace: flux-system, files: [values.yaml=platform/external-secrets/values.yaml]}
+  - {name: cert-manager-values, namespace: flux-system, files: [values.yaml=platform/cert-manager/values.yaml]}
   - {name: radarr-values, namespace: flux-system, files: [values.yaml=radarr/values.yaml]}
   - {name: sonarr-values, namespace: flux-system, files: [values.yaml=sonarr/values.yaml]}
   - {name: readarr-values, namespace: flux-system, files: [values.yaml=readarr/values.yaml]}
   - {name: prowlarr-values, namespace: flux-system, files: [values.yaml=prowlarr/values.yaml]}
   - {name: jellyfin-values, namespace: flux-system, files: [values.yaml=jellyfin/values.yaml]}
   - {name: nextcloud-values, namespace: flux-system, files: [values.yaml=nextcloud/values.yaml]}
-  - {name: portainer-values, namespace: flux-system, files: [values.yaml=portainer/values.yaml]}
-  - {name: openbao-values, namespace: flux-system, files: [values.yaml=openbao/values.yaml]}
-  - {name: metallb-values, namespace: flux-system, files: [values.yaml=metallb/values.yaml]}
-  - {name: longhorn-values, namespace: flux-system, files: [values.yaml=longhorn/values.yaml]}
+  - {name: portainer-values, namespace: flux-system, files: [values.yaml=platform/portainer/values.yaml]}
+  - {name: openbao-values, namespace: flux-system, files: [values.yaml=platform/openbao/values.yaml]}
+  - {name: metallb-values, namespace: flux-system, files: [values.yaml=platform/metallb/values.yaml]}
+  - {name: longhorn-values, namespace: flux-system, files: [values.yaml=platform/longhorn/values.yaml]}
   - {name: open-webui-values, namespace: flux-system, files: [values.yaml=open-webui/values.yaml]}
   - {name: seerr-values, namespace: flux-system, files: [values.yaml=seerr/values.yaml]}

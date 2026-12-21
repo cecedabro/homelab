@@ -4,7 +4,7 @@ ChatGPT-style web UI for the Ollama instance on the Windows PC (model `gemma4:12
 reached over Tailscale at `http://100.93.62.83:11434`, so **the PC must be on** for chatting; the UI
 itself runs on the cluster and keeps working (history, settings) when the PC is off.
 
-- Chart `open-webui/open-webui` 17.0.0, deployed by Flux (`apps/flux/helmreleases.yaml`), values in
+- Chart `open-webui/open-webui` 17.0.0, deployed by Flux (`apps/platform/flux/helmreleases.yaml`), values in
   `values.yaml`. It is a **StatefulSet**: the pod is `open-webui-0`.
 - Pinned to `k3s-worker-01`, the only node with Tailscale (it carries the traffic to the PC).
 - Bundled Ollama, Pipelines and Redis are switched off. Data (SQLite DB, uploads) is on a 5 Gi
@@ -48,7 +48,7 @@ The second command lists the models. If it times out:
 ## HTTPS (needed to install it as an app / PWA)
 Browsers only offer "install" on HTTPS.
 
-**In use: Traefik.** `chat.home.cedricschippers.dev` is an Ingress in `apps/traefik/ingresses.yaml`; the
+**In use: Traefik.** `chat.home.cedricschippers.dev` is an Ingress in `apps/platform/traefik/ingresses.yaml`; the
 wildcard certificate and DNS record already exist. Works at home and on Tailscale as long as the
 phone/Mac can reach `192.168.50.0/24` over the subnet route. Open it and use "Install" / "Add to
 Home Screen".

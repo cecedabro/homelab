@@ -6,7 +6,7 @@
 
 ## Steps
 
-Add a rule to `apps/traefik/ingresses.yaml`:
+Add a rule to `apps/platform/traefik/ingresses.yaml`:
 ```yaml
 - host: <app>.home.cedricschippers.dev
   http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: <svc>, port: {number: <port>}}}}]}
@@ -23,7 +23,7 @@ NetworkPolicy, Traefik is already allowed.
 
 ## Undo
 
-Remove the rule from `apps/traefik/ingresses.yaml` and push.
+Remove the rule from `apps/platform/traefik/ingresses.yaml` and push.
 
 ## Related
 

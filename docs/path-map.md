@@ -1,0 +1,24 @@
+# Path map: where apps moved (folder consolidation, phase 5)
+
+Flux identifies objects by kind, name and namespace, not by file path, so these moves changed nothing in the
+cluster (`kubectl kustomize apps/` output was byte-identical before and after each move). Older docs, change rows,
+incident files and some comments inside manifests and values files still say the old path: look it up here.
+(Manifests and values were deliberately not edited: their content feeds ConfigMaps, which would trigger Helm upgrades.)
+
+| Old path | New path | Moved |
+|---|---|---|
+| `apps/cert-manager/` | `apps/platform/cert-manager/` | 2026-12-21 |
+| `apps/cloudflare/` | `apps/platform/cloudflare/` | 2026-12-21 |
+| `apps/descheduler/` | `apps/platform/descheduler/` | 2026-12-21 |
+| `apps/external-secrets/` | `apps/platform/external-secrets/` | 2026-12-21 |
+| `apps/flux/` | `apps/platform/flux/` | 2026-12-21 |
+| `apps/homepage/` | `apps/platform/homepage/` | 2026-12-21 |
+| `apps/k3s-backup/` | `apps/platform/k3s-backup/` | 2026-12-21 |
+| `apps/backup-offsite/` | `apps/platform/backup-offsite/` | 2026-12-21 |
+| `apps/longhorn/` | `apps/platform/longhorn/` | 2026-12-21 |
+| `apps/metallb/` | `apps/platform/metallb/` | 2026-12-21 |
+| `apps/network-policies/` | `apps/platform/network-policies/` | 2026-12-21 |
+| `apps/openbao/` | `apps/platform/openbao/` | 2026-12-21 |
+| `apps/portainer/` | `apps/platform/portainer/` | 2026-12-21 |
+| `apps/system-upgrade/` | `apps/platform/system-upgrade/` | 2026-12-21 |
+| `apps/traefik/` | `apps/platform/traefik/` | 2026-12-21 |

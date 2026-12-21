@@ -19,7 +19,7 @@ None.
 None.
 
 ## Network policy
-`apps/network-policies/media.yaml`.
+`apps/platform/network-policies/media.yaml`.
 
 ## How to restart
 `kubectl -n media delete pod -l app=flaresolverr` (plain manifest managed by Flux; not `rollout restart`)

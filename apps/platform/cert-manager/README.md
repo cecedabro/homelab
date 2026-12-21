@@ -4,10 +4,10 @@
 Issues the wildcard Let's Encrypt certificate `*.home.cedricschippers.dev` (DNS-01 on Cloudflare).
 
 ## Owner area
-main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `clusterissuers.yaml`, `externalsecret-cloudflare.yaml`.
+Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `clusterissuers.yaml`, `externalsecret-cloudflare.yaml`.
 
 ## Namespace and node pinning
 `cert-manager`; not pinned.
@@ -28,7 +28,7 @@ None.
 Cloudflare DNS, OpenBao, External Secrets.
 
 ## Known gotchas and incidents
-Cloudflare and DNS changes need the owner's yes. The certificate itself is `apps/traefik/home-certificate.yaml`. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Cloudflare and DNS changes need the owner's yes. The certificate itself is `apps/platform/traefik/home-certificate.yaml`. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 `kubectl get certificate -A` is `True`; https names work without warnings.

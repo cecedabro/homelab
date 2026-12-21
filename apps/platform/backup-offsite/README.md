@@ -4,7 +4,7 @@
 Nightly encrypted rclone copy of the NAS backups (`longhorn-backups`, `k3s-backups`) to Backblaze B2. No URL.
 
 ## Owner area
-main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `cronjob.yaml`, `externalsecret.yaml`.
@@ -28,7 +28,7 @@ Run now: `kubectl -n kube-system create job --from=cronjob/offsite-backup offsit
 NAS exports on cp-01, OpenBao, ntfy for the success note.
 
 ## Known gotchas and incidents
-B2 storage cap (`403 storage_cap_exceeded`), `--max-delete` limit (change log 2026-10-27). Alerts `BackupJobFailed`, `OffsiteBackupStale`. Restore: [runbook](../../docs/runbooks/backups-and-restores.md). Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+B2 storage cap (`403 storage_cap_exceeded`), `--max-delete` limit (change log 2026-10-27). Alerts `BackupJobFailed`, `OffsiteBackupStale`. Restore: [runbook](../../../docs/runbooks/backups-and-restores.md). Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 `kubectl -n kube-system get jobs` shows a recent success; ntfy says "B2 backup ok".

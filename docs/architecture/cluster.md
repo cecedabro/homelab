@@ -8,8 +8,8 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
   running their pods if the server is down, but nothing can be changed or rescheduled.
 - k3s' built-in **ServiceLB is disabled** (`/etc/rancher/k3s/config.yaml` on cp-01:
   `disable: [servicelb]`), MetalLB hands out LoadBalancer IPs instead.
-- k3s' built-in **NetworkPolicy controller** enforces the policies in `apps/network-policies`.
-- The datastore is backed up nightly, encrypted, to the NAS (`apps/k3s-backup`).
+- k3s' built-in **NetworkPolicy controller** enforces the policies in `apps/platform/network-policies`.
+- The datastore is backed up nightly, encrypted, to the NAS (`apps/platform/k3s-backup`).
 
 ## HA control plane (plan, not done)
 

@@ -4,7 +4,7 @@
 Ingress rules, wildcard certificate and basic-auth secrets for the internal names; Traefik itself is bundled with k3s (not under Flux).
 
 ## Owner area
-main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `ingresses.yaml`, `home-certificate.yaml`, `externalsecret-basic-auth-*.yaml`.
@@ -28,7 +28,7 @@ Traefik is allowed by every namespace policy.
 cert-manager, MetalLB (192.168.50.100).
 
 ## Known gotchas and incidents
-New name: [runbook](../../docs/runbooks/add-a-hostname.md). Public hostnames are the owner's. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+New name: [runbook](../../../docs/runbooks/add-a-hostname.md). Public hostnames are the owner's. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 `curl -I https://<app>.home.cedricschippers.dev`.

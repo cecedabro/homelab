@@ -10,9 +10,15 @@ errs = []
 def err(m): errs.append(m)
 
 # 1. every apps/<name> folder has a README.md
+GROUPS = {'platform', 'media', 'monitoring', 'projects'}   # grouping folders under apps/ (see apps/README.md)
+app_dirs = []
 for d in sorted(os.listdir('apps')):
     p = os.path.join('apps', d)
-    if os.path.isdir(p) and not os.path.exists(os.path.join(p, 'README.md')):
+    if not os.path.isdir(p): continue
+    if d in GROUPS: app_dirs += [os.path.join(p, x) for x in sorted(os.listdir(p)) if os.path.isdir(os.path.join(p, x))]
+    else: app_dirs.append(p)
+for p in app_dirs:
+    if not os.path.exists(os.path.join(p, 'README.md')):
         err(f'{p}: missing README.md (template: apps/README-TEMPLATE.md)')
 
 # 2. manifests that look applicable but are not referenced by any kustomization (allowlist: scripts/unlisted-manifests.txt)

@@ -19,7 +19,7 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `deploymen
 OpenBao `media/gluetun-mullvad` (WireGuard key and address).
 
 ## Network policy
-`apps/network-policies/media.yaml`: anything that could let torrent traffic bypass the VPN needs the owner's yes.
+`apps/platform/network-policies/media.yaml`: anything that could let torrent traffic bypass the VPN needs the owner's yes.
 
 ## How to restart
 `kubectl -n media delete pod -l app=qbittorrent` (plain manifest managed by Flux; not `rollout restart`). Gather logs first.

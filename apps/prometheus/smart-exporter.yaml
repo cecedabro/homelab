@@ -33,7 +33,7 @@ spec:
               - matchExpressions:
                   - key: kubernetes.io/hostname
                     operator: In
-                    values: [k3s-worker-04, k3s-worker-03]
+                    values: [k3s-worker-04, k3s-worker-03, k3s-worker-02]
       tolerations:
         - {key: dedicated, operator: Equal, value: gpu, effect: NoSchedule}
         - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}

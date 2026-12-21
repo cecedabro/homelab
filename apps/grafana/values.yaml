@@ -41,7 +41,7 @@ resources:
     memory: 768Mi
 
 # Dashboards in git. grafana.com ones are pinned by revision (downloaded at pod start); the hand-built
-# Cluster overview is the ConfigMap in dashboard-overview.yaml.
+# dashboards are the JSON files in apps/grafana/dashboards/ (ConfigMap grafana-dashboards, generated in apps/kustomization.yaml).
 dashboardProviders:
   dashboardproviders.yaml:
     apiVersion: 1
@@ -60,7 +60,7 @@ dashboardProviders:
         options: {path: /var/lib/grafana/dashboards/homelab}
 
 dashboardsConfigMaps:
-  homelab: grafana-dashboard-overview
+  homelab: grafana-dashboards
 
 dashboards:
   grafana-com:

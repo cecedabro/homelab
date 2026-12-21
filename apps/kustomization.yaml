@@ -10,7 +10,6 @@ resources:
   - cert-manager/externalsecret-cloudflare.yaml
   - cloudflare/externalsecret.yaml
   - grafana/externalsecret.yaml
-  - grafana/dashboard-overview.yaml
   - prometheus/gpu-exporter.yaml
   - hva/externalsecret-portfolio-db.yaml
   - jellyfin/externalsecret-api.yaml
@@ -90,6 +89,11 @@ generatorOptions:
   labels:
     reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
+  # Grafana dashboards written by hand: one JSON file per dashboard, loaded by the "homelab" provider in grafana/values.yaml
+  - name: grafana-dashboards
+    namespace: monitoring
+    options: {disableNameSuffixHash: true}
+    files: [grafana/dashboards/cluster-overview.json, grafana/dashboards/gpu.json]
   - {name: homepage-values, namespace: flux-system, files: [values.yaml=homepage/values.yaml]}
   - {name: grafana-values, namespace: flux-system, files: [values.yaml=grafana/values.yaml]}
   - {name: prometheus-values, namespace: flux-system, files: [values.yaml=prometheus/values.yaml]}

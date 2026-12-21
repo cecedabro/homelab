@@ -117,6 +117,8 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 
 ### Phase 5: backups, cluster safety and the monitoring stack itself (about 2 h)
 
+**Status: DONE 2026-12-21 except the dead-man switch** (waits for the owner's healthchecks.io ping URL) **and the volume resize** (Longhorn refused 20 Gi: replica disk over-provisioned; see change log). Backup, cert, Flux, ExternalSecret, reboot, target-down and Prometheus-self alerts are live, plus inhibit rules and tuned repeat intervals.
+
 Backups are the biggest "silent failure" risk, so this phase is as important as the dashboards.
 - Backup freshness alerts: Longhorn recurring `daily-backup` last success, `k3s-datastore-backup`, nightly
   `offsite-backup` to B2 (note: two failed 60-day-old pods still sit in kube-system: clean up with the user's OK),

@@ -57,7 +57,7 @@ environment for the UWV DevOps project; nothing schedules there unless it tolera
 
 Internal HTTPS names (all `https://<name>.home.cedricschippers.dev`):
 `home` (Homepage), `jellyfin`, `sonarr`, `radarr`, `prowlarr`, `readarr`, `qbittorrent`,
-`grafana`, `prometheus`*, `alertmanager`*, `longhorn`*, `openbao`, `portainer`, `nextcloud`, `chat` (Open WebUI), `seerr`, `bazarr`.
+`grafana`, `prometheus`*, `alertmanager`*, `longhorn`*, `openbao`, `portainer`, `nextcloud`, `chat` (Open WebUI), `seerr`, `bazarr`, `lidarr`, `navidrome`.
 \* behind basic auth (secret `dashboard-login` in `monitoring` / `longhorn-system`).
 
 LoadBalancer IPs still in use (legacy, to be phased out in favour of the names above):

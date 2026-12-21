@@ -1,0 +1,84 @@
+# Lidarr: music manager (wanted list, grabs via Prowlarr + qBittorrent, import/rename into /media/music).
+# Plain manifests like Bazarr (the pree chart repo has no Lidarr chart). Runs as UID 1000 like the other arr
+# apps, so imports hardlink from /media/downloads into /media/music (same NFS filesystem).
+# Reachable at https://lidarr.home.cedricschippers.dev (ingress in apps/traefik/ingresses.yaml), no LB IP.
+# Image: home-operations 3.1.6 (stable line; the 3.2/4.0 builds are prereleases). Plan: docs/music-stack-plan.md
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lidarr-config
+  namespace: media
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lidarr
+  namespace: media
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # RWO Longhorn volume: the old pod must release it first
+  selector:
+    matchLabels:
+      app: lidarr
+  template:
+    metadata:
+      labels:
+        app: lidarr
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: lidarr
+          image: ghcr.io/home-operations/lidarr:3.1.6.5078@sha256:24dacfbfa34ab6d99d6f0f2060fd8e97d1a8c5e82ff3d85f0e5a4c46bd9a3b2b  # pinned 2026-12-21
+          env:
+            - name: TZ
+              value: Europe/Amsterdam
+          ports:
+            - containerPort: 8686
+              name: http
+          readinessProbe:
+            httpGet: {path: /ping, port: http}
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 20m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: media
+              mountPath: /media
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: lidarr-config
+        - name: media
+          persistentVolumeClaim:
+            claimName: nfs-media
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lidarr
+  namespace: media
+spec:
+  type: ClusterIP
+  selector:
+    app: lidarr
+  ports:
+    - name: http
+      port: 8686
+      targetPort: http

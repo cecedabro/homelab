@@ -113,6 +113,16 @@ config:
             description: Subtitles (English) for Radarr and Sonarr
             icon: bazarr
             siteMonitor: http://bazarr.media.svc.cluster.local:6767
+        - Lidarr:
+            href: https://lidarr.home.cedricschippers.dev
+            description: Music automation
+            icon: lidarr
+            siteMonitor: http://lidarr.media.svc.cluster.local:8686
+        - Navidrome:
+            href: https://navidrome.home.cedricschippers.dev
+            description: Music player (Subsonic apps)
+            icon: navidrome
+            siteMonitor: http://navidrome.media.svc.cluster.local:4533
         - qBittorrent:
             href: https://qbittorrent.home.cedricschippers.dev
             description: Download client

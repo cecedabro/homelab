@@ -31,6 +31,8 @@ resources:
   - cloudflare/deployment.yaml
   - flaresolverr/deployment.yaml
   - bazarr/deployment.yaml
+  - lidarr/deployment.yaml
+  - navidrome/deployment.yaml
   - ai-agent
   - scrum-agent
   - woodshed

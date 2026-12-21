@@ -1,7 +1,7 @@
 # Monitoring plan: a complete picture of the cluster
 
 Status (2026-12-21): **Phase 1 done**, phases 2 to 7 approved by the owner and run one by one with a check after each. Alerts share the existing ntfy topic; a failed public-site probe is critical (phone buzz); logging wanted (keep it off worker-02); no SNMP/UPS/smart plug known. Every step is a cluster change: log it in
-`docs/changes-2026-10.md` with undo steps when done. Hand-made secrets are not in git; say so in the log.
+`docs/changes/changes-2026-12.md` with undo steps when done. Hand-made secrets are not in git; say so in the log.
 
 ## Goal
 
@@ -76,6 +76,8 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 - Undo: revert the commit.
 
 ### Phase 2: GPU on k3s-gpu-01 (about 30 min, low-medium risk)
+
+**Status: DONE 2026-12-21** (commits `f227d28` and the one before). DCGM does not support Pascal, so `nvidia_gpu_exporter` (nvidia-smi) is used; dashboard "GPU (k3s-gpu-01)". Tested with a synthetic NVENC job inside the Jellyfin pod: encoder 50 %, session count 1; Jellyfin pod unchanged, `nvidia-smi` in it works. The Jellyfin streams panel waits for Phase 4.
 
 - DCGM exporter as a DaemonSet pinned to `k3s-gpu-01`, `runtimeClassName: nvidia` (exists). **Do not request
   `nvidia.com/gpu`**: the device plugin hands the GPU out per request and must keep it for Jellyfin. Check first

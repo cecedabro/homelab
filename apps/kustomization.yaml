@@ -11,6 +11,7 @@ resources:
   - cloudflare/externalsecret.yaml
   - grafana/externalsecret.yaml
   - grafana/dashboard-overview.yaml
+  - prometheus/gpu-exporter.yaml
   - hva/externalsecret-portfolio-db.yaml
   - jellyfin/externalsecret-api.yaml
   - nextcloud/externalsecret.yaml

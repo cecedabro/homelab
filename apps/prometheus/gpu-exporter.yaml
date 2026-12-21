@@ -1,0 +1,44 @@
+# GPU metrics for k3s-gpu-01 (GTX 1070): nvidia_gpu_exporter wraps `nvidia-smi` (DCGM no longer supports Pascal cards).
+# Uses runtimeClassName nvidia with NVIDIA_VISIBLE_DEVICES=all and does NOT request nvidia.com/gpu, so the device
+# plugin still hands the one allocatable GPU to Jellyfin; this pod only reads it.
+# Prometheus finds it through the prometheus.io/* pod annotations (job kubernetes-pods).
+# Undo: remove the line from apps/kustomization.yaml (prune is off: also `kubectl -n monitoring delete ds gpu-exporter`).
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: gpu-exporter
+  namespace: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: gpu-exporter
+  template:
+    metadata:
+      labels:
+        app: gpu-exporter
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9835"
+        prometheus.io/path: "/metrics"
+    spec:
+      runtimeClassName: nvidia
+      nodeSelector:
+        kubernetes.io/hostname: k3s-gpu-01
+      tolerations:
+        - {key: dedicated, operator: Equal, value: gpu, effect: NoSchedule}
+      containers:
+        - name: gpu-exporter
+          image: utkuozdemir/nvidia_gpu_exporter:1.4.1
+          env:
+            - {name: NVIDIA_VISIBLE_DEVICES, value: all}
+            - {name: NVIDIA_DRIVER_CAPABILITIES, value: utility}
+          ports:
+            - {name: metrics, containerPort: 9835}
+          readinessProbe:
+            httpGet: {path: /metrics, port: metrics}
+            periodSeconds: 30
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 128Mi}
+          securityContext:
+            allowPrivilegeEscalation: false

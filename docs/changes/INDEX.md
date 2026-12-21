@@ -190,6 +190,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-20 | Ruilingen production Postgres, phase A verified | [changes-2026-12.md](changes-2026-12.md#2026-12-20-2) |
 | 2026-12-20 | Ruilingen move rehearsal on a copy of the real data | [changes-2026-12.md](changes-2026-12.md#2026-12-20-3) |
 | 2026-12-20 | Ruilingen production switched from SQLite to Postgres | [changes-2026-12.md](changes-2026-12.md#2026-12-20-4) |
+| 2026-12-21 | Ruilingen folders moved (2026-12-21, owner said move them as long as live deployments are not affected) | [changes-2026-12.md](changes-2026-12.md#2026-12-21-16) |
 
 ## [docs]
 

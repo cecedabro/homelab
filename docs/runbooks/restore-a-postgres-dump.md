@@ -2,7 +2,7 @@
 
 **When to use:** to prove a dump works, or to inspect old data. Restoring on the live database needs the owner's yes; a scratch database does not.
 
-**Prerequisites:** the database pod and its dump PVC (Ruilingen: `ruilingen-db` StatefulSet, PVC `ruilingen-db-dumps` with `/dumps/hourly` and `/dumps/daily`, CronJob `ruilingen-db-dump`, see `apps/ruilingen/db-backup.yaml`). Ruilingen is protected: ask the owner before touching anything there; for other databases use their own README.
+**Prerequisites:** the database pod and its dump PVC (Ruilingen: `ruilingen-db` StatefulSet, PVC `ruilingen-db-dumps` with `/dumps/hourly` and `/dumps/daily`, CronJob `ruilingen-db-dump`, see `apps/ruilingen/prod/db-backup.yaml`). Ruilingen is protected: ask the owner before touching anything there; for other databases use their own README.
 
 ## Steps
 1. Pick a dump: list `/dumps/hourly` and `/dumps/daily` from a pod that mounts the PVC.

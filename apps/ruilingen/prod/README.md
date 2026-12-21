@@ -4,7 +4,7 @@
 Ruilingen shift-swap site, production: https://ruilingen.app (public via the tunnel). Other people use it.
 
 ## Owner area
-ruilingen (PROTECTED: everything except read-only checks needs the owner's yes). Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+ruilingen (PROTECTED: everything except read-only checks needs the owner's yes). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `namespace.yaml`, `deployment.yaml` (image tag moved by Flux image automation, marker comment), `postgres.yaml`, `externalsecret*.yaml`, `pvc.yaml`, `db-backup.yaml`.
@@ -28,7 +28,7 @@ Owner's yes first. Then `kubectl -n ruilingen delete pod -l app=ruilingen`.
 Image repo `cecedabro/ruilingen-portaal`, OpenBao, SMTP.
 
 ## Known gotchas and incidents
-Deploy = release by git tag in the app repo ([runbook](../../docs/runbooks/ruilingen.md)); do not rotate `SESSION_SECRET` casually. Rollback after the first Postgres write loses data: ask. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Deploy = release by git tag in the app repo ([runbook](../../../docs/runbooks/ruilingen.md)); do not rotate `SESSION_SECRET` casually. Rollback after the first Postgres write loses data: ask. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 Read-only: `/healthz`, `kubectl -n ruilingen get pods`.

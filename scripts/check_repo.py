@@ -10,7 +10,7 @@ errs = []
 def err(m): errs.append(m)
 
 # 1. every apps/<name> folder has a README.md
-GROUPS = {'platform', 'media', 'monitoring', 'projects'}   # grouping folders under apps/ (see apps/README.md)
+GROUPS = {'platform', 'media', 'monitoring', 'projects', 'ruilingen'}   # grouping folders under apps/ (see apps/README.md)
 app_dirs = []
 for d in sorted(os.listdir('apps')):
     p = os.path.join('apps', d)

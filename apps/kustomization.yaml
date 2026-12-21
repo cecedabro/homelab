@@ -16,10 +16,10 @@ resources:
   - media/jellyfin/externalsecret-api.yaml
   - projects/nextcloud/externalsecret.yaml
   - media/qbittorrent/externalsecret.yaml
-  - ruilingen/externalsecret.yaml
-  - ruilingen/externalsecret-db.yaml
-  - ruilingen-test/externalsecret.yaml
-  - ruilingen-test/externalsecret-db.yaml
+  - ruilingen/prod/externalsecret.yaml
+  - ruilingen/prod/externalsecret-db.yaml
+  - ruilingen/test/externalsecret.yaml
+  - ruilingen/test/externalsecret-db.yaml
   - platform/backup-offsite/externalsecret.yaml
   - prometheus/externalsecret-ntfy.yaml
   - platform/traefik/externalsecret-basic-auth-monitoring.yaml
@@ -48,16 +48,16 @@ resources:
   - projects/minecraft/cronjob-restart.yaml
   - projects/minecraft/service-nethernet.yaml
   - projects/minecraft/survival2.yaml
-  - ruilingen/namespace.yaml
+  - ruilingen/prod/namespace.yaml
   - projects/open-webui/namespace.yaml
-  - ruilingen/pvc.yaml
-  - ruilingen/deployment.yaml
-  - ruilingen/postgres.yaml
-  - ruilingen/db-backup.yaml
-  - ruilingen-test/namespace.yaml
-  - ruilingen-test/pvc.yaml
-  - ruilingen-test/deployment.yaml
-  - ruilingen-test/postgres.yaml
+  - ruilingen/prod/pvc.yaml
+  - ruilingen/prod/deployment.yaml
+  - ruilingen/prod/postgres.yaml
+  - ruilingen/prod/db-backup.yaml
+  - ruilingen/test/namespace.yaml
+  - ruilingen/test/pvc.yaml
+  - ruilingen/test/deployment.yaml
+  - ruilingen/test/postgres.yaml
   # load balancer IPs
   - platform/metallb/address-pool.yaml
   # storage jobs

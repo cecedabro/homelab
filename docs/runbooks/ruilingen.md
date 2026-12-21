@@ -9,7 +9,7 @@
 - **Deploy = release**: in the app repo, `git tag vX.Y.Z && git push origin vX.Y.Z`. CI builds image
   `X.Y.Z`; Flux image automation picks it up within ~5 min, commits the bump here and deploys it.
   Pushes to `main` build images but don't deploy.
-- Rollback: set the previous tag on the marked image line in `apps/ruilingen/deployment.yaml`
+- Rollback: set the previous tag on the marked image line in `apps/ruilingen/prod/deployment.yaml`
   (pull first) and push. Migrations only go forward, so a schema change also needs the Longhorn
   backup restored.
 - Restart: `kubectl -n ruilingen delete pod -l app=ruilingen` (1 replica, ~30 s downtime).

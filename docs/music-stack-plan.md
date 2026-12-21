@@ -8,6 +8,22 @@ One library at `/media/music`, fed by every free source (torrents through Prowla
 played through Navidrome. FLAC preferred, MP3 320 accepted when nothing better exists, and upgraded to
 FLAC later when it shows up.
 
+## Verification results (2026-12-21, from GitHub APIs and READMEs; nothing deployed or tested yet)
+| Item | Finding |
+|---|---|
+| Soularr | Real repo is `mrusse/soularr` (not JPDVM2014: that fork is stale, last push 2025-01). v1.2.3 released 2026-10-22, last commit the same day, 1031 stars, 27 open issues. Images: ghcr.io/mrusse/soularr and `mrusse08/soularr`. Needs an slskd API key and Lidarr must see slskd's download dir (`download_dir` in config.ini). Imports automatically once downloads finish. **Verdict: maintained, usable.** |
+| slskd | v0.26.2 (2026-10-23), pushed 2026-12-12, 4467 stars. Maintained. Has `slsk.listen_port` setting. |
+| Lidarr | Stable v3.1.6.5079 (2026-10-26); prereleases 3.2.x and 4.0.0.5292 (2026-12-09). Active repo. |
+| Tubifarry (plugin) | v2.4.0 (2026-11-23), pushed 2026-12-18. Supports slskd as indexer AND download client, but its README also pulls from Spotify/YouTube (needs FFmpeg), which we do not want by default. Needs a plugin-capable Lidarr build (System > Plugins). **Verdict: alive, optional; Soularr is the simpler start.** |
+| Navidrome | v0.65.0 (2026-11-29), very active (25k stars). |
+| Soulbeet | v1.0.0-beta-4 (2026-12-20): beta, so not for the first version. |
+| slskd behind a VPN | slskd's docs say a listen port plus port forwarding gives full connectivity; without it expect **poor search results and being unable to browse or fetch info from some users**. Mullvad has no port forwarding (see `docs/incidents/2026-12-09-qbittorrent-no-traffic.md`). slskd has open issues about gluetun routes (#1821) and downloads stuck in "Requested" with a VPN (#1894). **Verdict: it will work but degraded; this is the biggest real risk.** |
+
+Consequences for the plan: Soulseek runs without an inbound port, so test with a few albums and judge before
+building more on it. If it is too limited, options are (a) a VPN with port forwarding for the slskd pod only
+(e.g. ProtonVPN, which gluetun supports; it needs a second VPN account and is a networking decision for the main
+chat), or (b) skip Soulseek and add Usenet later. Do not point slskd at the cluster's normal egress without a VPN.
+
 ## Roles (same shape as the movie stack)
 | Role | Movies | Music |
 |---|---|---|
@@ -30,7 +46,7 @@ Lidarr cannot talk to it natively. Ways to connect them (found in research, not 
    plugins branch of Lidarr) or **Tubifarry** (slskd as indexer and downloader). Needs the plugins/nightly image.
 3. **Soulbeet** (all-in-one compose with Navidrome + slskd) as a different approach with less wiring.
 4. **slskdN** (fork of slskd with built-in Lidarr workflow).
-Plan: start with option 1 (Soularr) because it works on stock Lidarr; revisit 2 if plugins prove stable.
+Plan: start with option 1 (Soularr, verified maintained, works on stock Lidarr); revisit 2 later.
 
 Flow: add album in Lidarr -> Lidarr tries Prowlarr/qBittorrent -> if missing, Soularr searches Soulseek via slskd
 -> files land in `/media/downloads/soulseek` -> Lidarr imports (hardlink/move) into `/media/music` ->
@@ -82,8 +98,7 @@ recommendations.
 ## Risks and open checks
 - Lidarr depends on the Servarr metadata server (MusicBrainz copy); it has had recovery periods that block
   adding artists. Self-hosted alternatives exist (nuLMD, Limbo) but are unsupported by the Lidarr team.
-- Soularr/plugin versions vs current Lidarr and slskd: verify README requirements before building.
-- slskd behind a VPN sidecar: verify it works like the qBittorrent pod.
+- Still to test: slskd behind a gluetun sidecar on this cluster (known issues #1821/#1894) and the missing port forwarding with Mullvad.
 - Soulseek only helps if someone shares the files; imports sometimes fail on bad tags.
 - Everything here is Flux-managed: nothing is live until manifests are pushed. Secrets (API keys) created by hand
   are not in git; say so in the change log.

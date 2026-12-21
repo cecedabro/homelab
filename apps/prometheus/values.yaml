@@ -183,3 +183,47 @@ serverFiles:
             labels: {severity: critical}
             annotations:
               summary: "Longhorn node {{ $labels.node }} is not ready"
+      - name: hardware
+        rules:
+          - alert: DiskSectorsGrowing
+            # reallocated / pending / uncorrectable sectors went up in the last 6 h (max by node: survives exporter pod restarts)
+            expr: delta(max by (node, device, attribute_name) (smartctl_device_attribute{attribute_name=~"Reallocated_Sector_Ct|Current_Pending_Sector|Offline_Uncorrectable",attribute_value_type="raw"})[6h:5m]) > 0
+            labels: {severity: warning}
+            annotations:
+              summary: "{{ $labels.node }} {{ $labels.device }}: {{ $labels.attribute_name }} grew by {{ $value | humanize }} in 6h (disk is failing, check backups)"
+          - alert: DiskSmartFailed
+            expr: min by (node, device) (smartctl_device_smart_status) == 0
+            for: 5m
+            labels: {severity: critical}
+            annotations:
+              summary: "SMART overall status FAILED on {{ $labels.node }} {{ $labels.device }}: replace the disk"
+          - alert: NvmeWearHigh
+            expr: max by (node, device) (smartctl_device_percentage_used) > 80
+            for: 1h
+            labels: {severity: warning}
+            annotations:
+              summary: "NVMe {{ $labels.node }} {{ $labels.device }} has used {{ $value }}% of its rated life"
+          - alert: NvmeCriticalWarning
+            expr: max by (node, device) (smartctl_device_critical_warning) > 0 or max by (node, device) (smartctl_device_media_errors) > 0
+            for: 5m
+            labels: {severity: critical}
+            annotations:
+              summary: "NVMe {{ $labels.node }} {{ $labels.device }} reports a critical warning or media errors"
+          - alert: DiskHot
+            expr: max by (node, device) (smartctl_device_temperature{temperature_type=~"current|"}) > 55
+            for: 15m
+            labels: {severity: warning}
+            annotations:
+              summary: "{{ $labels.node }} {{ $labels.device }} is at {{ $value }} C"
+          - alert: NodeCpuHot
+            expr: max by (node) (node_hwmon_temp_celsius{chip=~"platform_coretemp.*"}) > 90
+            for: 10m
+            labels: {severity: warning}
+            annotations:
+              summary: "{{ $labels.node }} CPU is at {{ $value }} C"
+          - alert: SmartExporterDown
+            expr: up{job="kubernetes-pods",app="smart-exporter"} == 0
+            for: 10m
+            labels: {severity: warning}
+            annotations:
+              summary: "SMART exporter on {{ $labels.node }} is not scraped: disk health is blind there"

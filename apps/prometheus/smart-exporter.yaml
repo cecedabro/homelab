@@ -1,0 +1,57 @@
+# SMART disk health on every node: prometheus-community smartctl_exporter, one pod per node (boot SSD/NVMe and,
+# on k3s-cp-01, the four NAS disks). It has to read the raw disk devices, so it is privileged with /dev from the host
+# (owner approved 2026-12-21). Nothing else is mounted or exposed; only the metrics port 9633 is open, and it
+# is reachable from the same sources as the other monitoring pods (namespace policy `default-ingress`).
+# Prometheus finds it through the prometheus.io/* pod annotations (job kubernetes-pods).
+# Rollout is by node list: start with one node, widen the list one node at a time (check, then next).
+# Undo: remove the line from apps/kustomization.yaml (prune is off: also `kubectl -n monitoring delete ds smart-exporter`).
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: smart-exporter
+  namespace: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: smart-exporter
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 1}
+  template:
+    metadata:
+      labels:
+        app: smart-exporter
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9633"
+        prometheus.io/path: "/metrics"
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values: [k3s-worker-04]
+      tolerations:
+        - {key: dedicated, operator: Equal, value: gpu, effect: NoSchedule}
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: smart-exporter
+          image: quay.io/prometheuscommunity/smartctl-exporter:v0.15.0
+          args:
+            - --web.listen-address=:9633
+            - --smartctl.interval=120s
+          ports:
+            - {name: metrics, containerPort: 9633}
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - {name: dev, mountPath: /dev}
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 128Mi}
+      volumes:
+        - name: dev
+          hostPath: {path: /dev}

@@ -9,7 +9,9 @@ server:
   persistentVolume:
     enabled: true
     storageClass: longhorn
-    size: 10Gi
+    size: 20Gi
+  # keep the TSDB under 80% of the volume: oldest blocks are dropped first if it gets there
+  retentionSize: 16GB
   resources:
     requests:
       cpu: 50m
@@ -81,6 +83,105 @@ prometheus-node-exporter:
 
 kube-state-metrics:
   enabled: true
+  # Flux and ExternalSecret objects as metrics (gotk_resource_info, eso_resource_info) for the Flux dashboard and
+  # the "not ready" alerts. Read-only get/list/watch on those CRDs only, no Secrets (owner approved 2026-12-21).
+  rbac:
+    extraRules:
+      - apiGroups: [source.toolkit.fluxcd.io, kustomize.toolkit.fluxcd.io, helm.toolkit.fluxcd.io, image.toolkit.fluxcd.io, external-secrets.io]
+        resources: [gitrepositories, helmrepositories, kustomizations, helmreleases, imageupdateautomations, externalsecrets]
+        verbs: [get, list, watch]
+  customResourceState:
+    enabled: true
+    config:
+      spec:
+        resources:
+          - groupVersionKind: {group: kustomize.toolkit.fluxcd.io, version: v1, kind: Kustomization}
+            metricNamePrefix: gotk
+            metrics:
+              - name: resource_info
+                help: "Ready state of a Kustomization"
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath: {name: [metadata, name]}
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  suspended: [spec, suspend]
+                  revision: [status, lastAppliedRevision]
+                  source_name: [spec, sourceRef, name]
+          - groupVersionKind: {group: helm.toolkit.fluxcd.io, version: v2, kind: HelmRelease}
+            metricNamePrefix: gotk
+            metrics:
+              - name: resource_info
+                help: "Ready state of a HelmRelease"
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath: {name: [metadata, name]}
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  suspended: [spec, suspend]
+                  revision: [status, history, "0", chartVersion]
+                  chart_name: [status, history, "0", chartName]
+                  chart_app_version: [status, history, "0", appVersion]
+                  chart_source_name: [spec, chart, spec, sourceRef, name]
+          - groupVersionKind: {group: source.toolkit.fluxcd.io, version: v1, kind: GitRepository}
+            metricNamePrefix: gotk
+            metrics:
+              - name: resource_info
+                help: "Ready state of a GitRepository"
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath: {name: [metadata, name]}
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  suspended: [spec, suspend]
+                  revision: [status, artifact, revision]
+                  url: [spec, url]
+          - groupVersionKind: {group: source.toolkit.fluxcd.io, version: v1, kind: HelmRepository}
+            metricNamePrefix: gotk
+            metrics:
+              - name: resource_info
+                help: "Ready state of a HelmRepository"
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath: {name: [metadata, name]}
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  suspended: [spec, suspend]
+                  url: [spec, url]
+          - groupVersionKind: {group: image.toolkit.fluxcd.io, version: v1, kind: ImageUpdateAutomation}
+            metricNamePrefix: gotk
+            metrics:
+              - name: resource_info
+                help: "Ready state of a ImageUpdateAutomation"
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath: {name: [metadata, name]}
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  suspended: [spec, suspend]
+          - groupVersionKind: {group: external-secrets.io, version: v1, kind: ExternalSecret}
+            metricNamePrefix: eso
+            metrics:
+              - name: resource_info
+                help: "Ready state of a ExternalSecret"
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath: {name: [metadata, name]}
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  suspended: [spec, suspend]
   resources:
     requests:
       cpu: 10m
@@ -303,3 +404,21 @@ serverFiles:
             labels: {severity: warning}
             annotations:
               summary: "Alertmanager cannot deliver to {{ $labels.integration }}: phone alerts are failing (ntfy URL/secret alertmanager-ntfy?)."
+          - alert: FluxObjectNotReady
+            expr: gotk_resource_info{ready="False"} == 1
+            for: 15m
+            labels: {severity: warning}
+            annotations:
+              summary: "Flux {{ $labels.customresource_kind }} {{ $labels.exported_namespace }}/{{ $labels.name }} is not Ready for 15m. Run `kubectl -n flux-system describe` on it (docs/runbooks/change-with-flux.md)."
+          - alert: FluxSuspendedTooLong
+            expr: gotk_resource_info{suspended="true"} == 1
+            for: 6h
+            labels: {severity: warning}
+            annotations:
+              summary: "Flux {{ $labels.customresource_kind }} {{ $labels.name }} has been suspended for 6h: resume it (flux resume) if the maintenance is over."
+          - alert: ExternalSecretNotSynced
+            expr: eso_resource_info{ready!="True"} == 1
+            for: 15m
+            labels: {severity: warning}
+            annotations:
+              summary: "ExternalSecret {{ $labels.exported_namespace }}/{{ $labels.name }} is not synced for 15m (OpenBao sealed or secret path missing: docs/runbooks/secrets.md)."

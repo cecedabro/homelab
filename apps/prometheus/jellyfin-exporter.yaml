@@ -1,0 +1,111 @@
+# Jellyfin streams for Grafana: a tiny read-only exporter (Python stdlib, script below) that asks Jellyfin for the active
+# sessions and library counts with the existing API key (Secret jellyfin-api, key api-key) and serves /metrics.
+# No user names or titles are exported, only counts per play method. It lives in the media namespace because a Secret
+# cannot be read across namespaces; Prometheus finds it through the prometheus.io/* annotations.
+# Undo: remove the line from apps/kustomization.yaml (prune is off: also `kubectl -n media delete deploy,cm jellyfin-exporter`).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jellyfin-exporter
+  namespace: media
+data:
+  exporter.py: |
+    import json, os, urllib.request
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    BASE = os.environ.get("JELLYFIN_URL", "http://jellyfin.media.svc.cluster.local:8096")
+    KEY = os.environ["JELLYFIN_API_KEY"]
+
+    def get(path):
+        req = urllib.request.Request(BASE + path, headers={"X-Emby-Token": KEY})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return json.load(r)
+
+    def metrics():
+        out = []
+        try:
+            sessions = get("/Sessions?activeWithinSeconds=300")
+            counts = get("/Items/Counts")
+            by = {"DirectPlay": 0, "DirectStream": 0, "Transcode": 0}
+            video_tc = 0
+            for s in sessions:
+                if not s.get("NowPlayingItem"):
+                    continue
+                m = (s.get("PlayState") or {}).get("PlayMethod") or "DirectPlay"
+                by[m] = by.get(m, 0) + 1
+                ti = s.get("TranscodingInfo") or {}
+                if m == "Transcode" and not ti.get("IsVideoDirect", True):
+                    video_tc += 1
+            out.append("# TYPE jellyfin_up gauge\njellyfin_up 1")
+            out.append("# TYPE jellyfin_streams gauge")
+            for m, n in by.items():
+                out.append('jellyfin_streams{play_method="%s"} %d' % (m, n))
+            out.append("# TYPE jellyfin_video_transcodes gauge\njellyfin_video_transcodes %d" % video_tc)
+            out.append("# TYPE jellyfin_sessions_active gauge\njellyfin_sessions_active %d" % len(sessions))
+            out.append("# TYPE jellyfin_items gauge")
+            for k, label in (("MovieCount", "movies"), ("SeriesCount", "series"), ("EpisodeCount", "episodes"), ("SongCount", "songs"), ("BookCount", "books")):
+                if k in counts:
+                    out.append('jellyfin_items{type="%s"} %d' % (label, counts[k]))
+        except Exception as e:
+            out = ["# TYPE jellyfin_up gauge\njellyfin_up 0"]
+            print("scrape failed:", e, flush=True)
+        return "\n".join(out) + "\n"
+
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = metrics().encode() if self.path.startswith("/metrics") else b"ok\n"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; version=0.0.4")
+            self.end_headers()
+            self.wfile.write(body)
+        def log_message(self, *a):
+            pass
+
+    HTTPServer(("", 9780), H).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jellyfin-exporter
+  namespace: media
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jellyfin-exporter
+  template:
+    metadata:
+      labels:
+        app: jellyfin-exporter
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9780"
+        prometheus.io/path: "/metrics"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      containers:
+        - name: exporter
+          image: python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+          command: [python, -u, /app/exporter.py]
+          env:
+            - name: JELLYFIN_API_KEY
+              valueFrom:
+                secretKeyRef: {name: jellyfin-api, key: api-key}
+          ports:
+            - {name: metrics, containerPort: 9780}
+          readinessProbe:
+            httpGet: {path: /healthz, port: metrics}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: app, mountPath: /app}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+      volumes:
+        - name: app
+          configMap: {name: jellyfin-exporter}

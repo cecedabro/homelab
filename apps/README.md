@@ -7,7 +7,7 @@ One folder per app. Apps are grouped by area (Flux still applies `apps/` as one 
 |---|---|
 | `platform/` | cluster plumbing: cert-manager, cloudflare, descheduler, external-secrets, flux, homepage, k3s-backup, backup-offsite, longhorn, metallb, network-policies, openbao, portainer, system-upgrade, traefik |
 | `media/` | media and music stack: jellyfin, sonarr, radarr, readarr, prowlarr, bazarr, seerr, qbittorrent, flaresolverr, lidarr, navidrome, nfs-media, media-shared |
-| `monitoring/` | grafana, prometheus |
+| `monitoring/` | grafana, prometheus (still at `apps/grafana/` and `apps/prometheus/` until the monitoring session is idle; then they move here) |
 | `projects/` | own and peer apps: ai-agent, dewdrop, scrum-agent, searxng, weatherstation, woodshed, open-webui, hva, nextcloud, minecraft |
 | `ruilingen/`, `ruilingen-test/` | Ruilingen (protected; stays at top level, moved only with the owner's yes) |
 

@@ -45,3 +45,5 @@ incident files and some comments inside manifests and values files still say the
 | `apps/hva/` | `apps/projects/hva/` | 2026-12-21 |
 | `apps/nextcloud/` | `apps/projects/nextcloud/` | 2026-12-21 |
 | `apps/minecraft/` | `apps/projects/minecraft/` | 2026-12-21 |
+| `cluster/metallb-config.yaml` | `docs/archive/legacy-cluster/metallb-config.yaml` (superseded, not applied) | 2026-12-21 |
+| `infrastructure/longhorn/values.yaml` (empty) | `docs/archive/legacy-cluster/longhorn-values-empty.yaml` | 2026-12-21 |

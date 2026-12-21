@@ -40,9 +40,9 @@ the portfolio site, two Minecraft Bedrock servers (see `apps/projects/minecraft/
 ## Repo layout
 | Path | What |
 |---|---|
-| `apps/<name>/` | manifests and Helm values per app; `apps/kustomization.yaml` lists what Flux applies, `apps/platform/flux/` holds HelmRepositories and HelmReleases |
+| `apps/<group>/<name>/` | groups `platform`, `media`, `projects` (see `apps/README.md`); manifests and Helm values per app; `apps/kustomization.yaml` lists what Flux applies, `apps/platform/flux/` holds HelmRepositories and HelmReleases |
 | `clusters/homelab/` | Flux bootstrap and the Kustomization `apps` |
-| `cluster/`, `infrastructure/` | MetalLB config and Longhorn values (to be merged, see the restructure plan) |
+| `docs/archive/legacy-cluster/` | superseded files of the old `cluster/` and `infrastructure/` folders (not applied) |
 | `docs/` | architecture, runbooks, incidents, change log, plans |
 | `scripts/` | check and helper scripts (`scripts/check.sh` is the local and CI check) |
 

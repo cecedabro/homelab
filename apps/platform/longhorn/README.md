@@ -1,7 +1,7 @@
 # longhorn
 
 ## Purpose and URL
-Longhorn recurring jobs (daily backup 02:00, weekly trim) and the Helm values; the chart itself is in `infrastructure/longhorn/values.yaml`.
+Longhorn recurring jobs (daily backup 02:00, weekly trim) and the Helm values; the chart values are `values.yaml` here (the old `infrastructure/longhorn/values.yaml` was an empty file, now in `docs/archive/legacy-cluster/`).
 
 ## Owner area
 main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).

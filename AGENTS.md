@@ -24,13 +24,13 @@ docs linked below; load only the one you need.
 | Task runbooks (unseal, restart, add app/node, restore) | [docs/operations.md](docs/operations.md) |
 | Past bugs and fixes | [docs/incidents/README.md](docs/incidents/README.md) |
 | History of cluster changes with undo steps | `docs/changes/` (index: `docs/changes/INDEX.md`, by date: `docs/TIMELINE.md`) |
-| One app | `apps/<name>/README.md` (template `apps/README-TEMPLATE.md`) |
+| One app | `apps/<group>/<name>/README.md` (groups: platform, media, monitoring, projects; map of old paths: `docs/path-map.md`) (template `apps/README-TEMPLATE.md`) |
 | Runbooks, decisions, open follow-ups | `docs/runbooks/`, `docs/decisions/`, `docs/open-followups.md` |
 | Monthly docs check | `docs/runbooks/docs-health.md` |
 
 ## Areas and owners
 Sessions share one checkout. Stay in your area; ask the main infrastructure chat for anything shared.
-Main infrastructure chat (cluster, Flux, storage, network, secrets, docs structure); media-stack (`apps/` Jellyfin,
+Main infrastructure chat (cluster, Flux, storage, network, secrets, docs structure); media-stack (`apps/media/` Jellyfin,
 Sonarr, Radarr, Prowlarr, Readarr, Bazarr, Seerr, qBittorrent); music-stack (Lidarr, Navidrome); monitoring
 (Prometheus, Grafana, Alertmanager, Homepage alerts, `docs/monitoring-plan.md`); hardware (nodes, disks, NAS);
 Ruilingen peer (own repo `cecedabro/ruilingen-portaal`, `apps/ruilingen*`; owner approval needed, see rules);
@@ -39,7 +39,7 @@ weatherstation and local AI agent peers (own repos; `apps/projects/weatherstatio
 
 ## How to make a change
 1. `git pull --rebase --autostash`, read the app README and `docs/incidents/` for earlier cases.
-2. Edit manifests/values under `apps/<name>/`; plain manifests must also be listed in `apps/kustomization.yaml`.
+2. Edit manifests/values under `apps/<group>/<name>/`; plain manifests must also be listed in `apps/kustomization.yaml`.
 3. `scripts/check.sh` (renders `kubectl kustomize apps/`, lints YAML, checks READMEs, indexes, the rule block).
 4. Add the change-log row (undo steps!), plus an incident file if it fixed something. Commit only your files.
 5. Push to `main`; force a sync if in a hurry:

@@ -203,3 +203,4 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | Repo restructure phase 5, group 1 of 4 | [changes-2026-12.md](changes-2026-12.md#2026-12-21-11) |
 | 2026-12-21 | Repo restructure phase 5, group 2 of 4 | [changes-2026-12.md](changes-2026-12.md#2026-12-21-12) |
 | 2026-12-21 | Repo restructure phase 5, group 3 of 4 | [changes-2026-12.md](changes-2026-12.md#2026-12-21-13) |
+| 2026-12-21 | Repo restructure phase 5, group 4 | [changes-2026-12.md](changes-2026-12.md#2026-12-21-15) |

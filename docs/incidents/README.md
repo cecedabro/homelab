@@ -10,7 +10,8 @@ in the same session, and commits it together with any manifest change.
 1. Copy `TEMPLATE.md` to `docs/incidents/YYYY-MM-DD-short-slug.md` (date = day it was noticed).
 2. Fill in every heading. Short and concrete beats complete: exact commands, exact log lines, numbers.
    Write "unknown" instead of guessing. Never paste secrets, tokens or passwords.
-3. Add one line to the index below (newest first) and set `Status`.
+3. Add one line to the index below (newest first): date, link, area (media, minecraft, storage, network, ...) and `Status`.
+   `docs/TIMELINE.md` is built from this table by `scripts/changes-index.sh`: run it afterwards.
 4. If the fix changed the cluster (manifest, config, restart procedure), also add a row with undo steps
    to `docs/changes/changes-YYYY-MM.md` as usual and link the two.
 5. If it can recur, put the quick check + fix in the file's "Next time" section. That section is what
@@ -26,11 +27,11 @@ in the same session, and commits it together with any manifest change.
 - Do not claim a root cause you did not show. "Fixed by restart, cause unknown" is a valid result.
 
 ## Index (newest first)
-| Date | Incident | Status |
-|---|---|---|
-| 2026-12-16 | [Two episode torrents stalled at 0 B/s (dead or one-seeder swarms)](2026-12-16-torrents-stalled-no-seeders.md) | Fixed (to be confirmed) |
-| 2026-12-12 | [Jellyfin cache volume fills to 100% during long 4K streams](2026-12-12-jellyfin-cache-pvc-full.md) | Fixed (to be confirmed) |
-| 2026-12-12 | [Minecraft: two servers crash-loop after restart (server-udp-ports)](2026-12-12-minecraft-udp-ports-crashloop.md) | Fixed |
-| 2026-12-09 | [qBittorrent: no traffic until the pod is restarted](2026-12-09-qbittorrent-no-traffic.md) | Mitigated (restart); cause open |
-| 2026-10-13 | Minecraft Bedrock 1.26.52 switched to NetherNet, players could not connect (no file; see `docs/changes/changes-2026-10.md` "Minecraft" and `apps/minecraft/service-nethernet.yaml`) | Fixed |
-| 2026-07/08 | qBittorrent + gluetun with ProtonVPN kept failing (commits `7f240d3`, `d9cbaf5`, `f4e17eb`, `9e860da`); fixed by switching to Mullvad (`d4f3390`) | Fixed |
+| Date | Incident | Area | Status |
+|---|---|---|---|
+| 2026-12-16 | [Two episode torrents stalled at 0 B/s (dead or one-seeder swarms)](2026-12-16-torrents-stalled-no-seeders.md) | media | Fixed (to be confirmed) |
+| 2026-12-12 | [Jellyfin cache volume fills to 100% during long 4K streams](2026-12-12-jellyfin-cache-pvc-full.md) | media | Fixed (to be confirmed) |
+| 2026-12-12 | [Minecraft: two servers crash-loop after restart (server-udp-ports)](2026-12-12-minecraft-udp-ports-crashloop.md) | minecraft | Fixed |
+| 2026-12-09 | [qBittorrent: no traffic until the pod is restarted](2026-12-09-qbittorrent-no-traffic.md) | media | Mitigated (restart); cause open |
+| 2026-10-13 | Minecraft Bedrock 1.26.52 switched to NetherNet, players could not connect (no file; see `docs/changes/changes-2026-10.md` "Minecraft" and `apps/minecraft/service-nethernet.yaml`) | minecraft | Fixed |
+| 2026-07/08 | qBittorrent + gluetun with ProtonVPN kept failing (commits `7f240d3`, `d9cbaf5`, `f4e17eb`, `9e860da`); fixed by switching to Mullvad (`d4f3390`) | media | Fixed |

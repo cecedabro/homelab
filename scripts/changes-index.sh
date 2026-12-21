@@ -3,7 +3,7 @@
 # Usage: scripts/changes-index.sh          rewrite both files
 #        scripts/changes-index.sh --check  fail if they are stale (used by scripts/check.sh and CI)
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 CATS="app-new app-change incident node storage network secret monitoring backup ruilingen docs"
 out=${TMPDIR:-/tmp}/changes-index.$$; mkdir -p "$out"; trap 'rm -rf "$out"' EXIT
 
@@ -40,7 +40,7 @@ done | LC_ALL=C sort -t$'\t' -k1,1 -s > "$out/rows.tsv"
 # incidents: "| date | [title](file.md) ..." rows of the incident index
 awk -F'|' '/^\| 20[0-9-]+(\/[0-9]+)? \|/ {
     d=$2; gsub(/ /,"",d); t=$3
-    if (match(t,/\[[^]]*\]\([^)]*\)/)) { l=substr(t,RSTART,RLENGTH); sub(/^\[/,"",l); txt=l; sub(/\].*/,"",txt); fl=l; sub(/^[^(]*\(/,"",fl); sub(/\)$/,"",fl); print d "\tincident\t" txt "\tincidents/" fl }
+    if (match(t,/\[[^]]*\]\([^)]*\)/)) { l=substr(t,RSTART,RLENGTH); sub(/^\[/,"",l); txt=l; sub(/\].*/,"",txt); fl=l; sub(/^.*\]\(/,"",fl); sub(/\)$/,"",fl); print d "\tincident\t" txt "\tincidents/" fl }
     else { txt=t; gsub(/^ +| +$/,"",txt); sub(/ \(.*/,"",txt); print d "\tincident\t" txt "\tincidents/README.md" }
   }' docs/incidents/README.md > "$out/inc.tsv"
 

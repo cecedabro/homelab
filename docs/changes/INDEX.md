@@ -197,3 +197,4 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | Repo restructure phase 1 (2026-12-21, owner approved all phases, plan `docs/repo-restructure-plan.md`) | [changes-2026-12.md](changes-2026-12.md#2026-12-21-6) |
 | 2026-12-21 | Repo restructure phase 2 (2026-12-21) | [changes-2026-12.md](changes-2026-12.md#2026-12-21-7) |
 | 2026-12-21 | Repo restructure phase 3 (2026-12-21) | [changes-2026-12.md](changes-2026-12.md#2026-12-21-8) |
+| 2026-12-21 | Repo restructure phase 4 (2026-12-21) | [changes-2026-12.md](changes-2026-12.md#2026-12-21-9) |

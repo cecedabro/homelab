@@ -13,6 +13,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-21 | change [docs] | Repo restructure phase 1 (2026-12-21, owner approved all phases, plan `docs/repo-restructure-plan.md`) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-6) |
 | 2026-12-21 | change [docs] | Repo restructure phase 2 (2026-12-21) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-7) |
 | 2026-12-21 | change [docs] | Repo restructure phase 3 (2026-12-21) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-8) |
+| 2026-12-21 | change [docs] | Repo restructure phase 4 (2026-12-21) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-9) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-1) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A verified | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-2) |
 | 2026-12-20 | change [ruilingen] | Ruilingen move rehearsal on a copy of the real data | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-3) |
@@ -22,7 +23,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-20 | change [node] | Root filesystem grown to the whole disk on `k3s-worker-04` and `k3s-gpu-01` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-7) |
 | 2026-12-16 | change [incident] | Stalled torrents replaced (2026-12-16, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-16-1) |
 | 2026-12-16 | change [app-change] | Prowlarr application "Readarr" repointed | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-16-2) |
-| 2026-12-16 | incident | Two episode torrents stalled at 0 B/s (dead or one-seeder swarms) | [incidents/dead or one-seeder swarms)](2026-12-16-torrents-stalled-no-seeders.md](incidents/dead or one-seeder swarms)](2026-12-16-torrents-stalled-no-seeders.md) |
+| 2026-12-16 | incident | Two episode torrents stalled at 0 B/s (dead or one-seeder swarms) | [incidents/2026-12-16-torrents-stalled-no-seeders.md](incidents/2026-12-16-torrents-stalled-no-seeders.md) |
 | 2026-12-15 | change [ruilingen] | Ruilingen test copy (2026-12-15, requested by the Ruilingen.app session, owner approved in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-15-1) |
 | 2026-12-15 | change [ruilingen] | Ruilingen test copy now follows the `dev` branch instead of `main` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-15-2) |
 | 2026-12-15 | change [ruilingen] | Ruilingen test copy went live | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-15-3) |
@@ -33,7 +34,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-12 | change [app-change] | Jellyfin transcoding | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-12-2) |
 | 2026-12-12 | change [app-change] | Game of Thrones S04 finished | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-12-3) |
 | 2026-12-12 | incident | Jellyfin cache volume fills to 100% during long 4K streams | [incidents/2026-12-12-jellyfin-cache-pvc-full.md](incidents/2026-12-12-jellyfin-cache-pvc-full.md) |
-| 2026-12-12 | incident | Minecraft: two servers crash-loop after restart (server-udp-ports) | [incidents/server-udp-ports)](2026-12-12-minecraft-udp-ports-crashloop.md](incidents/server-udp-ports)](2026-12-12-minecraft-udp-ports-crashloop.md) |
+| 2026-12-12 | incident | Minecraft: two servers crash-loop after restart (server-udp-ports) | [incidents/2026-12-12-minecraft-udp-ports-crashloop.md](incidents/2026-12-12-minecraft-udp-ports-crashloop.md) |
 | 2026-12-11 | change [node] | Planned full shutdown for a physical move | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-11-1) |
 | 2026-12-10 | change [app-change] | Bazarr settings changed via its API | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-10-1) |
 | 2026-12-10 | change [app-change] | Game of Thrones S04 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-10-2) |

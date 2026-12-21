@@ -39,3 +39,40 @@ resources:
     memory: 256Mi
   limits:
     memory: 768Mi
+
+# Dashboards in git. grafana.com ones are pinned by revision (downloaded at pod start); the hand-built
+# Cluster overview is the ConfigMap in dashboard-overview.yaml.
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+    providers:
+      - name: grafana-com
+        folder: Imported
+        type: file
+        disableDeletion: true
+        allowUiUpdates: false
+        options: {path: /var/lib/grafana/dashboards/grafana-com}
+      - name: homelab
+        folder: Homelab
+        type: file
+        disableDeletion: true
+        allowUiUpdates: false
+        options: {path: /var/lib/grafana/dashboards/homelab}
+
+dashboardsConfigMaps:
+  homelab: grafana-dashboard-overview
+
+dashboards:
+  grafana-com:
+    node-exporter-full: {gnetId: 1860, revision: 46, datasource: Prometheus}
+    k8s-global: {gnetId: 15757, revision: 47, datasource: Prometheus}
+    k8s-namespaces: {gnetId: 15758, revision: 48, datasource: Prometheus}
+    k8s-nodes: {gnetId: 15759, revision: 40, datasource: Prometheus}
+    k8s-pods: {gnetId: 15760, revision: 43, datasource: Prometheus}
+    k8s-api-server: {gnetId: 15761, revision: 22, datasource: Prometheus}
+    longhorn: {gnetId: 13032, revision: 6, datasource: Prometheus}
+    traefik: {gnetId: 17346, revision: 9, datasource: Prometheus}
+    cert-manager: {gnetId: 20842, revision: 3, datasource: Prometheus}
+    flux: {gnetId: 16714, revision: 1, datasource: Prometheus}
+    alertmanager: {gnetId: 9578, revision: 4, datasource: Prometheus}
+    prometheus: {gnetId: 19105, revision: 9, datasource: Prometheus}

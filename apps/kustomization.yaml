@@ -10,6 +10,7 @@ resources:
   - cert-manager/externalsecret-cloudflare.yaml
   - cloudflare/externalsecret.yaml
   - grafana/externalsecret.yaml
+  - grafana/dashboard-overview.yaml
   - hva/externalsecret-portfolio-db.yaml
   - jellyfin/externalsecret-api.yaml
   - nextcloud/externalsecret.yaml

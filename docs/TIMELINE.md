@@ -12,6 +12,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-21 | change [monitoring] | Monitoring Phase 2, GPU (2026-12-21) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-5) |
 | 2026-12-21 | change [docs] | Repo restructure phase 1 (2026-12-21, owner approved all phases, plan `docs/repo-restructure-plan.md`) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-6) |
 | 2026-12-21 | change [docs] | Repo restructure phase 2 (2026-12-21) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-7) |
+| 2026-12-21 | change [docs] | Repo restructure phase 3 (2026-12-21) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-8) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-1) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A verified | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-2) |
 | 2026-12-20 | change [ruilingen] | Ruilingen move rehearsal on a copy of the real data | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-3) |

@@ -10,6 +10,7 @@
 | [music-stack-plan.md](music-stack-plan.md) | Lidarr/Navidrome plan (music-stack session) |
 | [z400-power-management.md](z400-power-management.md) | power settings of the HP Z400 GPU node |
 | [maintenance/README.md](maintenance/README.md) | full-shutdown/move runbook of 2026-12-11 |
+| [decisions/README.md](decisions/README.md) | short ADRs: Postgres per app, Longhorn 3 replicas, MetalLB, Flux prune false, one OpenBao |
 | [repo-restructure-plan.md](repo-restructure-plan.md) | this documentation restructure: plan, decisions, status |
 | [changes-2026-10.md](changes-2026-10.md) | stub: the old single change log, now split by month |
 

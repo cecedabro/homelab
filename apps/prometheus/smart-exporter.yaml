@@ -40,13 +40,24 @@ spec:
       containers:
         - name: smart-exporter
           image: quay.io/prometheuscommunity/smartctl-exporter:v0.15.0
+          # Longhorn volumes show up on every node as /dev/sdX "VIRTUAL-DISK IET" iSCSI devices, which have no SMART:
+          # only real disks (any other vendor, and NVMe) are passed to the exporter.
+          command: ["/bin/sh", "-c"]
           args:
-            - --web.listen-address=:9633
-            - --smartctl.interval=120s
+            - |
+              set --
+              for d in /sys/block/sd* /sys/block/nvme*; do
+                [ -e "$d" ] || continue
+                case "$(cat $d/device/vendor 2>/dev/null)" in *IET*) continue;; esac
+                set -- "$@" --smartctl.device=/dev/$(basename $d)
+              done
+              echo "devices: $@"
+              exec /bin/smartctl_exporter --web.listen-address=:9633 --smartctl.interval=120s "$@"
           ports:
             - {name: metrics, containerPort: 9633}
           securityContext:
             privileged: true
+            runAsUser: 0
           volumeMounts:
             - {name: dev, mountPath: /dev}
           resources:

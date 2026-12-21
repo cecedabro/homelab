@@ -105,8 +105,16 @@ sources"). Then TV via Sonarr queue.
 **Later:** Bazarr subtitle status/button, AI assistant (the local llama-server on the PC or the cluster GPU, tool calls
 limited to the same safe actions, confirmation before requests), request notifications.
 
-## 7. Repo, build and deploy (this repo)
-- **Source:** `scopeo/` at the root of this repo (own `README.md`, `Dockerfile`, `pyproject.toml`, `requirements.lock`,
+## 7. Repo, build and deploy
+**Recommendation: its own repo `cecedabro/scopeo`** (like Ruilingen), manifests stay in this repo. Reasons: Flux commits to
+this repo's `main` all day (CI path filters and rebases get noisy); a release/tag pipeline per app is already proven with
+Ruilingen; sessions share this one checkout, so a separate repo lets the builder work in its own clone without colliding with
+other sessions; the app has its own dependency lock, Renovate and branch protection. Downside: two repos to keep in sync.
+Staying in this repo as `scopeo/` also works (below) if Cédric prefers; the builder must ask which one before starting.
+If separate: the CI, Dockerfile and tests live in the new repo (copy Ruilingen's `ci.yml`), and only
+`apps/projects/scopeo/` (manifests) and the Flux image automation entry live here.
+
+- **Source (if it stays in this repo):** `scopeo/` at the root of this repo (own `README.md`, `Dockerfile`, `pyproject.toml`, `requirements.lock`,
   `app/`, `migrations/`, `tests/`). Keep it out of `apps/` (that folder is Flux-applied manifests only).
 - **CI:** new workflow `.github/workflows/scopeo.yml` with `paths: ['scopeo/**']`: ruff, pytest against a Postgres service,
   alembic check, then build and push `ghcr.io/cecedabro/scopeo:<version-or-sha>` only on a tag `scopeo-vX.Y.Z` (releases)
@@ -143,13 +151,14 @@ limited to the same safe actions, confirmation before requests), request notific
   flow works once and the same link fails the second time; confirm `kubectl exec` env of the public pod holds no arr keys;
   `kubectl exec` network checks that the public pod cannot reach Radarr/qBittorrent directly.
 
-## 10. Open questions for Cédric (answer before Phase 1 ships)
-1. Hostname (own domain or subdomain of `cedricschippers.dev`)?
-2. Invite lifetime (48 h suggested) and device cookie lifetime (suggest 1 year, rolling).
-3. Admin page on an internal name in v1, or CLI only first? (CLI only is the safer start.)
-4. Dutch or English UI for v1?
-5. Should Scopeo users be created by hand (CLI) only, or auto-created at first login for any existing Jellyfin user
-   who redeemed an invite? (Plan assumes: invite is bound to a specific Jellyfin username entered by the admin.)
+## 10. Answers from Cédric (2026-12-21)
+1. Hostname: `scopeo.cedricschippers.dev`.
+2. Invite lifetime 48 h, device cookie 1 year rolling: accepted.
+3. Admin: **CLI only for v1**. An internal-only admin page can come later if the risk stays low.
+4. UI language: plain English.
+5. Users: not created by hand and not open sign-up: an invite is bound to a Jellyfin username entered by the admin;
+   the Scopeo user is created when that invite is redeemed.
+6. Repo: see the recommendation in section 7 (separate repo `cecedabro/scopeo`), **waiting for Cédric's confirmation**.
 
 ## 11. Rules for the builder
 - Follow `AGENTS.md` and `CLAUDE.md` in this repo: incident files, change log rows with undo steps, `git pull --rebase`

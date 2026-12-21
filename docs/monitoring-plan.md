@@ -88,6 +88,8 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 
 ### Phase 3: hardware health (about 1.5 h, medium risk)
 
+**Status: DONE 2026-12-21** (commits `9291200` to `534c892`). `smartctl_exporter` on all six nodes (privileged, hostPath `/dev`, owner approved), 10 disks incl. cp-01 NAS disks and NVMe (29 % used). Longhorn iSCSI devices and empty card-reader slots are filtered out in the start script. Dashboard "Hardware" and alert group `hardware` live; worker-01's 2+2 sectors are the baseline (the alert fires on growth). One test alert `MonitoringTest` sent through Alertmanager.
+
 - `smartctl_exporter` as a privileged DaemonSet on every node (boot SSDs, cp-01 NVMe, the four NAS disks), or the
   node-exporter textfile collector fed by a `smartctl` script.
 - Dashboard "Hardware": SMART status, reallocated/pending sectors, power-on hours, NVMe percentage used, spare,

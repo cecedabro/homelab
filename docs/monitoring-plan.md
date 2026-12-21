@@ -1,6 +1,6 @@
 # Monitoring plan: a complete picture of the cluster
 
-Status: **plan only, nothing deployed** (written and expanded 2026-12-21). Every step is a cluster change: log it in
+Status (2026-12-21): **Phase 1 done**, phases 2 to 7 approved by the owner and run one by one with a check after each. Alerts share the existing ntfy topic; a failed public-site probe is critical (phone buzz); logging wanted (keep it off worker-02); no SNMP/UPS/smart plug known. Every step is a cluster change: log it in
 `docs/changes-2026-10.md` with undo steps when done. Hand-made secrets are not in git; say so in the log.
 
 ## Goal
@@ -61,6 +61,8 @@ Each phase is its own commit and change-log row and is safe to stop after. Order
 if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 
 ### Phase 1: dashboards in git (about 45 min, low risk)
+
+**Status: DONE 2026-12-21** (commit `870168c`). 12 pinned grafana.com dashboards + hand-built "Cluster overview" (folder Homelab); all overview panels return data for all six nodes. Known gaps carried to Phase 5: Alertmanager is not scraped (its dashboard is empty) and Flux `gotk_resource_info` is missing (needs kube-state-metrics custom-resource config), so the Flux dashboard is partial.
 
 - In `apps/grafana/values.yaml`: `dashboardProviders` + `dashboards` using `gnetId` with a pinned `revision`
   (datasource `Prometheus`, uid `prometheus`). Candidates, confirm id and revision when building:

@@ -163,6 +163,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | Monitoring Phase 2, GPU (2026-12-21) | [changes-2026-12.md](changes-2026-12.md#2026-12-21-5) |
 | 2026-12-21 | Monitoring Phase 3, hardware health | [changes-2026-12.md](changes-2026-12.md#2026-12-21-18) |
 | 2026-12-21 | Monitoring Phase 5, backups and the monitoring stack itself | [changes-2026-12.md](changes-2026-12.md#2026-12-21-20) |
+| 2026-12-21 | Monitoring Phase 4a, uptime and apps | [changes-2026-12.md](changes-2026-12.md#2026-12-21-21) |
 
 ## [backup]
 

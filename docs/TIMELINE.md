@@ -25,6 +25,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-21 | change [monitoring] | Monitoring Phase 3, hardware health | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-18) |
 | 2026-12-21 | change [network] | Navidrome reachable from Woodshed | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-19) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 5, backups and the monitoring stack itself | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-20) |
+| 2026-12-21 | change [monitoring] | Monitoring Phase 4a, uptime and apps | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-21) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-1) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A verified | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-2) |
 | 2026-12-20 | change [ruilingen] | Ruilingen move rehearsal on a copy of the real data | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-3) |

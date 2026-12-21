@@ -96,7 +96,7 @@ configMapGenerator:
   - name: grafana-dashboards
     namespace: monitoring
     options: {disableNameSuffixHash: true}
-    files: [grafana/dashboards/cluster-overview.json, grafana/dashboards/gpu.json, grafana/dashboards/hardware.json]
+    files: [grafana/dashboards/cluster-overview.json, grafana/dashboards/gpu.json, grafana/dashboards/hardware.json, grafana/dashboards/apps-uptime.json]
   - {name: homepage-values, namespace: flux-system, files: [values.yaml=platform/homepage/values.yaml]}
   - {name: grafana-values, namespace: flux-system, files: [values.yaml=grafana/values.yaml]}
   - {name: prometheus-values, namespace: flux-system, files: [values.yaml=prometheus/values.yaml]}

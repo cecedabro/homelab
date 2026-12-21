@@ -90,6 +90,7 @@ NAS layout:
 ├── movies/      Radarr root folder  → Jellyfin "Movies" library
 ├── tv/          Sonarr root folder  → Jellyfin "Shows" library
 ├── books/       Readarr
+├── music/       Lidarr root folder → Navidrome (read-only)
 ├── downloads/   qBittorrent (seeding copies; imports are hardlinked, so no double space)
 ├── longhorn-backups/   Longhorn backup target (exported to the pod network 10.42.0.0/16)
 └── k3s-backups/        encrypted k3s datastore backups (root only)

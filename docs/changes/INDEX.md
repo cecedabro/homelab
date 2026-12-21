@@ -137,6 +137,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-10-27 | Public address added as a second entry in `server-udp-ports` | [changes-2026-10.md](changes-2026-10.md#2026-10-27-4) |
 | 2026-10-31 | Tailscale SSH policy | [changes-2026-10.md](changes-2026-10.md#2026-10-31-12) |
 | 2026-11-02 | PC SSH port 2222 -> 2223 so OpenShift Local | [changes-2026-11.md](changes-2026-11.md#2026-11-02-1) |
+| 2026-12-21 | Navidrome reachable from Woodshed | [changes-2026-12.md](changes-2026-12.md#2026-12-21-19) |
 
 ## [secret]
 

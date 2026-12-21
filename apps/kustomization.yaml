@@ -69,6 +69,7 @@ resources:
   - platform/homepage/pwa/pwa-configmap.yaml
   - platform/network-policies/hva.yaml
   - platform/network-policies/media.yaml
+  - platform/network-policies/navidrome.yaml
   - platform/network-policies/monitoring.yaml
   - platform/network-policies/nextcloud.yaml
   - platform/network-policies/portainer.yaml

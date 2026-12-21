@@ -2,14 +2,15 @@
 
 | Doc | What it is |
 |---|---|
-| [architecture.md](architecture.md) | how the cluster fits together (network, storage, secrets, apps, GitOps) |
-| [operations.md](operations.md) | everyday runbook (unseal, restart, nodes, backups, upgrades) |
+| [architecture.md](architecture.md) | overview and big picture; one file per layer in [architecture/](architecture/) |
+| [runbooks/README.md](runbooks/README.md) | one file per situation: unseal, restart, nodes, secrets, backups, add an app, full disk, ... ([operations.md](operations.md) is the old index) |
 | [incidents/README.md](incidents/README.md) | one file per bug or outage, with a "Next time" section |
-| [changes-2026-10.md](changes-2026-10.md) | change log with undo steps (October to December 2026; to be split by month) |
+| [changes/README.md](changes/README.md) | change log with undo steps, one file per month; [INDEX.md](changes/INDEX.md) by category, [TIMELINE.md](TIMELINE.md) by date |
 | [monitoring-plan.md](monitoring-plan.md) | monitoring plan (monitoring session) |
 | [music-stack-plan.md](music-stack-plan.md) | Lidarr/Navidrome plan (music-stack session) |
 | [z400-power-management.md](z400-power-management.md) | power settings of the HP Z400 GPU node |
 | [maintenance/README.md](maintenance/README.md) | full-shutdown/move runbook of 2026-12-11 |
 | [repo-restructure-plan.md](repo-restructure-plan.md) | this documentation restructure: plan, decisions, status |
+| [changes-2026-10.md](changes-2026-10.md) | stub: the old single change log, now split by month |
 
 Entry points: [../AGENTS.md](../AGENTS.md) (agents), [../README.md](../README.md) (humans).

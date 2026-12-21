@@ -1,7 +1,7 @@
 # Music stack plan (Lidarr + Navidrome + Soulseek)
 
 Status: PLAN ONLY (written 2026-12-21). Nothing in the cluster has changed. Owner: media session.
-Each phase needs Cédric's OK before it starts, and a row in `docs/changes-YYYY-MM.md` when it does.
+Each phase needs Cédric's OK before it starts, and a row in `docs/changes/changes-YYYY-MM.md` when it does.
 
 ## Goal
 One library at `/media/music`, fed by every free source (torrents through Prowlarr, Soulseek through slskd),

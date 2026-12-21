@@ -20,7 +20,7 @@ Root cause, or "unknown" plus the best hypothesis and why it is only a hypothesi
 
 ## Fix
 Exactly what was done (commands, commits, manifest changes). Anything that changed the cluster is
-also in `docs/changes-YYYY-MM.md` with undo steps.
+also in `docs/changes/changes-YYYY-MM.md` with undo steps.
 
 ## Verification
 How we know it is fixed (the same check that showed the problem, now passing).

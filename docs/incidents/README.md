@@ -12,7 +12,7 @@ in the same session, and commits it together with any manifest change.
    Write "unknown" instead of guessing. Never paste secrets, tokens or passwords.
 3. Add one line to the index below (newest first) and set `Status`.
 4. If the fix changed the cluster (manifest, config, restart procedure), also add a row with undo steps
-   to `docs/changes-YYYY-MM.md` as usual and link the two.
+   to `docs/changes/changes-YYYY-MM.md` as usual and link the two.
 5. If it can recur, put the quick check + fix in the file's "Next time" section. That section is what
    gets read first.
 6. A recurring problem is the same file, not a new one: add a dated line under "Recurrences".
@@ -22,7 +22,7 @@ in the same session, and commits it together with any manifest change.
 - Gather evidence before restarting anything (logs, counters, status), then restart. A restart wipes
   the evidence.
 - Restart pods of Flux-managed plain manifests with `kubectl -n <ns> delete pod -l app=<name>`, not
-  `rollout restart` (Flux strips the annotation and restarts the pod a second time; see operations.md).
+  `rollout restart` (Flux strips the annotation and restarts the pod a second time; see docs/runbooks/restart-an-app.md).
 - Do not claim a root cause you did not show. "Fixed by restart, cause unknown" is a valid result.
 
 ## Index (newest first)
@@ -32,5 +32,5 @@ in the same session, and commits it together with any manifest change.
 | 2026-12-12 | [Jellyfin cache volume fills to 100% during long 4K streams](2026-12-12-jellyfin-cache-pvc-full.md) | Fixed (to be confirmed) |
 | 2026-12-12 | [Minecraft: two servers crash-loop after restart (server-udp-ports)](2026-12-12-minecraft-udp-ports-crashloop.md) | Fixed |
 | 2026-12-09 | [qBittorrent: no traffic until the pod is restarted](2026-12-09-qbittorrent-no-traffic.md) | Mitigated (restart); cause open |
-| 2026-10-13 | Minecraft Bedrock 1.26.52 switched to NetherNet, players could not connect (no file; see `docs/changes-2026-10.md` "Minecraft" and `apps/minecraft/service-nethernet.yaml`) | Fixed |
+| 2026-10-13 | Minecraft Bedrock 1.26.52 switched to NetherNet, players could not connect (no file; see `docs/changes/changes-2026-10.md` "Minecraft" and `apps/minecraft/service-nethernet.yaml`) | Fixed |
 | 2026-07/08 | qBittorrent + gluetun with ProtonVPN kept failing (commits `7f240d3`, `d9cbaf5`, `f4e17eb`, `9e860da`); fixed by switching to Mullvad (`d4f3390`) | Fixed |

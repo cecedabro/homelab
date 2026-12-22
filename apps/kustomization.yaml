@@ -9,9 +9,13 @@ resources:
   - platform/external-secrets/clustersecretstore-openbao.yaml
   - platform/cert-manager/externalsecret-cloudflare.yaml
   - platform/cloudflare/externalsecret.yaml
-  - grafana/externalsecret.yaml
-  - prometheus/gpu-exporter.yaml
-  - prometheus/smart-exporter.yaml
+  - monitoring/grafana/externalsecret.yaml
+  - monitoring/prometheus/gpu-exporter.yaml
+  - monitoring/prometheus/smart-exporter.yaml
+  - monitoring/prometheus/blackbox-exporter.yaml
+  - monitoring/prometheus/jellyfin-exporter.yaml
+  - monitoring/prometheus/exportarr.yaml
+  - monitoring/prometheus/alloy-rbac.yaml
   - projects/hva/externalsecret-portfolio-db.yaml
   - media/jellyfin/externalsecret-api.yaml
   - projects/nextcloud/externalsecret.yaml
@@ -21,7 +25,7 @@ resources:
   - ruilingen/test/externalsecret.yaml
   - ruilingen/test/externalsecret-db.yaml
   - platform/backup-offsite/externalsecret.yaml
-  - prometheus/externalsecret-ntfy.yaml
+  - monitoring/prometheus/externalsecret-ntfy.yaml
   - platform/traefik/externalsecret-basic-auth-monitoring.yaml
   - platform/traefik/externalsecret-basic-auth-longhorn.yaml
   - platform/k3s-backup/externalsecret.yaml
@@ -41,6 +45,7 @@ resources:
   - projects/dewdrop
   - projects/weatherstation
   - projects/searxng
+  - projects/scopeo
   - media/qbittorrent/deployment.yaml
   - platform/k3s-backup/cronjob.yaml
   - platform/system-upgrade
@@ -70,6 +75,7 @@ resources:
   - platform/network-policies/hva.yaml
   - platform/network-policies/media.yaml
   - platform/network-policies/navidrome.yaml
+  - platform/network-policies/scopeo-seerr.yaml
   - platform/network-policies/monitoring.yaml
   - platform/network-policies/nextcloud.yaml
   - platform/network-policies/portainer.yaml
@@ -95,10 +101,12 @@ configMapGenerator:
   - name: grafana-dashboards
     namespace: monitoring
     options: {disableNameSuffixHash: true}
-    files: [grafana/dashboards/cluster-overview.json, grafana/dashboards/gpu.json, grafana/dashboards/hardware.json]
+    files: [monitoring/grafana/dashboards/cluster-overview.json, monitoring/grafana/dashboards/gpu.json, monitoring/grafana/dashboards/hardware.json, monitoring/grafana/dashboards/apps-uptime.json, monitoring/grafana/dashboards/logs.json]
   - {name: homepage-values, namespace: flux-system, files: [values.yaml=platform/homepage/values.yaml]}
-  - {name: grafana-values, namespace: flux-system, files: [values.yaml=grafana/values.yaml]}
-  - {name: prometheus-values, namespace: flux-system, files: [values.yaml=prometheus/values.yaml]}
+  - {name: grafana-values, namespace: flux-system, files: [values.yaml=monitoring/grafana/values.yaml]}
+  - {name: prometheus-values, namespace: flux-system, files: [values.yaml=monitoring/prometheus/values.yaml]}
+  - {name: loki-values, namespace: flux-system, files: [values.yaml=monitoring/prometheus/loki-values.yaml]}
+  - {name: alloy-values, namespace: flux-system, files: [values.yaml=monitoring/prometheus/alloy-values.yaml]}
   - {name: descheduler-values, namespace: flux-system, files: [values.yaml=platform/descheduler/values.yaml]}
   - {name: external-secrets-values, namespace: flux-system, files: [values.yaml=platform/external-secrets/values.yaml]}
   - {name: cert-manager-values, namespace: flux-system, files: [values.yaml=platform/cert-manager/values.yaml]}

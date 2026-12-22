@@ -1,0 +1,19 @@
+# Lets Scopeo (apps/projects/scopeo) call Seerr. Adds to the `default-ingress` policy of the media namespace
+# (policies are additive): only the Seerr pod and only its port. Undo: kubectl delete -f this file (and remove
+# it from apps/kustomization.yaml).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: seerr-from-scopeo
+  namespace: media
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: seerr-chart
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: scopeo}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}
+      ports:
+        - {protocol: TCP, port: 5055}

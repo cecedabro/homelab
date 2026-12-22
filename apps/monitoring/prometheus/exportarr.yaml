@@ -1,0 +1,160 @@
+# Exportarr: queue, missing items, health warnings and indexer state of the arr apps as Prometheus metrics.
+# One pod, one container per app (ports 9707-9712). The API keys come from OpenBao `secret/monitoring/exportarr`
+# (properties sonarr, radarr, readarr, prowlarr, lidarr, bazarr; entered by the owner in the OpenBao UI) through the
+# ExternalSecret below, so nothing secret is in git. Read-only calls to the apps in the media namespace.
+# Prometheus finds the containers with the `exportarr` job in apps/monitoring/prometheus/values.yaml.
+# Undo: remove the line from apps/kustomization.yaml (prune is off: also `kubectl -n monitoring delete deploy,externalsecret,secret exportarr...`).
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: exportarr-keys
+  namespace: monitoring
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao
+  target:
+    name: exportarr-keys
+    creationPolicy: Owner
+  data:
+    - secretKey: sonarr
+      remoteRef: {key: monitoring/exportarr, property: sonarr}
+    - secretKey: radarr
+      remoteRef: {key: monitoring/exportarr, property: radarr}
+    - secretKey: readarr
+      remoteRef: {key: monitoring/exportarr, property: readarr}
+    - secretKey: prowlarr
+      remoteRef: {key: monitoring/exportarr, property: prowlarr}
+    - secretKey: lidarr
+      remoteRef: {key: monitoring/exportarr, property: lidarr}
+    - secretKey: bazarr
+      remoteRef: {key: monitoring/exportarr, property: bazarr}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exportarr
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: exportarr
+  template:
+    metadata:
+      labels:
+        app: exportarr
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      containers:
+        - name: sonarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0@sha256:af535d94061cf97a52e1661945ffba78c03f9443eae7c0da1a80a5a4be56b520
+          args: [sonarr]
+          env:
+            - {name: PORT, value: "9707"}
+            - {name: URL, value: "http://sonarr.media.svc.cluster.local:8989"}
+            - name: APIKEY
+              valueFrom:
+                secretKeyRef: {name: exportarr-keys, key: sonarr}
+          ports:
+            - {name: sonarr, containerPort: 9707}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+        - name: radarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0@sha256:af535d94061cf97a52e1661945ffba78c03f9443eae7c0da1a80a5a4be56b520
+          args: [radarr]
+          env:
+            - {name: PORT, value: "9708"}
+            - {name: URL, value: "http://radarr.media.svc.cluster.local:7878"}
+            - name: APIKEY
+              valueFrom:
+                secretKeyRef: {name: exportarr-keys, key: radarr}
+          ports:
+            - {name: radarr, containerPort: 9708}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+        - name: readarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0@sha256:af535d94061cf97a52e1661945ffba78c03f9443eae7c0da1a80a5a4be56b520
+          args: [readarr]
+          env:
+            - {name: PORT, value: "9709"}
+            - {name: URL, value: "http://readarr.media.svc.cluster.local:8787"}
+            - name: APIKEY
+              valueFrom:
+                secretKeyRef: {name: exportarr-keys, key: readarr}
+          ports:
+            - {name: readarr, containerPort: 9709}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+        - name: prowlarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0@sha256:af535d94061cf97a52e1661945ffba78c03f9443eae7c0da1a80a5a4be56b520
+          args: [prowlarr]
+          env:
+            - {name: PORT, value: "9710"}
+            - {name: URL, value: "http://prowlarr.media.svc.cluster.local:9696"}
+            - name: APIKEY
+              valueFrom:
+                secretKeyRef: {name: exportarr-keys, key: prowlarr}
+          ports:
+            - {name: prowlarr, containerPort: 9710}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+        - name: lidarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0@sha256:af535d94061cf97a52e1661945ffba78c03f9443eae7c0da1a80a5a4be56b520
+          args: [lidarr]
+          env:
+            - {name: PORT, value: "9711"}
+            - {name: URL, value: "http://lidarr.media.svc.cluster.local:8686"}
+            - name: APIKEY
+              valueFrom:
+                secretKeyRef: {name: exportarr-keys, key: lidarr}
+          ports:
+            - {name: lidarr, containerPort: 9711}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+        - name: bazarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0@sha256:af535d94061cf97a52e1661945ffba78c03f9443eae7c0da1a80a5a4be56b520
+          args: [bazarr]
+          env:
+            - {name: PORT, value: "9712"}
+            - {name: URL, value: "http://bazarr.media.svc.cluster.local:6767"}
+            - name: APIKEY
+              valueFrom:
+                secretKeyRef: {name: exportarr-keys, key: bazarr}
+          ports:
+            - {name: bazarr, containerPort: 9712}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}

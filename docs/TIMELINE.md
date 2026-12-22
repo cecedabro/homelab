@@ -5,6 +5,16 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 
 | Date | Kind | Summary | Link |
 |---|---|---|---|
+| 2026-12-22 | change [monitoring] | Monitoring Phase 7, logs (2026-12-22, owner approved the log reading and the node placement in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-1) |
+| 2026-12-22 | change [monitoring] | Monitoring Phase 6 (the parts that need no hardware), network probes (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-2) |
+| 2026-12-22 | change [docs] | Repo restructure, last group | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-3) |
+| 2026-12-22 | change [app-change] | Temporary test of a small AI model on the GTX 1070 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-4) |
+| 2026-12-22 | change [app-new] | Scopeo, invite-only request portal | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-5) |
+| 2026-12-22 | change [monitoring] | Monitoring Phase 4a, arr exporters | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-6) |
+| 2026-12-22 | change [incident] | Scopeo image 0.2.0 -> 0.2.1 (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-7) |
+| 2026-12-22 | change [monitoring] | Homepage: new group "Monitoring" with direct links to the Grafana dashboards Cluster overview, Hardware, GP... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-8) |
+| 2026-12-22 | incident | All probes slow for ~20 min at 06:00 (upstream DNS timeouts) | [incidents/2026-12-22-dns-upstream-timeouts-slow-probes.md](incidents/2026-12-22-dns-upstream-timeouts-slow-probes.md) |
+| 2026-12-22 | incident | Scopeo crash-looped on its first deploy | [incidents/2026-12-22-scopeo-crashloop-first-deploy.md](incidents/2026-12-22-scopeo-crashloop-first-deploy.md) |
 | 2026-12-21 | change [storage] | NAS folder `/mnt/media-storage/music` created for the music stack | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-1) |
 | 2026-12-21 | change [app-new] | Music stack Phase 1 (2026-12-21, Cédric said go | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-2) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 1, dashboards in git | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-3) |
@@ -24,7 +34,15 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-21 | change [app-change] | Music: album covers and Led Zeppelin | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-17) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 3, hardware health | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-18) |
 | 2026-12-21 | change [network] | Navidrome reachable from Woodshed | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-19) |
-| 2026-12-21 | change [app-change] | Woodshed to music link (2026-12-21, requested by the Woodshed session | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-20) |
+| 2026-12-21 | change [app-change] | Woodshed to music link (2026-12-21, requested by the Woodshed session | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-27) |
+| 2026-12-21 | change [monitoring] | Monitoring Phase 5, backups and the monitoring stack itself | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-20) |
+| 2026-12-21 | change [monitoring] | Monitoring Phase 4a, uptime and apps | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-21) |
+| 2026-12-21 | change [monitoring] | Monitoring Phase 4b, Jellyfin streams | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-22) |
+| 2026-12-21 | change [app-change] | Seerr Guest account (2026-12-21, Cédric said do both) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-23) |
+| 2026-12-21 | change [app-change] | Seerr user Nassaukade (id 4) given auto-approve (2026-12-21, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-24) |
+| 2026-12-21 | change [app-change] | Bazarr: Dutch subtitles for all movies | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-25) |
+| 2026-12-21 | change [app-change] | Jellyfin refresh after new movies and subtitles | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-26) |
+| 2026-12-21 | incident | Seerr: requests from the Guest account never download | [incidents/2026-12-21-seerr-guest-requests-pending.md](incidents/2026-12-21-seerr-guest-requests-pending.md) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-1) |
 | 2026-12-20 | change [ruilingen] | Ruilingen production Postgres, phase A verified | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-2) |
 | 2026-12-20 | change [ruilingen] | Ruilingen move rehearsal on a copy of the real data | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-20-3) |

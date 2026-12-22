@@ -1,0 +1,5 @@
+#!/bin/sh
+# last night's Jellyfin 4K HDR->SDR + subtitle burn-in pipeline, output discarded. $1 = seconds of film, $2 = tag
+F="/media/movies/No Country for Old Men (2007)/No.Country.For.Old.Men.2007.Criterion.DV.2160p.UHD.BluRay.x265.HEVC.DTSHD.MA-SARTRE.mkv"
+/usr/lib/jellyfin-ffmpeg/ffmpeg -hide_banner -nostats -loglevel error -progress - -stats_period 5 -ss 600 -f matroska -init_hw_device cuda=cu:0 -filter_hw_device cu -hwaccel cuda -hwaccel_output_format cuda -noautorotate -hwaccel_flags +unsafe_output -threads 1 -canvas_size 1920x1080 -i "file:$F" -t $1 -noautoscale -codec:v:0 h264_nvenc -preset p1 -b:v 36191683 -maxrate 36191683 -bufsize 72383366 -profile:v:0 high -filter_complex "[0:3]scale,scale=-1:1608:fast_bilinear,crop,pad=max(3840\,iw):max(1608\,ih):(ow-iw)/2:(oh-ih)/2:black@0,crop=3840:1608,format=yuva420p,hwupload=derive_device=cuda[sub];[0:0]setparams=color_primaries=bt2020:color_trc=smpte2084:colorspace=bt2020nc,tonemap_cuda=format=yuv420p:p=bt709:t=bt709:m=bt709:tonemap=bt2390:peak=100:desat=0[main];[main][sub]overlay_cuda=eof_action=pass:repeatlast=0" -an -f null - 2>&1 | grep -E "speed|rror" | tr '\n' ' '
+echo; echo "$2 done"

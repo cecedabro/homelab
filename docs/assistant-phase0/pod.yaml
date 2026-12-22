@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: ai-bench}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: bench, namespace: ai-bench, labels: {app: ai-bench}}
+spec:
+  runtimeClassName: nvidia
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  nodeSelector: {kubernetes.io/hostname: k3s-gpu-01}
+  tolerations: [{key: dedicated, operator: Equal, value: gpu, effect: NoSchedule}]
+  containers:
+    - name: llama
+      image: ghcr.io/ggml-org/llama.cpp@sha256:53f16bfc104bf75dbb5744b585b934e52a5cd084662b175a6d616f692a42c245
+      command: [sleep, "28800"]
+      env:
+        - {name: NVIDIA_VISIBLE_DEVICES, value: all}
+        - {name: NVIDIA_DRIVER_CAPABILITIES, value: "graphics,compute,utility"}
+      resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {cpu: "3", memory: 3Gi}}
+      securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+      volumeMounts: [{name: models, mountPath: /models}]
+  volumes: [{name: models, emptyDir: {sizeLimit: 12Gi}}]

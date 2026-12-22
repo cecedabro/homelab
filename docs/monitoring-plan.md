@@ -64,7 +64,7 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 
 **Status: DONE 2026-12-21** (commit `870168c`). 12 pinned grafana.com dashboards + hand-built "Cluster overview" (folder Homelab); all overview panels return data for all six nodes. Known gaps carried to Phase 5: Alertmanager is not scraped (its dashboard is empty) and Flux `gotk_resource_info` is missing (needs kube-state-metrics custom-resource config), so the Flux dashboard is partial.
 
-- In `apps/grafana/values.yaml`: `dashboardProviders` + `dashboards` using `gnetId` with a pinned `revision`
+- In `apps/monitoring/grafana/values.yaml`: `dashboardProviders` + `dashboards` using `gnetId` with a pinned `revision`
   (datasource `Prometheus`, uid `prometheus`). Candidates, confirm id and revision when building:
   Node Exporter Full (1860), Kubernetes cluster/namespace/pod views (kube-state-metrics based), Longhorn (13032),
   Traefik 2 (4475 or the official), cert-manager, Flux cluster stats (the Flux repo dashboard JSON),
@@ -101,6 +101,8 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 
 ### Phase 4: apps, networking and uptime (about 3 h, split in sub-steps)
 
+**Status: MOSTLY DONE 2026-12-21/22.** Done: 4d blackbox probes + alerts (public site down is critical), 4b tun0 VPN alert (from cAdvisor, qBittorrent untouched), Jellyfin streams exporter, external-secrets scrape, Traefik panels, dashboard "Apps and uptime". Skipped by decision: Postgres exporter (owner: later, with the Ruilingen session), cloudflared metrics (probes cover the tunnel), MetalLB/OpenBao metrics (TLS-proxy/token auth). **Update 2026-12-22: arr exporters (4a) are DONE** (keys were added to OpenBao). Earlier note: the arr exporters (4a) waited for the owner: the owner puts the six API keys in OpenBao `secret/monitoring/exportarr` (properties sonarr, radarr, readarr, prowlarr, lidarr, bazarr); the finished manifest is ready (`exportarr.yaml.draft` in the session notes folder) and goes to `apps/monitoring/prometheus/exportarr.yaml`.
+
 - 4a. `exportarr` for Sonarr, Radarr, Readarr, Prowlarr, Bazarr (and Lidarr when it exists). API keys via
   ExternalSecret from OpenBao or existing Secrets, never in git. Dashboard: queue size, missing, health warnings,
   indexer status.
@@ -116,6 +118,8 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 - Done when each app has a panel and each alert has been seen firing once in a safe test.
 
 ### Phase 5: backups, cluster safety and the monitoring stack itself (about 2 h)
+
+**Status: DONE 2026-12-21 except the dead-man switch** (waits for the owner's healthchecks.io ping URL) **and the volume resize** (Longhorn refused 20 Gi: replica disk over-provisioned; see change log). Backup, cert, Flux, ExternalSecret, reboot, target-down and Prometheus-self alerts are live, plus inhibit rules and tuned repeat intervals.
 
 Backups are the biggest "silent failure" risk, so this phase is as important as the dashboards.
 - Backup freshness alerts: Longhorn recurring `daily-backup` last success, `k3s-datastore-backup`, nightly
@@ -133,11 +137,15 @@ Backups are the biggest "silent failure" risk, so this phase is as important as 
 
 ### Phase 6 (optional): network, power and fun metrics
 
+**Status: PARTLY DONE 2026-12-22.** DNS and internet probes + alerts are live. Not done: SNMP/power/UPS (no hardware), speed test, Minecraft exporter (NetherNet), weatherstation panels (not live): see the change log row of that day.
+
 - Router/switch via SNMP exporter if the hardware supports SNMP; WAN and DNS probes; internet speed test every
   few hours. Smart plug or P1/energy meter into Grafana for watts and monthly cost. UPS (NUT) once one exists.
 - Minecraft exporter (players, TPS), weatherstation data panels, AI agent job panels.
 
 ### Phase 7 (optional): logs
+
+**Status: DONE 2026-12-22.** Loki (14 d, 10 Gi, worker-04) + Alloy on six nodes with minimal RBAC (pods, pods/log); data source "Loki", dashboard "Logs". Memory after: worker-02 54 %.
 
 - Loki + Promtail (or Alloy), 7 to 14 days retention, on a Longhorn volume sized for it. Grafana "Explore" then
   answers "why did it restart". Check disk and RAM headroom first: workers have 7 to 8 GiB RAM and worker-02 is at

@@ -17,7 +17,7 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
 ## Monitoring and alerting
 
 Prometheus scrapes nodes, kube-state-metrics and Longhorn. Alert rules (in
-`apps/prometheus/values.yaml`): NodeDown, NodeDiskAlmostFull, NodeMemoryPressure,
+`apps/monitoring/prometheus/values.yaml`): NodeDown, NodeDiskAlmostFull, NodeMemoryPressure,
 NodeLinkNotGigabit, PodCrashLooping, PodNotReady, OpenBaoSealed, PersistentVolumeAlmostFull,
 LonghornVolumeDegraded, LonghornNodeDown. They show at
 https://alertmanager.home.cedricschippers.dev and are **pushed to the ntfy app** (public ntfy.sh, random

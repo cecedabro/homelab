@@ -1,0 +1,82 @@
+# Uptime probes: blackbox_exporter checks HTTPS sites from inside the cluster (public ones go out through the
+# Cloudflare tunnel, so the whole path is tested) and reports success, latency and TLS expiry.
+# Targets and alert rules live in apps/prometheus/values.yaml (jobs probe-public / probe-internal).
+# Undo: remove the line from apps/kustomization.yaml (prune is off: also `kubectl -n monitoring delete deploy,svc,cm blackbox-exporter`).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: blackbox-exporter
+  namespace: monitoring
+data:
+  blackbox.yml: |
+    modules:
+      # "up" = the site answers; redirects to a login (303/302) and auth walls (401/403) count as up
+      http_up:
+        prober: http
+        timeout: 10s
+        http:
+          method: GET
+          follow_redirects: false
+          valid_status_codes: [200, 204, 301, 302, 303, 307, 308, 401, 403]
+          preferred_ip_protocol: ip4
+          ip_protocol_fallback: false
+      # DNS answers an A query for a well-known name
+      dns_a:
+        prober: dns
+        timeout: 5s
+        dns:
+          query_name: cloudflare.com
+          query_type: A
+          preferred_ip_protocol: ip4
+          ip_protocol_fallback: false
+          valid_rcodes: [NOERROR]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blackbox-exporter
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: blackbox-exporter
+  template:
+    metadata:
+      labels:
+        app: blackbox-exporter
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+      containers:
+        - name: blackbox-exporter
+          image: quay.io/prometheus/blackbox-exporter:v0.30.0
+          args: [--config.file=/config/blackbox.yml]
+          ports:
+            - {name: http, containerPort: 9115}
+          readinessProbe:
+            httpGet: {path: /-/healthy, port: http}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: config, mountPath: /config}
+          resources:
+            requests: {cpu: 10m, memory: 24Mi}
+            limits: {memory: 96Mi}
+      volumes:
+        - name: config
+          configMap: {name: blackbox-exporter}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: blackbox-exporter
+  namespace: monitoring
+spec:
+  selector:
+    app: blackbox-exporter
+  ports:
+    - {name: http, port: 9115, targetPort: http}

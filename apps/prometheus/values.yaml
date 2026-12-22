@@ -254,6 +254,33 @@ extraScrapeConfigs: |
       - {source_labels: [__address__], target_label: __param_target}
       - {source_labels: [__param_target], target_label: instance}
       - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
+  # Internet and DNS health: can the cluster resolve names (CoreDNS, then the upstream resolvers) and reach the internet?
+  - job_name: probe-dns
+    metrics_path: /probe
+    params: {module: [dns_a]}
+    scrape_interval: 60s
+    static_configs:
+      - targets: ["10.43.0.10"]
+        labels: {kind: dns, resolver: coredns}
+      - targets: ["1.1.1.1"]
+        labels: {kind: dns, resolver: cloudflare-1.1.1.1}
+      - targets: ["9.9.9.9"]
+        labels: {kind: dns, resolver: quad9-9.9.9.9}
+    relabel_configs:
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [__param_target], target_label: instance}
+      - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
+  - job_name: probe-wan
+    metrics_path: /probe
+    params: {module: [http_up]}
+    scrape_interval: 60s
+    static_configs:
+      - targets: ["https://www.cloudflare.com/", "https://www.google.com/"]
+        labels: {kind: wan}
+    relabel_configs:
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [__param_target], target_label: instance}
+      - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
   # external-secrets controllers (plain /metrics on port 8080)
   - job_name: external-secrets
     kubernetes_sd_configs:
@@ -506,3 +533,16 @@ serverFiles:
             labels: {severity: critical}
             annotations:
               summary: "qBittorrent pod {{ $labels.pod }} has NO tun0 (VPN) interface. Check gluetun now (docs/runbooks/media-stack.md)."
+          - alert: ClusterDnsFailing
+            expr: probe_success{job="probe-dns",resolver="coredns"} == 0
+            for: 5m
+            labels: {severity: critical}
+            annotations:
+              summary: "Cluster DNS (CoreDNS) does not resolve names for 5m: apps and cert-manager will break. Check the coredns pod and the router's DNS."
+          - alert: InternetDown
+            # both WAN targets fail AND the public resolvers do not answer: the uplink is down (not just one site)
+            expr: (max(probe_success{job="probe-wan"}) == 0) and (max(probe_success{job="probe-dns",resolver!="coredns"}) == 0)
+            for: 5m
+            labels: {severity: warning}
+            annotations:
+              summary: "No internet from the cluster for 5m (router/ISP). The Cloudflare tunnel and public sites are down too."

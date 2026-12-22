@@ -1,210 +1,158 @@
-# Homelab assistant plan: an always-on helper that explains and carefully heals the cluster
+# Homelab assistant plan: a small always-on model that explains the cluster
 
-Status: **plan only, nothing built or deployed** (written 2026-12-21). Every cluster change in it is logged in
-`docs/changes/changes-YYYY-MM.md` with undo steps; secrets made by hand are not in git. Section 11 lists what
-the owner has to decide.
+Status: **plan only, nothing built or deployed.** Version 2, 2026-12-22 (replaces the version of 2026-12-21, see git
+history). What changed: it now follows the devbox pattern, promises less, and measures the model before anything is
+built around it. Section 9 lists what the owner decides.
 
-## 1. Goal and what it is not
+## 1. In short
 
-An assistant that is **always on and always available**, on the GTX 1070 in `k3s-gpu-01`, that can:
-- answer "why is X down?" and "what changed yesterday?" with evidence;
-- do a small set of safe tasks through fixed tools (for example add an album, retry an import);
-- **heal known failures** with prepared runbooks, and tell the owner about everything else.
+A 4B model on the GTX 1070 in `k3s-gpu-01`, always on. **Scripts collect the facts, the model puts them into words,
+and code checks what it says.** It explains alerts on the phone and answers "why is X down?". It starts read-only.
+Fixes are fixed scripts that work without the model. Hard questions go to the PC model, on request.
 
-It is not an engineer: it does not edit manifests, does not invent commands, and never touches the must-ask
-list (section 7). The big PC model (RTX 3080 Ti) is an optional "think harder" toggle, because the PC is often
-off (gaming, school, agent loop).
+## 2. What the devbox setup teaches
 
-## 2. What already exists (checked 2026-12-21)
+The devbox agent works because the harness is strict, not because the model is free to improvise. Same recipe here:
 
-| Piece | State | Reuse |
+| Devbox / Dewdrop today | The assistant |
+|---|---|
+| One small task per fresh session | One question or alert per fresh session, no long memory |
+| The harness decides "done" with `accept:` | Code decides if a fix worked (pod Ready, alert cleared) |
+| Tests written before the code | A question set with known answers, written before the build |
+| `.agent-protected` paths | Protected apps and actions have no tool at all |
+| Max 3 attempts, then skipped | One attempt, then "I don't know" with the raw facts |
+| Clear Source: the app researches, the model writes, quotes are checked word for word (`verify.py`) | Scripts gather, the model writes, quoted log lines and numbers are checked against the evidence |
+| `/v1` gateway with chat before batch, model lease | Same gateway, with the 1070 as a second backend (`small`) |
+| No Kubernetes token in the devbox | The model server gets none either; only the fact collector has a read-only one |
+
+The devbox itself is **not** the assistant's home: it holds a GitHub token and runs agent-written code. It builds the
+assistant through reviewed PRs, as it does for Dewdrop.
+
+## 3. What to expect from a 4B model
+
+| Job | Expectation |
+|---|---|
+| Turn an alert plus collected facts into two plain sentences | Good |
+| Pick the right check from a list of about 8 | Good, with mistakes; code validates the choice |
+| "What changed yesterday?" from git and the change log | Good, if the list is short |
+| Point at the telling line in 50 log lines | Usually |
+| Match a problem to an earlier incident file | Fair; keyword search does most of the work |
+| Combine several causes, find a new root cause | Poor: use the PC model or a Claude session |
+| Write manifests, choose commands, operate the cluster freely | No, not offered |
+
+**Test against the five incidents on file** (my estimate, to be proven in phase 0):
+
+| Incident | Would it have explained it? | Would it have fixed it? |
 |---|---|---|
-| GPU on gpu-01 | GTX 1070 8 GB; Jellyfin peak so far 254 MiB (thin sample, gpu-exporter running since 2026-12-21); node boot SSD 7 years old, 94 % wear indicator, 108 GB root | model host; keep model files on a Longhorn volume, not the boot disk |
-| Gateway | `agent-status` (Tailscale only): `/v1` OpenAI-style gateway, request queue (chat before agent work), model lease, wake-on-LAN waker, status page | add the 1070 as default backend and the PC as "deep" backend |
-| Dewdrop | FastAPI chat app, tool calling built in, profiles and rights (`chat`, `evidence`, `admin`), public via Cloudflare | reuse the chat engine, **not the public instance** |
-| Open WebUI | runs, still points at a dead Ollama address | quicker alternative front end (supports tool servers) |
-| Devbox + agent loop | OpenCode in `devbox-0`, judged tasks, PRs reviewed by the owner, no ServiceAccount token, restricted egress | builds the tool code via PRs; **never hosts it** |
-| Alertmanager + ntfy | 12 alert rules, critical and normal topic | trigger for the healer |
-| Monitoring rollout | Grafana dashboards, GPU exporter, SMART exporter in progress | data source for tools |
-| Incident docs, change log, `AGENTS.md` | rules, index, timeline | source for "what changed" and for drafting incident files |
-| Logs | not kept | needs Loki (monitoring plan phase 7) for log history |
+| qBittorrent no traffic (12-09) | Yes, with a `tun0` traffic check | No, protected (VPN) |
+| Jellyfin cache full (12-12) | Partly: which volume and since when, not the setting behind it | No |
+| Minecraft crash loop (12-12) | Yes, the log line says it | No, needed a config edit |
+| Torrents without seeders (12-16) | Partly, needs seeder data | No, needed a choice of release |
+| Seerr requests pending (12-21) | Yes, with a "pending requests" check | No, needed a rights change |
 
-## 3. Architecture
+So the value is **knowing sooner and searching less**. Automatic healing would have fixed none of the five. It stays
+in the plan as a small last step, not as the goal.
+
+## 4. Hardware (measured 2026-12-22)
+
+- GTX 1070, 8192 MiB, Pascal, driver 535 (CUDA 12.2). Peak use so far 904 MiB, peak load 86 %, 46 °C, from about 11
+  hours of data that includes a synthetic encoder test. **Not yet a real 4K evening.**
+- Node: 4 CPUs, 7.7 GiB RAM at 46 %, about 76 GiB free for Longhorn. Boot SSD is old, so the model file (about 3 GB) goes
+  on a Longhorn volume. SMART alerts are live.
+- **Model:** Qwen3.5 4B, 4-bit, 8k context: about 3.5 to 4 GB. The 9B would take about 6.5 GB and leaves
+  Jellyfin little room, so it is only tried if the 4B fails the test.
+- **Speed:** no measured 1070 figures found; calculators say 25 to 55 tok/s. Reading the prompt may be the slow part,
+  so evidence is capped at about 3,000 tokens. Phase 0 measures both.
+- **Server:** llama.cpp `llama-server`, image pinned to a CUDA 12 build. **CUDA 13 dropped Pascal**, so Renovate must
+  not bump it blindly. Vulkan is the fallback.
+- **Sharing:** same method as `gpu-exporter` (`runtimeClassName: nvidia`, no `nvidia.com/gpu` request), so Jellyfin
+  keeps its claim. There is no memory isolation: if Jellyfin runs short, the assistant is what gets stopped.
+
+## 5. How it fits together
 
 ```
- owner / phone                       Alertmanager
-   |                                      |
- internal chat UI  -----------------> assistant-gateway (own namespace, own ServiceAccount)
- (Tailscale/LAN only)                     |  - tool server (read tools, safe actions, confirm actions)
-                                          |  - healer (runbook runner, rate limits, circuit breaker)
-                                          |  - audit log + ntfy notifier
-                                          v
-                              model router (existing /v1 gateway)
-                               default: llama.cpp on gpu-01 (4B, resident)
-                               deep:    PC model (wakes the PC, warns if GPU busy)
+Alertmanager ──┐
+owner's chat ──┴─► assistant (read-only)
+                     1. pick checks     alert: fixed map; question: the model picks from the menu
+                     2. run checks      Kubernetes, Prometheus, git log, app APIs
+                     3. write answer    gateway /v1 ─► small (1070) | coder (PC, only on request)
+                     4. verify          quotes and numbers must be in the evidence
+                     └─► ntfy (short) + internal page (full evidence)
+
+fixer (separate pod, phase 4) ◄── "Fix it" button, or an allow-listed alert
 ```
 
-Rules that hold the design together:
-1. **The model only picks from a menu.** It chooses a tool or runbook and fills arguments; the service validates
-   them. The model never gets a shell, `kubectl`, manifests or API keys.
-2. **Healing is deterministic.** A runbook is a script written and reviewed by humans. The model may select it,
-   explain it and report on it; it cannot change it.
-3. **Enforcement lives outside the model**: read-only RBAC, NetworkPolicy, per-app scoped keys, argument
-   allow-lists, rate limits. A prompt cannot talk past them.
-4. **Tool output is data, never instructions** (logs, torrent names and release titles can contain injected text).
-5. **The chat UI is internal only.** No public hostname, no Dewdrop family users.
-6. **The code lives in git and reaches the cluster through Flux**, like everything else. Agent PRs are merged by
-   the owner.
+- If the model is down, the alert still arrives with the raw facts. **Alertmanager keeps its direct path to ntfy**; the
+  assistant only adds a second message.
+- ntfy.sh is an outside service: messages there stay short, without log lines, names or addresses.
+- **Chat:** a second, internal-only copy of Dewdrop with an `ops` profile. The public Dewdrop never gets these tools.
+- **Code:** a folder `assistant/` in `local-ai-agent` (existing tests, image pipeline and loops). That repo is public,
+  so test evidence is made up or cleaned. Manifests in `apps/projects/assistant/` here.
 
-## 4. Tools (the menu)
+### The checks (all read-only)
 
-Keep the menu short: small models degrade beyond about 10 to 15 tools. Prefer a few high-level tools that run
-several checks and return one summary.
+`cluster_status`, `why_is_down(app)`, `recent_changes(since)`, `media_status` (queues, pending Seerr requests, `tun0`
+traffic), `storage_status`, `backup_status`, `find_incident(words)`, `ask_big_model` (wakes the PC, asks first).
 
-| Tier | Tool | Purpose |
-|---|---|---|
-| Read | `cluster_status()` | nodes, pods not ready, restarts 24 h, firing alerts |
-| Read | `why_is_down(app)` | pod status, events, last logs, volume and VPN checks, recent changes for that app, one summary |
-| Read | `recent_changes(since)` | `git log`, Flux events, change-log rows, incident files |
-| Read | `metrics(query)` | named, prepared Prometheus queries (not free PromQL at first) |
-| Read | `media_status()` | *arr queues, qBittorrent state, Jellyfin sessions, indexer health |
-| Read | `backup_status()` | last Longhorn, k3s, B2 and Postgres dump results |
-| Safe action | `restart_pod(app)` | allow-list of plain-manifest, non-protected apps; documented command |
-| Safe action | `flux_reconcile()` | force reconcile (the documented annotation) |
-| Safe action | `retry_import(app, id)` / `search_missing(app)` | *arr API, scoped key |
-| Safe action | `add_album(artist, album)` | fixed Lidarr and Prowlarr steps, shows what it chose |
-| Safe action | `notify(text)` | ntfy |
-| Confirm | `bulk_search(...)`, `remove_from_queue(...)` | owner clicks yes in chat first |
-| None | manifests, volumes, secrets, OpenBao, Cloudflare, Ruilingen, VPN and torrent routing, nodes | no tool exists |
+## 6. Safety
 
-## 5. The healer
+- **Read access:** get, list and watch on pods, events, nodes, workloads, jobs and Flux objects. Never Secrets. Pod
+  logs only in listed namespaces; not `openbao`, not Ruilingen (user data; only its `/healthz` and pod status).
+- **App keys:** the *arr apps have no read-only API keys, so only the fact collector holds them and its code can only
+  send GET requests. The model never sees a key.
+- **Logs and torrent names are untrusted text.** They can at worst cause a wrong sentence, because the pod that reads
+  them cannot change anything.
+- **No tool, ever:** volumes, backups, Secrets, OpenBao, RBAC, Ruilingen, qBittorrent, gluetun, network policies,
+  Cloudflare, router, nodes, Flux settings, git pushes.
+- The new ServiceAccounts and roles (phases 2 and 4) and OpenBao paths need the owner's yes at that moment.
 
-- **Trigger:** an Alertmanager webhook (labels carry alert name, namespace, pod), plus a slow periodic check.
-- **Flow:** alert, gather facts (read tools), match a runbook by alert name and conditions, run it only if it is
-  on the auto-fix allow-list and within limits, verify the result after a wait, then notify with what happened.
-  Otherwise: notify with the diagnosis and propose the runbook (owner confirms).
-- **Levels per failure type:** L1 notify only; L2 auto-fix (allow-list); L3 ask first. New runbooks start at L1
-  and are promoted after they have been right several times.
-- **Limits:** at most 3 auto actions per hour per target and 10 per day overall; a circuit breaker stops a
-  runbook that fires again within 30 minutes of its last fix; never act while a Flux reconcile or a node drain is
-  in progress; a global kill switch (`ConfigMap` flag or `touch` file) turns healing off.
-- **First runbooks (from real incidents, see `docs/incidents/`):**
-  1. Stuck Longhorn volume: scale the deployment to 0, wait for `detached`, scale back (documented procedure).
-  2. Flux Kustomization or HelmRelease not ready: force reconcile once, then notify with the error.
-  3. Failed Job or Evicted pods piling up: remove old failed pods of known CronJobs (age over 7 days).
-  4. Plain-manifest pod CrashLooping with a known benign cause: `delete pod -l app=...` once.
-  5. Prometheus or Grafana down after a node reboot: wait, then restart once.
-- **Explicitly not auto-healed:** OpenBao sealed (owner unseals), qBittorrent or VPN problems (notify only,
-  never re-route traffic), anything on Ruilingen, volume replica problems, node failures, backups failing.
-- **Records:** every action writes an audit entry and a change-log row (category `[auto-heal]`) and drafts an
-  incident file from the template for the owner to review. A weekly summary goes to ntfy.
+## 7. Phases
 
-## 6. Model and hardware
+Each phase stands alone; stopping after any of them leaves something useful or nothing to clean up.
 
-- **Default model:** a 4B instruct model with good tool calling at 4-bit, resident in VRAM (~3 GB). Candidate
-  families: Qwen3 class; check what is current when building. Move to an 8B (~5 to 6 GB with context) only if the
-  answers on the test set are not good enough and Jellyfin still has headroom.
-- **Runtime:** llama.cpp server on gpu-01, context 8 to 16k with quantised KV cache, model files on a Longhorn
-  volume.
-- **Sharing the GPU:** first try the approach the GPU exporter already uses (NVIDIA runtime class without
-  requesting `nvidia.com/gpu`), so Jellyfin keeps its GPU request. Fallback: device-plugin time-slicing (a
-  cluster change, no VRAM isolation). Either way: watch Jellyfin's transcodes after the change.
-- **Gate before sizing:** one week of GPU data covering a 4K tone-mapped stream. If Jellyfin ever peaks above
-  ~3 GB, the 4B stays and the 8B is dropped.
-- **Deep toggle:** the gateway routes "deep" questions to the PC model; it wakes the PC, shows "waking up" and
-  refuses politely while the CV stack or an agent loop holds the GPU.
-- **Watch the host:** gpu-01's boot SSD is old. SMART alerts (monitoring phase 3) must be live before this goes
-  on that node.
+**Phase 0: measure first (go / no-go).**
+Write 40 test questions with fixed evidence and known answers, including the five incidents and some where "I don't
+know" is right. Run the 4B temporarily on the 1070: speed, memory, and Jellyfin with a real 4K transcode at the same time.
+*Go if:* right check in at least 90 %, no invented facts after verification, answer within 30 s, Jellyfin stays
+smooth. *If not:* try the 9B; if that fails too, build phase 2 with plain text templates and no model.
 
-## 7. Safety model (matches the owner's must-ask list)
+**Phase 1: the model as a service.** `llama-server` on gpu-01, reachable only by the gateway; alias `small` in the
+gateway; memory and speed on the GPU dashboard. Undo: remove the deployment and the alias.
 
-- No tool exists for: deleting pods that matter, volumes, backups, namespaces or apps; RBAC, ServiceAccounts,
-  privileged pods, pins; anything that interacts with Ruilingen (read-only checks of `/healthz` and status are
-  allowed); anything that lets torrent traffic bypass the VPN, plus qBittorrent, VPN sidecar and `tun0` settings;
-  OpenBao and secrets; Cloudflare, DNS, router, Tailscale; node actions; Flux `prune`; git pushes of manifests.
-- RBAC: a ServiceAccount with read-only access (get, list, watch on pods, events, nodes, Flux objects, jobs) plus
-  `delete pods` and `patch deployments/scale` only in the namespaces and for the names on the allow-list.
-- NetworkPolicy: the gateway may reach only the Kubernetes API, Prometheus, Alertmanager, the *arr APIs, Jellyfin,
-  qBittorrent read API, ntfy and the model backends.
-- Keys: one scoped key per app, stored in OpenBao via ExternalSecrets; never shown to the model.
-- Prompt injection: tool output is truncated, labelled as data, and never allowed to select tools by itself;
-  the model's tool choices are validated by code (argument allow-lists).
-- Every answer lists the tools it called; every action is in the audit log; the owner can read both in the UI.
-- Kill switch and "read-only mode" flag, both reachable from the owner's phone.
+**Phase 2: alert explainer (most of the value).** Alertmanager webhook, fixed map from alert to checks, short ntfy
+message, full evidence on an internal page. Run two weeks; the owner marks each message useful or not.
+*Continue if* most are useful.
 
-## 8. Phases
+**Phase 3: ask questions.** Internal Dewdrop with the `ops` profile and the menu above, plus "ask the big model".
 
-Each phase is its own commit (or PR) and change-log row, and safe to stop after. Work in a fresh session; the
-session asks the owner its questions directly.
+**Phase 4: a few fixes, by button.** Separate `fixer` pod with fixed scripts, no model inside, rights only in the
+namespaces it needs. First two: force a Flux reconcile, and restart one app from a short allow-list. The ntfy message links to
+the internal page with the button. Every use is logged with undo steps.
 
-### Phase 0: spec and decisions (about 2 h, no cluster change)
-- Write `docs/assistant-spec.md` from this plan: exact tool signatures, runbook list with levels, allow-lists,
-  RBAC and NetworkPolicy drafts, audit log format, test questions. Owner approves before any build.
-- Mine `docs/incidents/` and the change log for real failures to seed the runbooks and the test set.
+**Phase 5: automatic fixes, only if earned.** A fix may run by itself after it was pressed by hand and right at least 5
+times. Once per incident, at most 3 a day, verified afterwards, with an off switch. Otherwise it keeps asking.
 
-### Phase 1: read-only assistant (about 1 day)
-- `apps/assistant/` (namespace, ServiceAccount, read-only RBAC, NetworkPolicy, gateway deployment).
-- Read tools and the internal chat UI (Open WebUI repointed, or a Dewdrop-engine instance on a Tailscale-only
-  hostname); decide in Phase 0.
-- Model: the PC model through the existing gateway at first (works today, wakes on demand), so tools and UI can
-  be tested before the 1070 is involved.
-- Done when: 20 to 30 test questions answered correctly with the right tool calls, and no write path exists.
+**Later:** Loki, so "what happened at 03:00" can be answered (monitoring plan phase 7).
 
-### Phase 2: the 1070 always-on model (about half a day, medium risk)
-- Deploy llama.cpp on gpu-01 sharing the GPU; Longhorn volume for the model; route "default" to it.
-- Verify Jellyfin transcodes still work during and after; check VRAM peaks on the dashboard.
-- Done when: the test set passes on the 4B (or 8B), and Jellyfin is unaffected for a week.
-- Undo: remove the deployment and revert the router default.
+### Who builds what
+As with Dewdrop: Claude writes the spec, tests, prompts, RBAC and network policies; the local agent fills in the
+collectors, parsers and formatting in loops; the owner merges. The gateway change is a PR in `local-ai-agent`.
 
-### Phase 3: safe actions (about 1 day)
-- `restart_pod`, `flux_reconcile`, `retry_import`, `search_missing`, `add_album`, `notify`, each with
-  argument validation, rate limits and tests. Confirm flow in the UI for the confirm tier.
-- Done when: each action works on a test target and is audited; limits are proven by tests.
+## 8. Risks
 
-### Phase 4: the healer (about 1 to 2 days)
-- Alertmanager webhook receiver, runbook runner, circuit breaker, kill switch, change-log and incident drafts.
-- Start with runbooks 1 to 3 at **L1 (notify only)** for a week, then promote the ones that were right to L2.
-- Done when: a simulated failure on a test copy is detected, explained and (L2) fixed once, with verification.
+- **Confidently wrong answers:** the evidence is always shown; unverified quotes and numbers are removed.
+- **Jellyfin stutters:** tested in phase 0; the assistant gives way.
+- **Nobody reads it:** the two-week check after phase 2 decides whether to go on.
+- **Same failure domain:** if gpu-01 or the control plane is down, the assistant is too. Alerts must not depend on it.
+- **Ageing GPU:** Pascal support is ending; the image stays pinned and the model is replaceable behind its alias.
 
-### Phase 5: deep toggle and PC integration (about half a day)
-- Router "deep" path with wake handling and a busy-GPU message; priority lane so ops questions are not stuck
-  behind agent loops; a speed check after wake.
+## 9. Decisions for the owner
 
-### Phase 6: keep it healthy
-- Dead-man switch: an external check that the assistant and the alert path are alive.
-- Weekly digest; review audit log and false positives monthly; add runbooks only from real incidents.
-- Log history: Loki (monitoring plan phase 7) so "what happened at 03:00" works.
-- Evaluate on the test set whenever the model changes.
-
-## 9. Dependencies and order
-
-- Needs: monitoring phases 1 to 3 (dashboards, GPU data, SMART alerts on gpu-01) before Phase 2.
-- Helpful: Loki, the Alertmanager dead-man switch.
-- Coordinates with: the repo restructure (the new `apps/` layout, `AGENTS.md` rules), the music and media
-  sessions (the *arr API keys and app names), the weatherstation/AI-agent chats (gateway and Dewdrop changes live
-  in `~/local-ai-agent`; the gateway change is a PR there).
-
-## 10. Risks
-
-- Wrong or overconfident answers: always show the tool outputs used; test set; "I don't know" is allowed.
-- Auto-heal loops or making things worse: limits, circuit breaker, verification, kill switch, start at L1.
-- Prompt injection through logs or release names: data labelling, validation in code, tiny tool surface.
-- VRAM contention with Jellyfin: gate on measurements, 4B first, time-slicing only if needed.
-- Single points of failure: gpu-01 and the single control plane; dead-man switch outside the cluster.
-- Old SSD under gpu-01: SMART alerts first, model files on Longhorn.
-- Scope creep: new tools only from real needs; every tool needs a test and an owner-approved tier.
-
-## 11. Decisions for the owner
-
-1. Front end: Open WebUI (quick) or a Dewdrop-engine instance on a Tailscale-only hostname?
-2. Which failures may be auto-healed (L2) from day one, if any? Suggested: none, start at L1 for a week.
-3. Is the allow-list in section 5 and the "no tool exists" list in section 7 right?
-4. Should the assistant's notifications use the existing ntfy topics or a new one?
-5. 4B first and 8B only if needed, or go straight to the 8B?
-6. Is the PC "deep" toggle wanted in the first version, or later?
-7. Who owns it: a new area session (suggested) with the weatherstation/AI-agent chats for the gateway part?
+1. Start phase 0? It needs a temporary GPU pod next to Jellyfin and one evening's 4K stream.
+2. Chat as an internal Dewdrop copy (recommended), or Open WebUI (quicker, but without the checks on answers)?
+3. Alert explanations on the existing ntfy topic (recommended), or a new one?
+4. Which apps may be on the restart list in phase 4? Suggested: Homepage, SearXNG, Bazarr, Prowlarr.
 
 ## Not in scope
 
-Editing manifests or merging PRs by the assistant, voice interfaces, public access, replacing the Claude sessions
-for design and review work.
+Editing manifests, merging PRs, voice, public access, or replacing Claude sessions for design and real debugging.

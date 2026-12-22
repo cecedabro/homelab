@@ -10,6 +10,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-22 | change [docs] | Repo restructure, last group | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-3) |
 | 2026-12-22 | change [app-change] | Temporary test of a small AI model on the GTX 1070 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-4) |
 | 2026-12-22 | change [app-new] | Scopeo, invite-only request portal | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-5) |
+| 2026-12-22 | change [monitoring] | Monitoring Phase 4a, arr exporters | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-3) |
 | 2026-12-21 | change [storage] | NAS folder `/mnt/media-storage/music` created for the music stack | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-1) |
 | 2026-12-21 | change [app-new] | Music stack Phase 1 (2026-12-21, Cédric said go | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-2) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 1, dashboards in git | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-3) |

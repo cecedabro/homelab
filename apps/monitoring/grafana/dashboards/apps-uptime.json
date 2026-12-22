@@ -6,7 +6,7 @@
  ],
  "timezone": "browser",
  "schemaVersion": 39,
- "version": 3,
+ "version": 4,
  "refresh": "1m",
  "time": {
   "from": "now-6h",
@@ -914,6 +914,163 @@
    "fieldConfig": {
     "defaults": {
      "unit": "s",
+     "custom": {
+      "fillOpacity": 10,
+      "lineWidth": 1
+     }
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 105,
+   "title": "Arr apps: queue size",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 54,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "expr": "{__name__=~\".+_queue_total\",job=\"exportarr\"}",
+     "legendFormat": "{{app}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "fillOpacity": 10,
+      "lineWidth": 1
+     }
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 106,
+   "title": "Arr apps: missing items",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 54,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "expr": "{__name__=~\".+_(movie_missing|episode_missing|book_missing|albums_missing|subtitles_missing)_total\",job=\"exportarr\"}",
+     "legendFormat": "{{__name__}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "fillOpacity": 10,
+      "lineWidth": 1
+     }
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 107,
+   "title": "Arr apps: health warnings",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 54,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "expr": "{__name__=~\".+_system_health_issues\",job=\"exportarr\"}",
+     "legendFormat": "{{app}}",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "fillOpacity": 10,
+      "lineWidth": 1
+     }
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 108,
+   "title": "Prowlarr indexers (enabled / total)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 62,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "expr": "prowlarr_indexer_enabled_total",
+     "legendFormat": "enabled",
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    },
+    {
+     "expr": "prowlarr_indexer_total",
+     "legendFormat": "total",
+     "refId": "B",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
      "custom": {
       "fillOpacity": 10,
       "lineWidth": 1

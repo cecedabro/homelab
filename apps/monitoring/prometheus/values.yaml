@@ -558,3 +558,17 @@ serverFiles:
             labels: {severity: warning}
             annotations:
               summary: "No internet from the cluster for 5m (router/ISP). The Cloudflare tunnel and public sites are down too."
+          - alert: ArrAppUnreachable
+            # exportarr could not get the status from the app's API (app down, or its API key changed)
+            expr: min by (app) ({__name__=~".+_system_status",job="exportarr"}) == 0
+            for: 10m
+            labels: {severity: warning}
+            annotations:
+              summary: "{{ $labels.app }} does not answer its API for 10m (check the pod; if the API key was regenerated update OpenBao monitoring/exportarr)."
+          - alert: ArrHealthWarningsHigh
+            # every arr app shows 1 health warning today (baseline); more than 3 in one app deserves a look in its UI
+            expr: max by (app) ({__name__=~".+_system_health_issues",job="exportarr"}) > 3
+            for: 6h
+            labels: {severity: warning}
+            annotations:
+              summary: "{{ $labels.app }} reports {{ $value }} health warnings: open its System > Status page."

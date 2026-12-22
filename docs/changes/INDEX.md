@@ -173,6 +173,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | Monitoring Phase 4b, Jellyfin streams | [changes-2026-12.md](changes-2026-12.md#2026-12-21-22) |
 | 2026-12-22 | Monitoring Phase 7, logs (2026-12-22, owner approved the log reading and the node placement in chat) | [changes-2026-12.md](changes-2026-12.md#2026-12-22-1) |
 | 2026-12-22 | Monitoring Phase 6 (the parts that need no hardware), network probes (2026-12-22) | [changes-2026-12.md](changes-2026-12.md#2026-12-22-2) |
+| 2026-12-22 | Monitoring Phase 4a, arr exporters | [changes-2026-12.md](changes-2026-12.md#2026-12-22-3) |
 
 ## [backup]
 

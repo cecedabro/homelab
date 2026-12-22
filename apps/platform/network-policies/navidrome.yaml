@@ -1,7 +1,7 @@
-# Lets the woodshed namespace (guitar practice app) call the Navidrome Subsonic API
-# (navidrome.media.svc.cluster.local:4533). Adds to the `default-ingress` policy of the media namespace
-# (policies are additive); only the navidrome pod and only port 4533. Woodshed's own egress policy needs the
-# matching rule. Undo: kubectl delete -f this file (and remove it from apps/kustomization.yaml).
+# Lets the woodshed namespace (guitar practice app) call Navidrome (Subsonic API, port 4533) and Lidarr (API, port 8686)
+# in the media namespace. These add to the `default-ingress` policy of media (policies are additive); only the
+# two pods and only those ports. Woodshed's own egress (apps/projects/woodshed/networkpolicy.yaml) has the matching rule.
+# Undo: kubectl delete -f this file (and remove it from apps/kustomization.yaml).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -19,3 +19,21 @@ spec:
               kubernetes.io/metadata.name: woodshed
       ports:
         - {protocol: TCP, port: 4533}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: lidarr-from-woodshed
+  namespace: media
+spec:
+  podSelector:
+    matchLabels:
+      app: lidarr
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: woodshed
+      ports:
+        - {protocol: TCP, port: 8686}

@@ -52,6 +52,16 @@ spec:
         - podSelector: {matchLabels: {app.kubernetes.io/name: woodshed-db}}
       ports:
         - {protocol: TCP, port: 5432}
+    - to:  # music: Navidrome (search/stream) and Lidarr (request album, queue), see apps/platform/network-policies/navidrome.yaml
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
+          podSelector: {matchLabels: {app: navidrome}}
+      ports:
+        - {protocol: TCP, port: 4533}
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
+          podSelector: {matchLabels: {app: lidarr}}
+      ports:
+        - {protocol: TCP, port: 8686}
     - to:
         - ipBlock:
             cidr: 0.0.0.0/0

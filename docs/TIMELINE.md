@@ -34,6 +34,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-21 | change [app-change] | Music: album covers and Led Zeppelin | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-17) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 3, hardware health | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-18) |
 | 2026-12-21 | change [network] | Navidrome reachable from Woodshed | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-19) |
+| 2026-12-21 | change [app-change] | Woodshed to music link (2026-12-21, requested by the Woodshed session | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-27) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 5, backups and the monitoring stack itself | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-20) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 4a, uptime and apps | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-21) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 4b, Jellyfin streams | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-22) |

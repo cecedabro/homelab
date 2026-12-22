@@ -241,4 +241,4 @@ rehearsals, and read-only investigation.
 | 3 per-app READMEs and ADRs | done | `414d771` (every `apps/` folder has a README, five decisions) |
 | 4 tooling and CI | done | `1d06c35` (`scripts/check.sh`, GitHub Actions green, PR template, `scripts.cli` and `.DS_Store` removed) |
 | 6 keep it true | done | docs-health runbook, `docs/open-followups.md` |
-| 5 folder consolidation | mostly done | groups platform (`6649fb8`), media (`f874125`), projects (`2c9c4ab`) moved, render byte-identical, Flux all True after each. Open: grafana + prometheus (monitoring session active; move to `apps/monitoring/` when idle), `ruilingen*` (protected: owner's yes), `cluster/` and `infrastructure/` merge into `clusters/homelab/` (not started). Old paths: `docs/path-map.md` |
+| 5 folder consolidation | done 2026-12-22 | groups platform (`6649fb8`), media (`f874125`), projects (`2c9c4ab`), archive of `cluster/` and `infrastructure/` (`420ba04`), ruilingen (`ea330f9`), monitoring (grafana, prometheus). Render of `apps/` and `clusters/homelab` byte-identical before and after each move, Flux all True after each push. Old paths: `docs/path-map.md` |

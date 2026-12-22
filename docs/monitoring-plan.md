@@ -64,7 +64,7 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 
 **Status: DONE 2026-12-21** (commit `870168c`). 12 pinned grafana.com dashboards + hand-built "Cluster overview" (folder Homelab); all overview panels return data for all six nodes. Known gaps carried to Phase 5: Alertmanager is not scraped (its dashboard is empty) and Flux `gotk_resource_info` is missing (needs kube-state-metrics custom-resource config), so the Flux dashboard is partial.
 
-- In `apps/grafana/values.yaml`: `dashboardProviders` + `dashboards` using `gnetId` with a pinned `revision`
+- In `apps/monitoring/grafana/values.yaml`: `dashboardProviders` + `dashboards` using `gnetId` with a pinned `revision`
   (datasource `Prometheus`, uid `prometheus`). Candidates, confirm id and revision when building:
   Node Exporter Full (1860), Kubernetes cluster/namespace/pod views (kube-state-metrics based), Longhorn (13032),
   Traefik 2 (4475 or the official), cert-manager, Flux cluster stats (the Flux repo dashboard JSON),
@@ -101,7 +101,7 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 
 ### Phase 4: apps, networking and uptime (about 3 h, split in sub-steps)
 
-**Status: MOSTLY DONE 2026-12-21/22.** Done: 4d blackbox probes + alerts (public site down is critical), 4b tun0 VPN alert (from cAdvisor, qBittorrent untouched), Jellyfin streams exporter, external-secrets scrape, Traefik panels, dashboard "Apps and uptime". Skipped by decision: Postgres exporter (owner: later, with the Ruilingen session), cloudflared metrics (probes cover the tunnel), MetalLB/OpenBao metrics (TLS-proxy/token auth). **Waiting for the owner:** the arr exporters (4a): the owner puts the six API keys in OpenBao `secret/monitoring/exportarr` (properties sonarr, radarr, readarr, prowlarr, lidarr, bazarr); the finished manifest is ready (`exportarr.yaml.draft` in the session notes folder) and goes to `apps/prometheus/exportarr.yaml`.
+**Status: MOSTLY DONE 2026-12-21/22.** Done: 4d blackbox probes + alerts (public site down is critical), 4b tun0 VPN alert (from cAdvisor, qBittorrent untouched), Jellyfin streams exporter, external-secrets scrape, Traefik panels, dashboard "Apps and uptime". Skipped by decision: Postgres exporter (owner: later, with the Ruilingen session), cloudflared metrics (probes cover the tunnel), MetalLB/OpenBao metrics (TLS-proxy/token auth). **Waiting for the owner:** the arr exporters (4a): the owner puts the six API keys in OpenBao `secret/monitoring/exportarr` (properties sonarr, radarr, readarr, prowlarr, lidarr, bazarr); the finished manifest is ready (`exportarr.yaml.draft` in the session notes folder) and goes to `apps/monitoring/prometheus/exportarr.yaml`.
 
 - 4a. `exportarr` for Sonarr, Radarr, Readarr, Prowlarr, Bazarr (and Lidarr when it exists). API keys via
   ExternalSecret from OpenBao or existing Secrets, never in git. Dashboard: queue size, missing, health warnings,

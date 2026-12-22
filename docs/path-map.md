@@ -49,3 +49,5 @@ incident files and some comments inside manifests and values files still say the
 | `infrastructure/longhorn/values.yaml` (empty) | `docs/archive/legacy-cluster/longhorn-values-empty.yaml` | 2026-12-21 |
 | `apps/ruilingen/` | `apps/ruilingen/prod/` | 2026-12-21 |
 | `apps/ruilingen-test/` | `apps/ruilingen/test/` | 2026-12-21 |
+| `apps/grafana/` | `apps/monitoring/grafana/` | 2026-12-22 |
+| `apps/prometheus/` | `apps/monitoring/prometheus/` | 2026-12-22 |

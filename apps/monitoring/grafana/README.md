@@ -4,7 +4,7 @@
 Dashboards, https://grafana.home.cedricschippers.dev. Dashboards live in git (`dashboards/`).
 
 ## Owner area
-monitoring. Protected apps and the owner's must-ask list: [AGENTS.md](../../AGENTS.md).
+monitoring. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret.yaml`, `dashboard-overview.yaml`.
@@ -28,7 +28,7 @@ OpenBao `monitoring/grafana` -> `grafana-admin`.
 Prometheus datasource.
 
 ## Known gotchas and incidents
-Plan in `docs/monitoring-plan.md`. Admin password changes also need a reset inside the app. Earlier cases: [docs/incidents](../../docs/incidents/README.md).
+Plan in `docs/monitoring-plan.md`. Admin password changes also need a reset inside the app. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 Login works; dashboards show data.

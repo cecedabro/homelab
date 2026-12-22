@@ -1,0 +1,65 @@
+# Ingress: the app only from cloudflared (it trusts CF-Connecting-IP) and the nodes' flannel addresses
+# (kubelet probes); the database only from the app. Egress: DNS, the database and Seerr, nothing else.
+# Seerr's side of the rule is apps/platform/network-policies/scopeo-seerr.yaml. Undo: delete these objects.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app-ingress
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: cloudflare}}
+        # each node's flannel/cni0 address: kubelet probes
+        - ipBlock: {cidr: 10.42.0.0/32}
+        - ipBlock: {cidr: 10.42.0.1/32}
+        - ipBlock: {cidr: 10.42.1.0/32}
+        - ipBlock: {cidr: 10.42.1.1/32}
+        - ipBlock: {cidr: 10.42.2.0/32}
+        - ipBlock: {cidr: 10.42.2.1/32}
+        - ipBlock: {cidr: 10.42.4.0/32}
+        - ipBlock: {cidr: 10.42.4.1/32}
+        - ipBlock: {cidr: 10.42.5.0/32}
+        - ipBlock: {cidr: 10.42.5.1/32}
+        - ipBlock: {cidr: 10.42.7.0/32}
+        - ipBlock: {cidr: 10.42.7.1/32}
+      ports:
+        - {protocol: TCP, port: 8000}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-ingress
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: scopeo-db}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}
+      ports:
+        - {protocol: TCP, port: 5432}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-egress
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - podSelector: {matchLabels: {app.kubernetes.io/name: scopeo-db}}
+      ports:
+        - {protocol: TCP, port: 5432}
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: seerr-chart}}
+      ports:
+        - {protocol: TCP, port: 5055}

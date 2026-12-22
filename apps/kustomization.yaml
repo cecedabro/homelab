@@ -44,6 +44,7 @@ resources:
   - projects/dewdrop
   - projects/weatherstation
   - projects/searxng
+  - projects/scopeo
   - media/qbittorrent/deployment.yaml
   - platform/k3s-backup/cronjob.yaml
   - platform/system-upgrade
@@ -73,6 +74,7 @@ resources:
   - platform/network-policies/hva.yaml
   - platform/network-policies/media.yaml
   - platform/network-policies/navidrome.yaml
+  - platform/network-policies/scopeo-seerr.yaml
   - platform/network-policies/monitoring.yaml
   - platform/network-policies/nextcloud.yaml
   - platform/network-policies/portainer.yaml

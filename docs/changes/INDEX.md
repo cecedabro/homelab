@@ -19,6 +19,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-11-22 | weatherstation (garden/weather app, repo cecedabro/weatherstation) | [changes-2026-11.md](changes-2026-11.md#2026-11-22-1) |
 | 2026-11-29 | Second survival world "Cedrics Survival 2" | [changes-2026-11.md](changes-2026-11.md#2026-11-29-1) |
 | 2026-12-21 | Music stack Phase 1 (2026-12-21, Cédric said go | [changes-2026-12.md](changes-2026-12.md#2026-12-21-2) |
+| 2026-12-22 | Scopeo, invite-only request portal | [changes-2026-12.md](changes-2026-12.md#2026-12-22-5) |
 
 ## [app-change]
 

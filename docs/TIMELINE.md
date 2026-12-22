@@ -6,6 +6,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | Date | Kind | Summary | Link |
 |---|---|---|---|
 | 2026-12-22 | change [monitoring] | Monitoring Phase 7, logs (2026-12-22, owner approved the log reading and the node placement in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-1) |
+| 2026-12-22 | change [monitoring] | Monitoring Phase 6 (the parts that need no hardware), network probes (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-2) |
 | 2026-12-21 | change [storage] | NAS folder `/mnt/media-storage/music` created for the music stack | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-1) |
 | 2026-12-21 | change [app-new] | Music stack Phase 1 (2026-12-21, Cédric said go | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-2) |
 | 2026-12-21 | change [monitoring] | Monitoring Phase 1, dashboards in git | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-3) |

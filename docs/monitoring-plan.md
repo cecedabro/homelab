@@ -101,6 +101,8 @@ if the Prometheus disk passes 75 %), 4, then optional 6 and 7.
 
 ### Phase 4: apps, networking and uptime (about 3 h, split in sub-steps)
 
+**Status: MOSTLY DONE 2026-12-21/22.** Done: 4d blackbox probes + alerts (public site down is critical), 4b tun0 VPN alert (from cAdvisor, qBittorrent untouched), Jellyfin streams exporter, external-secrets scrape, Traefik panels, dashboard "Apps and uptime". Skipped by decision: Postgres exporter (owner: later, with the Ruilingen session), cloudflared metrics (probes cover the tunnel), MetalLB/OpenBao metrics (TLS-proxy/token auth). **Waiting for the owner:** the arr exporters (4a): the owner puts the six API keys in OpenBao `secret/monitoring/exportarr` (properties sonarr, radarr, readarr, prowlarr, lidarr, bazarr); the finished manifest is ready (`exportarr.yaml.draft` in the session notes folder) and goes to `apps/prometheus/exportarr.yaml`.
+
 - 4a. `exportarr` for Sonarr, Radarr, Readarr, Prowlarr, Bazarr (and Lidarr when it exists). API keys via
   ExternalSecret from OpenBao or existing Secrets, never in git. Dashboard: queue size, missing, health warnings,
   indexer status.
@@ -134,6 +136,8 @@ Backups are the biggest "silent failure" risk, so this phase is as important as 
   line in each summary.
 
 ### Phase 6 (optional): network, power and fun metrics
+
+**Status: PARTLY DONE 2026-12-22.** DNS and internet probes + alerts are live. Not done: SNMP/power/UPS (no hardware), speed test, Minecraft exporter (NetherNet), weatherstation panels (not live): see the change log row of that day.
 
 - Router/switch via SNMP exporter if the hardware supports SNMP; WAN and DNS probes; internet speed test every
   few hours. Smart plug or P1/energy meter into Grafana for watts and monthly cost. UPS (NUT) once one exists.

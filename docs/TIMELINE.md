@@ -13,6 +13,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-22 | change [monitoring] | Monitoring Phase 4a, arr exporters | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-6) |
 | 2026-12-22 | change [incident] | Scopeo image 0.2.0 -> 0.2.1 (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-7) |
 | 2026-12-22 | change [monitoring] | Homepage: new group "Monitoring" with direct links to the Grafana dashboards Cluster overview, Hardware, GP... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-8) |
+| 2026-12-22 | incident | All probes slow for ~20 min at 06:00 (upstream DNS timeouts) | [incidents/2026-12-22-dns-upstream-timeouts-slow-probes.md](incidents/2026-12-22-dns-upstream-timeouts-slow-probes.md) |
 | 2026-12-22 | incident | Scopeo crash-looped on its first deploy | [incidents/2026-12-22-scopeo-crashloop-first-deploy.md](incidents/2026-12-22-scopeo-crashloop-first-deploy.md) |
 | 2026-12-21 | change [storage] | NAS folder `/mnt/media-storage/music` created for the music stack | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-1) |
 | 2026-12-21 | change [app-new] | Music stack Phase 1 (2026-12-21, Cédric said go | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-2) |

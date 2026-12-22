@@ -14,6 +14,7 @@ resources:
   - prometheus/smart-exporter.yaml
   - prometheus/blackbox-exporter.yaml
   - prometheus/jellyfin-exporter.yaml
+  - prometheus/alloy-rbac.yaml
   - projects/hva/externalsecret-portfolio-db.yaml
   - media/jellyfin/externalsecret-api.yaml
   - projects/nextcloud/externalsecret.yaml
@@ -101,6 +102,8 @@ configMapGenerator:
   - {name: homepage-values, namespace: flux-system, files: [values.yaml=platform/homepage/values.yaml]}
   - {name: grafana-values, namespace: flux-system, files: [values.yaml=grafana/values.yaml]}
   - {name: prometheus-values, namespace: flux-system, files: [values.yaml=prometheus/values.yaml]}
+  - {name: loki-values, namespace: flux-system, files: [values.yaml=prometheus/loki-values.yaml]}
+  - {name: alloy-values, namespace: flux-system, files: [values.yaml=prometheus/alloy-values.yaml]}
   - {name: descheduler-values, namespace: flux-system, files: [values.yaml=platform/descheduler/values.yaml]}
   - {name: external-secrets-values, namespace: flux-system, files: [values.yaml=platform/external-secrets/values.yaml]}
   - {name: cert-manager-values, namespace: flux-system, files: [values.yaml=platform/cert-manager/values.yaml]}

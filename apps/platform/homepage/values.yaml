@@ -133,6 +133,10 @@ config:
             description: Request movies and series (goes to Radarr/Sonarr, shows up in Jellyfin)
             icon: seerr
             siteMonitor: http://seerr.media.svc.cluster.local/api/v1/status
+        - Scopeo:
+            href: https://scopeo.cedricschippers.dev
+            description: Request movies and series with download progress (public, invite only)
+            icon: mdi-movie-search
         - Bazarr:
             href: https://bazarr.home.cedricschippers.dev
             description: Subtitles (English) for Radarr and Sonarr

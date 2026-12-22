@@ -14,6 +14,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-22 | change [incident] | Scopeo image 0.2.0 -> 0.2.1 (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-7) |
 | 2026-12-22 | change [monitoring] | Homepage: new group "Monitoring" with direct links to the Grafana dashboards Cluster overview, Hardware, GP... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-8) |
 | 2026-12-22 | change [network] | Scopeo public hostname `scopeo.cedricschippers.dev` added by Cédric in the Cloudflare tunnel, no Access po... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-9) |
+| 2026-12-22 | change [app-change] | Homepage: Scopeo added to the Media group | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-10) |
 | 2026-12-22 | incident | All probes slow for ~20 min at 06:00 (upstream DNS timeouts) | [incidents/2026-12-22-dns-upstream-timeouts-slow-probes.md](incidents/2026-12-22-dns-upstream-timeouts-slow-probes.md) |
 | 2026-12-22 | incident | Scopeo crash-looped on its first deploy | [incidents/2026-12-22-scopeo-crashloop-first-deploy.md](incidents/2026-12-22-scopeo-crashloop-first-deploy.md) |
 | 2026-12-21 | change [storage] | NAS folder `/mnt/media-storage/music` created for the music stack | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-21-1) |

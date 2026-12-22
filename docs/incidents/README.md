@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-22 | [Scopeo crash-looped on its first deploy](2026-12-22-scopeo-crashloop-first-deploy.md) | media | Fixed |
 | 2026-12-21 | [Seerr: requests from the Guest account never download](2026-12-21-seerr-guest-requests-pending.md) | media | Fixed |
 | 2026-12-16 | [Two episode torrents stalled at 0 B/s (dead or one-seeder swarms)](2026-12-16-torrents-stalled-no-seeders.md) | media | Fixed (to be confirmed) |
 | 2026-12-12 | [Jellyfin cache volume fills to 100% during long 4K streams](2026-12-12-jellyfin-cache-pvc-full.md) | media | Fixed (to be confirmed) |

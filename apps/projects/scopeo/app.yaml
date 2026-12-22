@@ -43,7 +43,7 @@ spec:
                     values: [k3s-gpu-01]
       containers:
         - name: app
-          image: ghcr.io/cecedabro/scopeo:0.2.0
+          image: ghcr.io/cecedabro/scopeo:0.2.1
           ports:
             - name: http
               containerPort: 8000

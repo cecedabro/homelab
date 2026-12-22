@@ -94,6 +94,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | Date | Summary | Row |
 |---|---|---|
 | 2026-12-16 | Stalled torrents replaced (2026-12-16, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-16-1) |
+| 2026-12-22 | Scopeo image 0.2.0 -> 0.2.1 (2026-12-22) | [changes-2026-12.md](changes-2026-12.md#2026-12-22-7) |
 
 ## [node]
 

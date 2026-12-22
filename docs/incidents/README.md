@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-22 | [Scopeo: posters on "Your requests" are stretched and nearly invisible](2026-12-22-scopeo-request-thumbnails.md) | scopeo | Open |
 | 2026-12-22 | [All probes slow for ~20 min at 06:00 (upstream DNS timeouts)](2026-12-22-dns-upstream-timeouts-slow-probes.md) | network | Cause unknown (upstream) |
 | 2026-12-22 | [Scopeo crash-looped on its first deploy](2026-12-22-scopeo-crashloop-first-deploy.md) | media | Fixed |
 | 2026-12-21 | [Seerr: requests from the Guest account never download](2026-12-21-seerr-guest-requests-pending.md) | media | Fixed |

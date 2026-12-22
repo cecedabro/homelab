@@ -141,6 +141,8 @@ Backups are the biggest "silent failure" risk, so this phase is as important as 
 
 ### Phase 7 (optional): logs
 
+**Status: DONE 2026-12-22.** Loki (14 d, 10 Gi, worker-04) + Alloy on six nodes with minimal RBAC (pods, pods/log); data source "Loki", dashboard "Logs". Memory after: worker-02 54 %.
+
 - Loki + Promtail (or Alloy), 7 to 14 days retention, on a Longhorn volume sized for it. Grafana "Explore" then
   answers "why did it restart". Check disk and RAM headroom first: workers have 7 to 8 GiB RAM and worker-02 is at
   71 %.

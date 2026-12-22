@@ -46,6 +46,31 @@ config:
             icon: openbao
             # /sys/health returns 503 while sealed, so a red dot means: go unseal it
             siteMonitor: http://openbao.openbao.svc.cluster.local:8200/v1/sys/health
+    - Monitoring:
+        - Cluster overview:
+            href: https://grafana.home.cedricschippers.dev/d/cluster-overview
+            description: Nodes, disks, backups, certificates at a glance
+            icon: mdi-view-dashboard
+        - Hardware:
+            href: https://grafana.home.cedricschippers.dev/d/hardware
+            description: Disk health (SMART) and temperatures
+            icon: mdi-harddisk
+        - GPU:
+            href: https://grafana.home.cedricschippers.dev/d/gpu
+            description: GTX 1070 load, encoder and Jellyfin streams
+            icon: mdi-expansion-card
+        - Apps and uptime:
+            href: https://grafana.home.cedricschippers.dev/d/apps-uptime
+            description: Site probes, arr apps, VPN, Traefik
+            icon: mdi-heart-pulse
+        - Logs:
+            href: https://grafana.home.cedricschippers.dev/d/logs
+            description: Pod logs from all nodes (Loki)
+            icon: mdi-text-box-search
+        - Alertmanager:
+            href: https://alertmanager.home.cedricschippers.dev
+            description: Active alerts and silences
+            icon: alertmanager
     - Gaming:
         - Minecraft Bedrock:
             href: https://portainer.home.cedricschippers.dev/#!/1/kubernetes/helm/minecraft/minecraft-bedrock?tab=resources

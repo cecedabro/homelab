@@ -1,6 +1,6 @@
 # Homelab assistant plan: a terminal and a local AI on your phone
 
-Status: **design agreed in outline, nothing is deployed.** Version 4, 2026-12-22. Phase 0 (model test) is done:
+Status: **phase 1 (terminal) is being built, nothing is deployed.** Version 4, 2026-12-23. Phase 0 (model test) is done:
 [assistant-phase0/README.md](assistant-phase0/README.md). Version 3 (five approval layers, Dewdrop copy) is in the git history.
 
 ## 1. Goal
@@ -44,8 +44,7 @@ The terminal does not depend on the agent, the model or the GPU node. If those a
 ## 3. The terminal
 
 - Runs in its own pod, separate from the existing devbox, where an AI agent works on its own.
-- Has `kubectl`, `flux`, `helm`, `git`, `gh`, `k9s`, `tmux` and SSH to the nodes. Claude Code can be installed; the owner
-  signs in there personally.
+- Has `kubectl`, `flux`, `helm`, `git`, `gh`, `k9s`, `tmux`, `sudo` and SSH to the nodes. **No third-party AI runs in the homelab.**
 - `tmux` keeps the session when the phone locks or loses its connection. A pod restart ends running programs, but files stay.
 - Made for a phone: a key row (Esc, Ctrl, Tab, arrows, paste), adjustable text size, works in portrait and landscape.
 - Files that exist only on the Mac are not here.
@@ -108,6 +107,7 @@ Stuck downloads work the same way: find, propose a better release, and on approv
 
 1. **The page is a key to the whole homelab.** It needs Tailscale and Face ID (a passkey), and asks again after a period
    without use. It gets its own Tailscale address, not Traefik or the Cloudflare tunnel.
+   The app listens only inside its own pod, next to a Tailscale container, so home Wi-Fi alone is not enough either.
 2. **Terminal and agent run on separate addresses** behind the same app, and the terminal accepts connections only from its own
    page. A fault in the chat, or another website open on the phone, then cannot reach the shell.
 3. **The chat shows plain text only.** Hidden instructions in logs, torrent names or files cannot draw a fake card.
@@ -120,9 +120,9 @@ Stuck downloads work the same way: find, propose a better release, and on approv
 
 - Qwen3.5 9B (Q4_K_M) on the GTX 1070, llama.cpp Vulkan image, pinned, 8k context. Test: 5.2 GB, answers in 2 to 5 s, 20 of 20
   right actions, and a 4K transcode next to it still ran at 2.5x.
-- Good at choosing tools and explaining, not at long, difficult troubleshooting. That is for the owner or Claude Code.
+- Good at choosing tools and explaining, not at long, difficult troubleshooting. That is for the owner.
 - Large files do not fit in 8k, so the file tools return the relevant part, not the whole file. Edits are therefore small:
-  a setting, a few lines, a short document. Bigger changes are for Claude Code or an agent loop on the PC model.
+  a setting, a few lines, a short document. Bigger changes are for an agent loop on the PC model.
 - The existing `/v1` gateway knows one model and handles one request at a time. It needs a second model with its own queue.
 - Health check fails if it runs on the CPU. Alerts above 85 °C and 7.5 GB. If Jellyfin runs short, the model stops first.
 
@@ -166,7 +166,10 @@ That repo is public: no real logs, addresses or keys in it.
   edit, no commit or push) is the proposal in section 4.
 - This replaces the five layers, Face ID per action and the Dewdrop copy from version 3.
 
-Still open: whether to start phase 1.
+- Start building phase 1. No Claude Code or other third-party AI in the homelab.
+
+Phase 1 so far: code in `cecedabro/local-ai-agent` (`assistant/terminal/`), manifests in `apps/projects/assistant/`, not applied.
+Still open: the owner's yes to full cluster rights for the terminal, and to its SSH key on the nodes.
 
 An approved card counts as the owner's yes from the must-ask list in `AGENTS.md`, for that one action only. That sentence is
 added there when phase 4 starts.

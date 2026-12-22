@@ -14,6 +14,7 @@ resources:
   - monitoring/prometheus/smart-exporter.yaml
   - monitoring/prometheus/blackbox-exporter.yaml
   - monitoring/prometheus/jellyfin-exporter.yaml
+  - monitoring/prometheus/exportarr.yaml
   - monitoring/prometheus/alloy-rbac.yaml
   - projects/hva/externalsecret-portfolio-db.yaml
   - media/jellyfin/externalsecret-api.yaml

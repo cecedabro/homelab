@@ -23,7 +23,7 @@ The rule behind it:
    +-- Terminal tab --> SHELL ------------------> cluster, nodes, git (full rights)
    |                      |
    |                    ~/repos
-   |                      | read-only
+   |                      | read; edits only through an approved card
    +-- Agent tab ----> AGENT + 9B --> READER ---> status, logs, metrics, repo files
           |               |
           |               +-- asks --> GATE (writes the card)
@@ -57,10 +57,13 @@ Clones live in `~/repos` on a volume in the homelab, like the clones on the Mac.
 - **Start with** `homelab` and `local-ai-agent`. Adding another is a `git clone` in the terminal.
 - **The owner** edits, commits and pushes from the terminal. The Mac has its own clones, so pull before starting and push
   when done. A push to `main` of `homelab` is applied by Flux.
-- **The AI reads only.** It can list, search and open files in `~/repos`, including edits that are not committed yet. The volume
-  is mounted read-only for it, so this does not depend on the model behaving.
-- **Not shown to the AI:** files ignored by git (such as `.env`), the `.git` folder, and links that point outside `~/repos`.
-- Git and SSH keys are stored outside `~/repos`, on storage the AI's pods do not mount.
+- **The AI reads freely.** It can list, search and open files in `~/repos`, including edits that are not committed yet.
+- **The AI edits through a card** that shows the exact lines that change. On Approve the executor writes them into the same
+  clone, so the owner sees them in the terminal at once. The model and reader themselves have the volume read-only.
+- An edit is refused if the file changed after the card was made. The old version is kept, so one tap undoes it.
+- **Committing and pushing stay with the owner**, in the terminal. An AI edit alone therefore never reaches the cluster.
+- **Off limits to the AI, reading and editing:** files ignored by git (such as `.env`), the `.git` folder, and links that point outside `~/repos`.
+- Git and SSH keys are stored outside `~/repos`, on storage the AI's pods and the executor do not mount.
 
 ## 5. The agent and its tools
 
@@ -68,7 +71,7 @@ Clones live in `~/repos` on a volume in the homelab, like the clones on the Mac.
 `backup_status`, `find_incident`, `list_files`, `search_files`, `read_file`, `find_releases`, `find_stuck_downloads`.
 
 **Changing, always a card:** `download_release`, `replace_stuck_download`, `search_missing`, `scan_library`,
-`pause_downloads`, `add_movie`, `add_album`, `restart_app`, `stop_app`, `start_app`, `flux_sync`, `run_backup`.
+`pause_downloads`, `edit_file`, `create_file`, `add_movie`, `add_album`, `restart_app`, `stop_app`, `start_app`, `flux_sync`, `run_backup`.
 More are added one at a time, when wanted.
 
 **No tool, use the terminal:** deleting volumes or backups, restores over live data, Ruilingen changes, VPN settings, node
@@ -118,7 +121,8 @@ Stuck downloads work the same way: find, propose a better release, and on approv
 - Qwen3.5 9B (Q4_K_M) on the GTX 1070, llama.cpp Vulkan image, pinned, 8k context. Test: 5.2 GB, answers in 2 to 5 s, 20 of 20
   right actions, and a 4K transcode next to it still ran at 2.5x.
 - Good at choosing tools and explaining, not at long, difficult troubleshooting. That is for the owner or Claude Code.
-- Large files do not fit in 8k, so the file tools return the relevant part, not the whole file.
+- Large files do not fit in 8k, so the file tools return the relevant part, not the whole file. Edits are therefore small:
+  a setting, a few lines, a short document. Bigger changes are for Claude Code or an agent loop on the PC model.
 - The existing `/v1` gateway knows one model and handles one request at a time. It needs a second model with its own queue.
 - Health check fails if it runs on the CPU. Alerts above 85 °C and 7.5 GB. If Jellyfin runs short, the model stops first.
 
@@ -133,11 +137,11 @@ Each phase ends with the owner trying it. Each new set of rights is asked for at
 | 2 Model and looking | 9B, second gateway queue, look and file tools, alert explanations | 40 test questions pass; one week without a Jellyfin complaint |
 | 3 Cards | gate and executor with fake tools that do nothing | 100 attack attempts by a separate session, 0 get through |
 | 4 Torrents | find, download and replace releases | ten good picks in a row |
-| 5 Small fixes | restart, stop, start, sync and the rest | each tool tested once, including failure |
+| 5 Edits and small fixes | edit files in the repos, restart, stop, start, sync and the rest | each tool tested once, including failure |
 | Later | replacing stuck downloads without a card | the owner decides then |
 
 **Rights needed:** phase 1 a full-rights cluster account, an SSH key for the nodes and a GitHub key; phase 2 a read-only
-account; phase 4 the Sonarr and Radarr keys; phase 5 restart rights per app.
+account; phase 4 the Sonarr and Radarr keys; phase 5 write access to `~/repos` for the executor and restart rights per app.
 
 **Who builds it:** Claude writes the terminal, login, gate, executor, card texts, rights and attack tests. The local agent may
 fill in look tools and formatting. Code goes in `~/local-ai-agent` under `assistant/`, manifests in `apps/projects/assistant/`.
@@ -149,6 +153,8 @@ That repo is public: no real logs, addresses or keys in it.
 - **A lost phone:** remove it from Tailscale and delete its passkey from the Mac.
 - **Approving on autopilot:** cards stay few and clear, and the really dangerous actions have no tool.
 - **Two sets of clones:** forgotten changes on one side. The terminal shows unpushed work when it opens.
+- **An AI edit in a script the owner later runs** gets the owner's full rights. The card shows every changed line, and
+  `git diff` shows it again before a commit.
 - **The rights of the shell:** its pod is as powerful as the owner, so nothing else runs in it.
 
 ## 10. Decided by the owner (2026-12-22)
@@ -156,7 +162,8 @@ That repo is public: no real logs, addresses or keys in it.
 - One web app, only over Tailscale, with a full-rights terminal and the local AI. The terminal comes first.
 - The AI works through fixed tools; risky ones wait for a card with Approve, Decline, and Pause and add text.
 - Face ID when opening the app, the agent walled off from the terminal, and a normal SSH app as backup.
-- Local clones of repos in the homelab: the owner edits them, the AI can read them.
+- Local clones of repos in the homelab: the owner and the AI can both edit them. How the AI does it (a card per
+  edit, no commit or push) is the proposal in section 4.
 - This replaces the five layers, Face ID per action and the Dewdrop copy from version 3.
 
 Still open: whether to start phase 1.

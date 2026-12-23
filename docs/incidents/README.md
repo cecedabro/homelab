@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-23 | [Homelab terminal: device added in Tailscale, but the terminal did not notice](2026-12-23-terminal-tailscale-login-link-expires.md) | network | Mitigated |
 | 2026-12-23 | [Homelab terminal: Tailscale would forget its login at every restart](2026-12-23-terminal-tailscale-state-in-memory.md) | network | Fixed |
 | 2026-12-23 | [Radarr: finished film not in Jellyfin, import blocked](2026-12-23-radarr-import-blocked-matched-by-id.md) | media | Fixed |
 | 2026-12-23 | [Scopeo: finished film still says "Looking for a download"](2026-12-23-scopeo-status-lags-behind-download.md) | media | Fixed |

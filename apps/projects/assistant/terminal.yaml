@@ -68,6 +68,31 @@ spec:
             - {name: account, mountPath: /var/run/secrets/kubernetes.io/serviceaccount, readOnly: true}
         - name: tailscale
           image: tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45
+          # The image's own start program stops after 60 s without a login, and then every restart makes a new link. So the
+          # first login happens here, without a time limit; after that the normal program takes over.
+          command:
+            - sh
+            - -c
+            - |
+              ts() { tailscale --socket="$TS_SOCKET" "$@"; }
+              tailscaled --tun=userspace-networking --statedir="$TS_STATE_DIR" --socket="$TS_SOCKET" &
+              pid=$!
+              trap 'kill $pid; wait $pid; exit 0' TERM INT
+              state=
+              while [ -z "$state" ] || [ "$state" = NoState ] || [ "$state" = Starting ]; do
+                sleep 1
+                kill -0 $pid || exit 1
+                state=$(ts status --json 2>/dev/null | sed -n 's/^ *"BackendState": "\(.*\)",*$/\1/p')
+              done
+              echo "login state: $state"
+              if [ "$state" = NeedsLogin ]; then
+                ts up --reset --hostname="$TS_HOSTNAME" --accept-dns=false &
+                wait $! || exit 1
+                echo "logged in"
+              fi
+              trap - TERM INT
+              kill $pid; wait $pid
+              exec /usr/local/bin/containerboot
           env: # no auth key: the owner opens the login link from this container's log once
             - {name: TS_HOSTNAME, value: homelab-terminal}
             - {name: TS_USERSPACE, value: "true"}

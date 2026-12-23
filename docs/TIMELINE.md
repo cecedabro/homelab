@@ -20,6 +20,8 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-23 | change [secret] | ExternalSecret `scopeo-keys` for the Radarr, Sonarr and Seerr API keys | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-13) |
 | 2026-12-23 | change [app-new] | Homelab terminal (2026-12-23, owner approved the rights in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-14) |
 | 2026-12-23 | change [app-change] | Homelab terminal | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-15) |
+| 2026-12-23 | change [app-change] | Homelab terminal | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-16) |
+| 2026-12-23 | incident | Homelab terminal: device added in Tailscale, but the terminal did not notice | [incidents/2026-12-23-terminal-tailscale-login-link-expires.md](incidents/2026-12-23-terminal-tailscale-login-link-expires.md) |
 | 2026-12-23 | incident | Homelab terminal: Tailscale would forget its login at every restart | [incidents/2026-12-23-terminal-tailscale-state-in-memory.md](incidents/2026-12-23-terminal-tailscale-state-in-memory.md) |
 | 2026-12-23 | incident | Radarr: finished film not in Jellyfin, import blocked | [incidents/2026-12-23-radarr-import-blocked-matched-by-id.md](incidents/2026-12-23-radarr-import-blocked-matched-by-id.md) |
 | 2026-12-23 | incident | Scopeo: finished film still says "Looking for a download" | [incidents/2026-12-23-scopeo-status-lags-behind-download.md](incidents/2026-12-23-scopeo-status-lags-behind-download.md) |

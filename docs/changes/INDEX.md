@@ -102,6 +102,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Scopeo 0.6.1 -> 0.6.2 (2026-12-23, reported by Cédric) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-10) |
 | 2026-12-23 | Scopeo 0.6.2 -> 0.7.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-11) |
 | 2026-12-23 | Homelab terminal | [changes-2026-12.md](changes-2026-12.md#2026-12-23-15) |
+| 2026-12-23 | Homelab terminal | [changes-2026-12.md](changes-2026-12.md#2026-12-23-16) |
 
 ## [incident]
 

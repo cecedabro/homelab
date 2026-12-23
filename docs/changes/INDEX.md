@@ -97,6 +97,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Scopeo 0.4.0 -> 0.5.0 (2026-12-23, Cédric asked for a fresh review and to apply it) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-6) |
 | 2026-12-23 | Seerr looks for new titles in Jellyfin every minute instead of every 5 | [changes-2026-12.md](changes-2026-12.md#2026-12-23-7) |
 | 2026-12-23 | Scopeo 0.5.0 -> 0.6.0 (2026-12-23, feedback from Cédric's iPhone) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-8) |
+| 2026-12-23 | Download progress every 5 seconds | [changes-2026-12.md](changes-2026-12.md#2026-12-23-9) |
 
 ## [incident]
 

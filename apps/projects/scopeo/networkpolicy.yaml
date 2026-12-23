@@ -1,6 +1,7 @@
 # Ingress: the app only from cloudflared (it trusts CF-Connecting-IP) and the nodes' flannel addresses
-# (kubelet probes); the database only from the app. Egress: DNS, the database and Seerr, nothing else.
-# Seerr's side of the rule is apps/platform/network-policies/scopeo-seerr.yaml. Undo: delete these objects.
+# (kubelet probes); the database only from the app. Egress: DNS, the database, Seerr, Radarr and
+# Sonarr (cancel and delete), nothing else. Their side of the rule is
+# apps/platform/network-policies/scopeo-seerr.yaml. Undo: delete these objects.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -63,3 +64,13 @@ spec:
           podSelector: {matchLabels: {app.kubernetes.io/name: seerr-chart}}
       ports:
         - {protocol: TCP, port: 5055}
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: radarr}}
+      ports:
+        - {protocol: TCP, port: 7878}
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: sonarr}}
+      ports:
+        - {protocol: TCP, port: 8989}

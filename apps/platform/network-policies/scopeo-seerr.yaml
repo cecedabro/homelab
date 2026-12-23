@@ -17,3 +17,40 @@ spec:
           podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}
       ports:
         - {protocol: TCP, port: 5055}
+---
+# The same for Radarr: Scopeo stops downloads and deletes titles there.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: radarr-from-scopeo
+  namespace: media
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: radarr
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: scopeo}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}
+      ports:
+        - {protocol: TCP, port: 7878}
+
+---
+# The same for Sonarr: Scopeo stops downloads and deletes titles there.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sonarr-from-scopeo
+  namespace: media
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: sonarr
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: scopeo}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}
+      ports:
+        - {protocol: TCP, port: 8989}

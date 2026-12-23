@@ -43,13 +43,16 @@ spec:
                     values: [k3s-gpu-01]
       containers:
         - name: app
-          image: ghcr.io/cecedabro/scopeo:0.6.2
+          image: ghcr.io/cecedabro/scopeo:0.7.0
           ports:
             - name: http
               containerPort: 8000
           envFrom:
             - secretRef:
                 name: scopeo-app
+            - secretRef:
+                name: scopeo-keys
+                optional: true
           env:
             - name: BASE_URL
               value: https://scopeo.cedricschippers.dev

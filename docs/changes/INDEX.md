@@ -99,6 +99,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Scopeo 0.5.0 -> 0.6.0 (2026-12-23, feedback from Cédric's iPhone) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-8) |
 | 2026-12-23 | Download progress every 5 seconds | [changes-2026-12.md](changes-2026-12.md#2026-12-23-9) |
 | 2026-12-23 | Scopeo 0.6.1 -> 0.6.2 (2026-12-23, reported by Cédric) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-10) |
+| 2026-12-23 | Scopeo 0.6.2 -> 0.7.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-11) |
 
 ## [incident]
 
@@ -158,6 +159,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-11-02 | PC SSH port 2222 -> 2223 so OpenShift Local | [changes-2026-11.md](changes-2026-11.md#2026-11-02-1) |
 | 2026-12-21 | Navidrome reachable from Woodshed | [changes-2026-12.md](changes-2026-12.md#2026-12-21-19) |
 | 2026-12-22 | Scopeo public hostname `scopeo.cedricschippers.dev` added by Cédric in the Cloudflare tunnel, no Access po... | [changes-2026-12.md](changes-2026-12.md#2026-12-22-9) |
+| 2026-12-23 | Scopeo may reach Radarr (7878) and Sonarr (8989) (2026-12-23, owner approved) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-12) |
 
 ## [secret]
 
@@ -172,6 +174,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-10-15 | Secret `open-webui-secret` (random, live only) | [changes-2026-10.md](changes-2026-10.md#2026-10-15-2) |
 | 2026-11-17 | agent-status | [changes-2026-11.md](changes-2026-11.md#2026-11-17-3) |
 | 2026-12-23 | Scopeo: revoked unused access | [changes-2026-12.md](changes-2026-12.md#2026-12-23-4) |
+| 2026-12-23 | ExternalSecret `scopeo-keys` for the Radarr, Sonarr and Seerr API keys | [changes-2026-12.md](changes-2026-12.md#2026-12-23-13) |
 
 ## [monitoring]
 

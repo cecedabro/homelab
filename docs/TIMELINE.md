@@ -15,8 +15,12 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-23 | change [app-change] | Scopeo 0.5.0 -> 0.6.0 (2026-12-23, feedback from Cédric's iPhone) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-8) |
 | 2026-12-23 | change [app-change] | Download progress every 5 seconds | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-9) |
 | 2026-12-23 | change [app-change] | Scopeo 0.6.1 -> 0.6.2 (2026-12-23, reported by Cédric) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-10) |
+| 2026-12-23 | change [app-change] | Scopeo 0.6.2 -> 0.7.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-11) |
+| 2026-12-23 | change [network] | Scopeo may reach Radarr (7878) and Sonarr (8989) (2026-12-23, owner approved) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-12) |
+| 2026-12-23 | change [secret] | ExternalSecret `scopeo-keys` for the Radarr, Sonarr and Seerr API keys | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-13) |
 | 2026-12-23 | incident | Radarr: finished film not in Jellyfin, import blocked | [incidents/2026-12-23-radarr-import-blocked-matched-by-id.md](incidents/2026-12-23-radarr-import-blocked-matched-by-id.md) |
 | 2026-12-23 | incident | Scopeo: finished film still says "Looking for a download" | [incidents/2026-12-23-scopeo-status-lags-behind-download.md](incidents/2026-12-23-scopeo-status-lags-behind-download.md) |
+| 2026-12-23 | incident | Scopeo: black "S" instead of the icon on an iPhone | [incidents/2026-12-23-scopeo-black-s-home-screen-icon.md](incidents/2026-12-23-scopeo-black-s-home-screen-icon.md) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 7, logs (2026-12-22, owner approved the log reading and the node placement in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-1) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 6 (the parts that need no hardware), network probes (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-2) |
 | 2026-12-22 | change [docs] | Repo restructure, last group | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-3) |

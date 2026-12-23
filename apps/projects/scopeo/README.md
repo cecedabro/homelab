@@ -21,9 +21,11 @@ Postgres 1 Gi on Longhorn (users, invites, devices, audit log). Losing it only m
 ## Secrets (OpenBao paths)
 `secret/scopeo/app`: `SECRET_KEY`, `POSTGRES_PASSWORD`. Created by hand, not in git. Changing
 `POSTGRES_PASSWORD` later does not change it inside an existing database.
+`secret/scopeo/keys`: `RADARR_API_KEY`, `SONARR_API_KEY`, `SEERR_API_KEY`, by hand, only for cancelling requests and
+deleting titles. Optional: without it those buttons are hidden. After a change: restart the pod.
 
 ## Network policy
-In from cloudflared and node probes only; out to DNS, its database and Seerr only (`networkpolicy.yaml`,
+In from cloudflared and node probes only; out to DNS, its database, Seerr, Radarr and Sonarr only (`networkpolicy.yaml`,
 plus `apps/platform/network-policies/scopeo-seerr.yaml` in `media`).
 
 ## How to restart

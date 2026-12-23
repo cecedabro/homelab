@@ -53,7 +53,7 @@ spec:
                   - {key: kubernetes.io/hostname, operator: NotIn, values: [k3s-gpu-01, k3s-cp-01]}
       containers:
         - name: shell
-          image: ghcr.io/cecedabro/homelab-terminal@sha256:REPLACE_ME # by hand, never by Flux: it has full rights
+          image: ghcr.io/cecedabro/homelab-terminal@sha256:0fecad9d3cc29f71dd4d497b40256ead57631ae367a470e92d4278487137d894 # by hand, never by Flux: it has full rights
           readinessProbe: # no liveness probe: a restart would end what is running in the shell
             exec: {command: [curl, -fsS, --max-time, "3", "http://127.0.0.1:8080/healthz"]}
             periodSeconds: 20

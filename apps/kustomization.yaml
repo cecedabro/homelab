@@ -46,6 +46,7 @@ resources:
   - projects/weatherstation
   - projects/searxng
   - projects/scopeo
+  - projects/assistant
   - media/qbittorrent/deployment.yaml
   - platform/k3s-backup/cronjob.yaml
   - platform/system-upgrade

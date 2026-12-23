@@ -1,6 +1,6 @@
 # Homelab terminal (assistant phase 1)
 
-**Not deployed yet.** Waits for the owner's yes to the rights below. Plan: [docs/assistant-plan.md](../../../docs/assistant-plan.md).
+Deployed 2026-12-23 with the owner's yes to full cluster rights. Plan: [docs/assistant-plan.md](../../../docs/assistant-plan.md).
 
 ## Purpose and URL
 A shell with full rights in a web page, for the owner's phone. `https://homelab-terminal.<tailnet>.ts.net`, over Tailscale only,

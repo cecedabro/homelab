@@ -1,6 +1,6 @@
 # Homelab assistant plan: a terminal and a local AI on your phone
 
-Status: **phase 1 (terminal) is being built, nothing is deployed.** Version 4, 2026-12-23. Phase 0 (model test) is done:
+Status: **phase 1 (terminal) is deployed and waits for the owner's setup; phase 2 has its look tools built, not deployed.** Version 4, 2026-12-23. Phase 0 (model test) is done:
 [assistant-phase0/README.md](assistant-phase0/README.md). Version 3 (five approval layers, Dewdrop copy) is in the git history.
 
 ## 1. Goal
@@ -66,12 +66,12 @@ Clones live in `~/repos` on a volume in the homelab, like the clones on the Mac.
 
 ## 5. The agent and its tools
 
-**Looking, no approval:** `cluster_status`, `why_is_down`, `app_logs`, `recent_changes`, `media_status`, `storage_status`,
-`backup_status`, `find_incident`, `list_files`, `search_files`, `read_file`, `find_releases`, `find_stuck_downloads`.
+**Looking, no approval:** `cluster_status`, `why_is_down`, `app_logs`, `recent_changes`, `storage_status`, `backup_status`,
+`download_status`, `torrent_details`, `find_movie_releases`, `find_episode_releases`, `find_incident`, `list_files`,
+`search_files`, `read_file`. Built as the "reader" (`assistant/reader/` in `local-ai-agent`), not deployed.
 
-**Changing, always a card:** `download_release`, `replace_stuck_download`, `search_missing`, `scan_library`,
-`pause_downloads`, `edit_file`, `create_file`, `add_movie`, `add_album`, `restart_app`, `stop_app`, `start_app`, `flux_sync`, `run_backup`.
-More are added one at a time, when wanted.
+**Changing, always a card, first set:** `download_release`, `replace_stuck_download`, `restart_app`, `edit_file`, `create_file`.
+Later, when missed: `stop_app`, `start_app`, `add_movie`, `add_album`, `run_backup`, `flux_sync`. A short list keeps the model accurate.
 
 **No tool, use the terminal:** deleting volumes or backups, restores over live data, Ruilingen changes, VPN settings, node
 reboots, secrets, rights, the assistant's own parts, and any free command line.
@@ -97,7 +97,14 @@ Effect: downloads stop for about a minute
 3. The agent shows the top 3 and explains the difference. The owner picks one and approves the card.
 4. Radarr or Sonarr sends it to the existing qBittorrent, so renaming and importing keep working and the VPN stays as it is.
 
-Stuck downloads work the same way: find, propose a better release, and on approval block the bad one and replace it.
+**Slow or stuck torrents** (asked by the owner on 2026-12-23) work the same way:
+1. `torrent_details` shows speed, seeders and trackers. **Code decides why it is slow**: no seeders, seeders that cannot be
+   reached, a speed limit, other downloads, or the VPN. When the whole VPN is silent it says so and does not blame the torrent.
+2. If another release would help, the agent searches and compares them, and proposes one.
+3. On approval the bad one is blocked and replaced. The agent looks again after a few minutes and says if it runs.
+4. Proposal, not decided: one card may cover "try up to 3 releases of this title, at most X GB".
+
+qBittorrent, Radarr and Sonarr have no read-only keys. The reader holds the keys and only calls a short list of addresses.
 
 ### Working with the terminal
 - **Send to agent:** the owner selects terminal output and sends it. The agent never sees the terminal otherwise.
@@ -167,9 +174,10 @@ That repo is public: no real logs, addresses or keys in it.
 - This replaces the five layers, Face ID per action and the Dewdrop copy from version 3.
 
 - Start building phase 1. No Claude Code or other third-party AI in the homelab.
+- 2026-12-23: full cluster rights for the terminal and starting it; the tool list in section 5, with torrent checking added.
 
-Phase 1 so far: code in `cecedabro/local-ai-agent` (`assistant/terminal/`), manifests in `apps/projects/assistant/`, not applied.
-Still open: the owner's yes to full cluster rights for the terminal, and to its SSH key on the nodes.
+Phase 1 so far: code in `cecedabro/local-ai-agent` (`assistant/terminal/`), manifests in `apps/projects/assistant/`,
+deployed 2026-12-23. Still open: the owner's setup (Tailscale login, passkey, GitHub login) and its SSH key on the nodes.
 
 An approved card counts as the owner's yes from the must-ask list in `AGENTS.md`, for that one action only. That sentence is
 added there when phase 4 starts.

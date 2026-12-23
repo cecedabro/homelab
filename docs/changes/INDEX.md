@@ -21,6 +21,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | Music stack Phase 1 (2026-12-21, Cédric said go | [changes-2026-12.md](changes-2026-12.md#2026-12-21-2) |
 | 2026-12-22 | Scopeo, invite-only request portal | [changes-2026-12.md](changes-2026-12.md#2026-12-22-5) |
 | 2026-12-23 | Homelab terminal (2026-12-23, owner approved the rights in chat) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-14) |
+| 2026-12-23 | Assistant phase 2, look only | [changes-2026-12.md](changes-2026-12.md#2026-12-23-22) |
 
 ## [app-change]
 
@@ -107,6 +108,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Scopeo 0.7.0 -> 0.8.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-18) |
 | 2026-12-23 | Homepage: tile "Terminal" (2026-12-23, Cédric asked). Its address is in ConfigMap `homepage-links`, **made... | [changes-2026-12.md](changes-2026-12.md#2026-12-23-19) |
 | 2026-12-23 | Radarr: "Athos: The Holy Mountain" and "My Fault" from HD-1080p to "1080p or lower" and searched again | [changes-2026-12.md](changes-2026-12.md#2026-12-23-20) |
+| 2026-12-23 | Scopeo 0.8.0 -> 0.9.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-21) |
 
 ## [incident]
 

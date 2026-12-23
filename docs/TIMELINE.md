@@ -25,6 +25,8 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-23 | change [app-change] | Scopeo 0.7.0 -> 0.8.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-18) |
 | 2026-12-23 | change [app-change] | Homepage: tile "Terminal" (2026-12-23, Cédric asked). Its address is in ConfigMap `homepage-links`, **made... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-19) |
 | 2026-12-23 | change [app-change] | Radarr: "Athos: The Holy Mountain" and "My Fault" from HD-1080p to "1080p or lower" and searched again | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-20) |
+| 2026-12-23 | change [app-change] | Scopeo 0.8.0 -> 0.9.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-21) |
+| 2026-12-23 | change [app-new] | Assistant phase 2, look only | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-22) |
 | 2026-12-23 | incident | Homelab terminal: device added in Tailscale, but the terminal did not notice | [incidents/2026-12-23-terminal-tailscale-login-link-expires.md](incidents/2026-12-23-terminal-tailscale-login-link-expires.md) |
 | 2026-12-23 | incident | Homelab terminal: Tailscale would forget its login at every restart | [incidents/2026-12-23-terminal-tailscale-state-in-memory.md](incidents/2026-12-23-terminal-tailscale-state-in-memory.md) |
 | 2026-12-23 | incident | Radarr: finished film not in Jellyfin, import blocked | [incidents/2026-12-23-radarr-import-blocked-matched-by-id.md](incidents/2026-12-23-radarr-import-blocked-matched-by-id.md) |
@@ -32,6 +34,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-23 | incident | Scopeo: black "S" instead of the icon on an iPhone | [incidents/2026-12-23-scopeo-black-s-home-screen-icon.md](incidents/2026-12-23-scopeo-black-s-home-screen-icon.md) |
 | 2026-12-23 | incident | CI check red on every push: "INDEX.md is stale" | [incidents/2026-12-23-ci-check-red-index-stale.md](incidents/2026-12-23-ci-check-red-index-stale.md) |
 | 2026-12-23 | incident | Radarr: old film never found, the default profile took only 1080p | [incidents/2026-12-23-radarr-only-1080p-old-film-stuck.md](incidents/2026-12-23-radarr-only-1080p-old-film-stuck.md) |
+| 2026-12-23 | incident | Scopeo: Cloudflare "Bad gateway" after cancelling a request | [incidents/2026-12-23-scopeo-502-cancel-page-again.md](incidents/2026-12-23-scopeo-502-cancel-page-again.md) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 7, logs (2026-12-22, owner approved the log reading and the node placement in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-1) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 6 (the parts that need no hardware), network probes (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-2) |
 | 2026-12-22 | change [docs] | Repo restructure, last group | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-3) |

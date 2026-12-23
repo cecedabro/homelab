@@ -45,3 +45,7 @@ Jobs → "Jellyfin Recently Added Scan" → Run now. If Radarr shows no "grabbed
   download, it can still say "Looking for a download" for the last minute or two. Accepted.
 
 ## Recurrences
+- 2026-12-23 14:55, the reverse: Cédric removed the torrent of Dune: Part Two from qBittorrent and Scopeo said
+  "Almost ready", because the 0.6.0 fix took every download that left the list for a finished one. Radarr showed
+  a "grabbed" event, no import and no file. Fixed in 0.6.2: only a download last seen at 90% or more, importing,
+  or with less than a minute left counts as finished. Covered by a test. The film itself stays wanted in Radarr.

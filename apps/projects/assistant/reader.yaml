@@ -1,0 +1,75 @@
+# The assistant's look tools. Holds the app keys, so the agent and the model never have them. Code: local-ai-agent, assistant/reader/.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: {name: reader-arr, namespace: assistant}
+spec:
+  refreshInterval: 1h
+  secretStoreRef: {kind: ClusterSecretStore, name: openbao}
+  target:
+    name: reader-arr
+    creationPolicy: Owner
+    template:
+      data:
+        RADARR_API_KEY: '{{ .RADARR_API_KEY | trim }}'
+        SONARR_API_KEY: '{{ .SONARR_API_KEY | trim }}'
+  data: # the same keys Scopeo uses
+    - {secretKey: RADARR_API_KEY, remoteRef: {key: scopeo/keys, property: RADARR_API_KEY}}
+    - {secretKey: SONARR_API_KEY, remoteRef: {key: scopeo/keys, property: SONARR_API_KEY}}
+---
+# Filled by Cédric, once: secret/assistant/qbittorrent (USERNAME, PASSWORD), the login of qBittorrent's own page.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: {name: reader-qbittorrent, namespace: assistant}
+spec:
+  refreshInterval: 1h
+  secretStoreRef: {kind: ClusterSecretStore, name: openbao}
+  target:
+    name: reader-qbittorrent
+    creationPolicy: Owner
+    template:
+      data:
+        QBITTORRENT_USER: '{{ .USERNAME | trim }}'
+        QBITTORRENT_PASSWORD: '{{ .PASSWORD | trim }}'
+  data:
+    - {secretKey: USERNAME, remoteRef: {key: assistant/qbittorrent, property: USERNAME}}
+    - {secretKey: PASSWORD, remoteRef: {key: assistant/qbittorrent, property: PASSWORD}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: reader, namespace: assistant}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: reader}}
+  template:
+    metadata: {labels: {app: reader}}
+    spec:
+      serviceAccountName: reader
+      automountServiceAccountToken: true
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}
+      affinity: # it reads the terminal's clones; that volume can only be on one server
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - {labelSelector: {matchLabels: {app: terminal}}, topologyKey: kubernetes.io/hostname}
+      containers:
+        - name: reader
+          image: ghcr.io/cecedabro/homelab-reader@sha256:REPLACE_ME # by hand, never by Flux
+          envFrom:
+            - secretRef: {name: reader-arr, optional: true}
+            - secretRef: {name: reader-qbittorrent, optional: true}
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}
+          livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 30, failureThreshold: 5}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {memory: 384Mi}}
+          volumeMounts: [{name: repos, mountPath: /repos, readOnly: true}]
+      volumes:
+        - {name: repos, persistentVolumeClaim: {claimName: repos-terminal-0, readOnly: true}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: reader, namespace: assistant}
+spec:
+  selector: {app: reader}
+  ports: [{port: 8080}]

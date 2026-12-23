@@ -1,0 +1,94 @@
+# What the assistant may look at: lists of pods, servers, events and backups, and the logs of the apps in reader/cluster.py.
+# No Secrets, no ConfigMaps, no logs of Ruilingen, OpenBao or anything else, and nothing that changes.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: reader, namespace: assistant}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: assistant-reader}
+rules:
+  - {apiGroups: [""], resources: [pods, nodes, events], verbs: [get, list]}
+  - {apiGroups: [apps], resources: [replicasets, controllerrevisions], verbs: [get, list]}
+  - {apiGroups: [batch], resources: [cronjobs], verbs: [get, list]}
+  - {apiGroups: [kustomize.toolkit.fluxcd.io], resources: [kustomizations], verbs: [get, list]}
+  - {apiGroups: [longhorn.io], resources: [volumes], verbs: [get, list]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: assistant-reader}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole # bound per namespace below, never cluster-wide
+metadata: {name: assistant-reader-logs}
+rules:
+  - {apiGroups: [""], resources: [pods/log], verbs: [get]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: media}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: homepage}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: searxng}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: monitoring}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: nextcloud}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: minecraft}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: woodshed}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: dewdrop}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: weatherstation}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: open-webui}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-reader-logs, namespace: scopeo}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-reader-logs}
+subjects: [{kind: ServiceAccount, name: reader, namespace: assistant}]

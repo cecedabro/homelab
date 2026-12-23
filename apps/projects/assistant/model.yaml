@@ -1,0 +1,75 @@
+# The assistant's model: Qwen3.5 9B on the GTX 1070, next to Jellyfin (test: docs/assistant-phase0/README.md).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: model
+  namespace: assistant
+  labels: {recurring-job.longhorn.io/source: enabled, recurring-job.longhorn.io/weekly-trim: enabled} # no backup: it is a download
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources: {requests: {storage: 8Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model
+  namespace: assistant
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: model}}
+  template:
+    metadata: {labels: {app: model}}
+    spec:
+      runtimeClassName: nvidia # and no nvidia.com/gpu request: Jellyfin holds the only one, both share the card
+      nodeSelector: {kubernetes.io/hostname: k3s-gpu-01}
+      tolerations: [{key: dedicated, operator: Equal, value: gpu, effect: NoSchedule}]
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}
+      initContainers:
+        - name: download # once, 5.7 GB; the checksum is Hugging Face's own
+          image: curlimages/curl:8.17.0@sha256:935d9100e9ba842cdb060de42472c7ca90cfe9a7c96e4dacb55e79e560b3ff40
+          command:
+            - sh
+            - -ec
+            - |
+              cd /models
+              [ -f model.gguf ] && exit 0
+              curl -fsSL --retry 5 -C - -o part "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf"
+              echo "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8  part" | sha256sum -c - || { rm -f part; exit 1; }
+              mv part model.gguf
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
+          volumeMounts: [{name: models, mountPath: /models}]
+      containers:
+        - name: llama
+          image: ghcr.io/ggml-org/llama.cpp@sha256:53f16bfc104bf75dbb5744b585b934e52a5cd084662b175a6d616f692a42c245 # server-vulkan
+          command: # without a GPU llama.cpp quietly uses the processor: refuse to start instead
+            - sh
+            - -ec
+            - |
+              export LD_LIBRARY_PATH=/app
+              /app/llama-server --list-devices 2>&1 | grep -i 'vulkan.*nvidia' || { echo "no GPU found"; exit 1; }
+              exec /app/llama-server -m /models/model.gguf -ngl 99 -c 8192 -np 1 --jinja -fa on -ctk q8_0 -ctv q8_0 --host 0.0.0.0 --port 8080
+          env:
+            - {name: NVIDIA_VISIBLE_DEVICES, value: all}
+            - {name: NVIDIA_DRIVER_CAPABILITIES, value: "graphics,compute,utility"}
+            - {name: HOME, value: /tmp} # shader cache
+          ports: [{containerPort: 8080}]
+          startupProbe: {httpGet: {path: /health, port: 8080}, periodSeconds: 5, failureThreshold: 60}
+          readinessProbe: {httpGet: {path: /health, port: 8080}, periodSeconds: 15, timeoutSeconds: 5}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {cpu: "3", memory: 3Gi}}
+          volumeMounts: [{name: models, mountPath: /models, readOnly: true}, {name: tmp, mountPath: /tmp}]
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: model}}
+        - {name: tmp, emptyDir: {sizeLimit: 1Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: model, namespace: assistant}
+spec:
+  selector: {app: model}
+  ports: [{port: 8080}]

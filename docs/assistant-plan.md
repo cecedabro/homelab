@@ -1,6 +1,6 @@
 # Homelab assistant plan: a terminal and a local AI on your phone
 
-Status: **phase 1 (terminal) is live, the owner still has to add a passkey; phase 2 has its look tools built, not deployed.** Version 4, 2026-12-23. Phase 0 (model test) is done:
+Status: **phase 1 (terminal) is live and in use; phase 2 (the assistant that looks) is built and waits for the owner's yes.** Version 4, 2026-12-23. Phase 0 (model test) is done:
 [assistant-phase0/README.md](assistant-phase0/README.md). Version 3 (five approval layers, Dewdrop copy) is in the git history.
 
 ## 1. Goal
@@ -113,6 +113,10 @@ Effect: downloads stop for about a minute
 
 qBittorrent, Radarr and Sonarr have no read-only keys. The reader holds the keys and only calls a short list of addresses.
 
+### Watching it work
+A third tab, **live**, shows every tool the agent runs with its exact input, output and time, while it happens. It only shows: the
+agent has no shell of its own.
+
 ### Working with the terminal
 - **Send to agent:** the owner selects terminal output and sends it. The agent never sees the terminal otherwise.
 - **Put in terminal:** a suggested command is pasted as one line without Enter. The owner reads it and presses Enter.
@@ -122,8 +126,9 @@ qBittorrent, Radarr and Sonarr have no read-only keys. The reader holds the keys
 1. **The page is a key to the whole homelab.** It needs Tailscale and Face ID (a passkey), and asks again after a period
    without use. It gets its own Tailscale address, not Traefik or the Cloudflare tunnel.
    The app listens only inside its own pod, next to a Tailscale container, so home Wi-Fi alone is not enough either.
-2. **Terminal and agent run on separate addresses** behind the same app, and the terminal accepts connections only from its own
-   page. A fault in the chat, or another website open on the phone, then cannot reach the shell.
+2. **One app, two worlds** (changed 2026-12-23; first the plan had two addresses). The assistant is a tab in the terminal app, so
+   there is one Tailscale device and one passkey. The agent runs in its own pod and only sends data; the page and its scripts come
+   from the terminal app alone. The agent gets the question, never the session, and cannot connect to the terminal's pod.
 3. **The chat shows plain text only.** Hidden instructions in logs, torrent names or files cannot draw a fake card.
 4. **Passkeys are added or removed only from the terminal or the Mac.** Keep a second one on the Mac.
 5. **App keys** (Sonarr, Radarr) are held by the reader and executor, never by the model.
@@ -185,7 +190,11 @@ That repo is public: no real logs, addresses or keys in it.
 - 2026-12-23: one approval may cover up to 3 releases for a stuck title; the AI may add and remove torrents, with a card.
 
 Phase 1 so far: code in `cecedabro/local-ai-agent` (`assistant/terminal/`), manifests in `apps/projects/assistant/`,
-deployed 2026-12-23. Tailscale login done. Still open: passkey, GitHub login, and its SSH key on the nodes.
+deployed 2026-12-23. Tailscale login and passkey done. Still open: GitHub login, and its SSH key on the nodes.
+
+Phase 2: `model.yaml`, `reader*.yaml`, `agent.yaml`, `ai-networkpolicy.yaml` in the same folder and
+`apps/platform/network-policies/assistant-reader.yaml`, not applied. Needs the owner's yes: a read-only cluster account (no Secrets), the
+model pinned to the GPU node, access to Radarr, Sonarr, qBittorrent and Prometheus, their keys from OpenBao.
 
 An approved card counts as the owner's yes from the must-ask list in `AGENTS.md`, for that one action only. That sentence is
 added there when phase 4 starts.

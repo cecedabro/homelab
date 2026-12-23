@@ -1,0 +1,41 @@
+# Lets the assistant's reader look at Radarr, Sonarr, qBittorrent and Prometheus. Adds to each namespace's own policy; only that
+# pod and only those ports. It opens nothing outwards: the VPN rules stay as they are. Undo: kubectl delete -f this file.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: radarr-from-assistant, namespace: media}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: radarr}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}, podSelector: {matchLabels: {app: reader}}}]
+      ports: [{protocol: TCP, port: 7878}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: sonarr-from-assistant, namespace: media}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: sonarr}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}, podSelector: {matchLabels: {app: reader}}}]
+      ports: [{protocol: TCP, port: 8989}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: qbittorrent-from-assistant, namespace: media}
+spec:
+  podSelector: {matchLabels: {app: qbittorrent}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}, podSelector: {matchLabels: {app: reader}}}]
+      ports: [{protocol: TCP, port: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: prometheus-from-assistant, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: prometheus}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}, podSelector: {matchLabels: {app: reader}}}]
+      ports: [{protocol: TCP, port: 9090}]

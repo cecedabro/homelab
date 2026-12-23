@@ -1,7 +1,7 @@
 # Scopeo: posters on "Your requests" are stretched and nearly invisible
 
 - **Date noticed:** 2026-12-22
-- **Status:** Open
+- **Status:** Fixed
 - **Affected:** Scopeo 0.2.0 to 0.2.2, the `/requests` page, all users
 - **Noticed by:** Claude check, while making screenshots for a user guide
 
@@ -14,14 +14,14 @@ Cosmetic only. Titles, status and progress bars are correct.
 ## Investigation
 The rendered HTML holds an `<img>` with `width="342" height="513"` inside `.thumb`. `style.css` sizes `.poster img` but has
 no rule for `.thumb img`, so only `max-width: 100%` applies: the image keeps its 513 px height in a 56 px wide box.
-Reproduced with a local render; not looked at on the live site, which needs a signed-in device.
+Reproduced with a local render, and seen on the live site by Cédric on 2026-12-23.
 
 ## Cause
 Missing CSS rule.
 
 ## Fix
-Not applied yet. In `cecedabro/scopeo` `app/static/style.css`:
-`.thumb img { width: 100%; height: 100%; object-fit: cover; }`, then release and bump the image.
+Released in Scopeo 0.3.0 (2026-12-23). In `cecedabro/scopeo` `app/static/style.css`:
+`.thumb img { width: 100%; height: 100%; object-fit: cover; }`.
 
 ## Verification
 With that rule added to a local render, both posters show in full.

@@ -6,6 +6,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | Date | Kind | Summary | Link |
 |---|---|---|---|
 | 2026-12-23 | change [app-change] | Lidarr: removed the redundant, importFailed Led Zeppelin III download from the queue | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-1) |
+| 2026-12-23 | change [app-change] | Scopeo 0.2.2 -> 0.3.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-2) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 7, logs (2026-12-22, owner approved the log reading and the node placement in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-1) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 6 (the parts that need no hardware), network probes (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-2) |
 | 2026-12-22 | change [docs] | Repo restructure, last group | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-3) |

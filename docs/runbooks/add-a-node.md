@@ -2,7 +2,7 @@
 
 **When to use:** a new worker joins the cluster, or a worker is replaced. Adding, removing or replacing a node needs the owner's yes.
 
-**Prerequisites:** Owner approval, SSH access to the new node, `open-iscsi` and `nfs-common` installed.
+**Prerequisites:** Owner approval, SSH access to the new node (after the setup: keys only, see [2026-12-23](../changes/changes-2026-12.md#2026-12-23-27), and no sudo without a password), `open-iscsi` and `nfs-common` installed.
 
 ## Steps
 

@@ -134,6 +134,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-20 | Added worker node `k3s-worker-03` | [changes-2026-12.md](changes-2026-12.md#2026-12-20-5) |
 | 2026-12-20 | Added worker node `k3s-worker-04` | [changes-2026-12.md](changes-2026-12.md#2026-12-20-6) |
 | 2026-12-20 | Root filesystem grown to the whole disk on `k3s-worker-04` and `k3s-gpu-01` | [changes-2026-12.md](changes-2026-12.md#2026-12-20-7) |
+| 2026-12-23 | `k3s-worker-03` login the same as on the older nodes | [changes-2026-12.md](changes-2026-12.md#2026-12-23-27) |
 
 ## [storage]
 

@@ -31,6 +31,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-23 | change [app-change] | qBittorrent restarted at 16:14, no traffic for new torrents | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-24) |
 | 2026-12-23 | change [secret] | The homelab terminal can log in to the PC with admin rights, like the Mac | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-25) |
 | 2026-12-23 | change [secret] | The homelab terminal's SSH key added on five nodes | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-26) |
+| 2026-12-23 | change [node] | `k3s-worker-03` login the same as on the older nodes | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-27) |
 | 2026-12-23 | incident | Homelab terminal: device added in Tailscale, but the terminal did not notice | [incidents/2026-12-23-terminal-tailscale-login-link-expires.md](incidents/2026-12-23-terminal-tailscale-login-link-expires.md) |
 | 2026-12-23 | incident | Homelab terminal: Tailscale would forget its login at every restart | [incidents/2026-12-23-terminal-tailscale-state-in-memory.md](incidents/2026-12-23-terminal-tailscale-state-in-memory.md) |
 | 2026-12-23 | incident | Radarr: finished film not in Jellyfin, import blocked | [incidents/2026-12-23-radarr-import-blocked-matched-by-id.md](incidents/2026-12-23-radarr-import-blocked-matched-by-id.md) |

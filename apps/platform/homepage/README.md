@@ -16,7 +16,8 @@ Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, 
 None.
 
 ## Secrets (OpenBao paths)
-None in git.
+None in git. Made by hand: ConfigMap `homepage-links`, for addresses with the Tailscale name in them (key `terminal`):
+`kubectl -n homepage create configmap homepage-links --from-literal=terminal=https://homelab-terminal.<tailnet>.ts.net`
 
 ## Network policy
 `apps/platform/network-policies/homepage.yaml`.

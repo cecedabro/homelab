@@ -24,8 +24,17 @@ Nothing may connect to the pod. Outgoing is open.
 `kubectl -n assistant delete pod terminal-0`. Ends what is running in the shell; files stay.
 ## Dependencies
 Longhorn, Tailscale, internet. Not OpenBao, Traefik, the GPU node or any AI model.
+## Add a phone or other device
+1. Make a setup code (works once, for 10 minutes). On the Mac:
+   `kubectl --context homelab -n assistant exec terminal-0 -c shell -- terminal-passkey add`.
+   In the terminal itself, when another device is already signed in: `terminal-passkey add`.
+2. On the new device, with Tailscale on: open the page, tap "Set up this device", enter the code, tap "Add passkey".
+3. Safari: Share, Add to Home Screen.
+
+See or remove devices: `terminal-passkey list`, `terminal-passkey remove <number>`. Lost phone: remove it there and in Tailscale.
 ## Known gotchas and incidents
-Lost every passkey: `kubectl -n assistant exec -it terminal-0 -c shell -- terminal-passkey add` from the Mac. Cluster down:
+Tailscale logged out (key expired): `kubectl -n assistant logs terminal-0 -c tailscale | grep login.tailscale.com | tail -1` gives the link.
+Lost every passkey: make a new code from the Mac, see above. Cluster down:
 use an SSH app straight to a node.
 ## How to verify it works
 Pod 2/2 ready; the page opens with Tailscale on and does not without; `kubectl get nodes` works in it.

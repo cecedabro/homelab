@@ -20,6 +20,10 @@ config:
 
   services:
     - Cluster Management:
+        - Terminal:
+            href: "{{HOMEPAGE_VAR_TERMINAL_URL}}"
+            description: Full-rights shell (Tailscale and Face ID only; no status dot, nothing may connect to it)
+            icon: mdi-console
         - Portainer:
             href: https://portainer.home.cedricschippers.dev
             description: Container & pod management
@@ -216,6 +220,9 @@ persistence:
 env:
   - name: HOMEPAGE_ALLOWED_HOSTS
     value: "192.168.50.101:3000,home.cedricschippers.dev,homepage.home.cedricschippers.dev"
+  # Tailscale addresses stay out of git: ConfigMap homepage-links is made by hand (see README)
+  - name: HOMEPAGE_VAR_TERMINAL_URL
+    valueFrom: {configMapKeyRef: {name: homepage-links, key: terminal, optional: true}}
 # Requests/limits from 7-day Prometheus peaks (2026-10-13): CPU request only (no CPU limit, avoids throttling),
 # memory request + limit so one app cannot starve the node.
 resources:

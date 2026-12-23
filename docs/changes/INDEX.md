@@ -106,6 +106,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Radarr and Sonarr | [changes-2026-12.md](changes-2026-12.md#2026-12-23-17) |
 | 2026-12-23 | Scopeo 0.7.0 -> 0.8.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-18) |
 | 2026-12-23 | Homepage: tile "Terminal" (2026-12-23, Cédric asked). Its address is in ConfigMap `homepage-links`, **made... | [changes-2026-12.md](changes-2026-12.md#2026-12-23-19) |
+| 2026-12-23 | Radarr: "Athos: The Holy Mountain" and "My Fault" from HD-1080p to "1080p or lower" and searched again | [changes-2026-12.md](changes-2026-12.md#2026-12-23-20) |
 
 ## [incident]
 

@@ -31,6 +31,9 @@ Radarr, the film, Interactive Search: the red icon says why a release is rejecte
 choose `1080p or lower`, search again.
 
 ## Prevention / follow-ups
-- "Athos: The Holy Mountain" and "My Fault" are still on HD-1080p without a file; Cédric decides.
+- "Athos: The Holy Mountain" and "My Fault" moved to `1080p or lower` and searched again (Cédric's yes). Athos: no
+  release exists on any indexer. My Fault was never a quality problem: it was imported on 2026-10-31, and on
+  2026-12-10 Radarr found its folder gone from `/media/movies` (`MissingFromDisk`; who or what removed it is not
+  known). The old download is still in `/media/downloads`. Radarr now took another 1080p release.
 
 ## Recurrences

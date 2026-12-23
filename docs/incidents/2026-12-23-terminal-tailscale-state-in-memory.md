@@ -23,8 +23,8 @@ tailscaled does a `chmod` on its state folder. The root of a Longhorn volume bel
 (the StatefulSet is `OnDelete`).
 
 ## Verification
-After the restart at 14:28 UTC: no `in-memory store` line, and `/var/lib/tailscale/state/tailscaled.state` exists, owned by 1000. That the
-login itself survives a restart can only be checked after the owner has logged in: not checked yet.
+After the restart at 14:28 UTC: no `in-memory store` line, and `/var/lib/tailscale/state/tailscaled.state` exists, owned by 1000. After the
+owner's login the pod was restarted once more: `login state: Running` without a new login.
 
 ## Next time (quick check + fix)
 `kubectl -n assistant logs terminal-0 -c tailscale | grep "in-memory store"` must show nothing. For any app that runs as a normal

@@ -1,6 +1,6 @@
 # Homelab assistant plan: a terminal and a local AI on your phone
 
-Status: **phase 1 (terminal) is deployed and waits for the owner's setup; phase 2 has its look tools built, not deployed.** Version 4, 2026-12-23. Phase 0 (model test) is done:
+Status: **phase 1 (terminal) is live, the owner still has to add a passkey; phase 2 has its look tools built, not deployed.** Version 4, 2026-12-23. Phase 0 (model test) is done:
 [assistant-phase0/README.md](assistant-phase0/README.md). Version 3 (five approval layers, Dewdrop copy) is in the git history.
 
 ## 1. Goal
@@ -185,7 +185,7 @@ That repo is public: no real logs, addresses or keys in it.
 - 2026-12-23: one approval may cover up to 3 releases for a stuck title; the AI may add and remove torrents, with a card.
 
 Phase 1 so far: code in `cecedabro/local-ai-agent` (`assistant/terminal/`), manifests in `apps/projects/assistant/`,
-deployed 2026-12-23. Still open: the owner's setup (Tailscale login, passkey, GitHub login) and its SSH key on the nodes.
+deployed 2026-12-23. Tailscale login done. Still open: passkey, GitHub login, and its SSH key on the nodes.
 
 An approved card counts as the owner's yes from the must-ask list in `AGENTS.md`, for that one action only. That sentence is
 added there when phase 4 starts.

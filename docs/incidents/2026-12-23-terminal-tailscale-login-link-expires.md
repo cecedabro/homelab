@@ -1,7 +1,7 @@
 # Homelab terminal: device added in Tailscale, but the terminal did not notice
 
 - **Date noticed:** 2026-12-23
-- **Status:** Mitigated (waits for the owner's new login)
+- **Status:** Fixed
 - **Affected:** first login of `assistant/terminal-0`, container `tailscale`
 - **Noticed by:** the owner added the device; Claude saw that the pod was still logged out
 
@@ -23,8 +23,8 @@ The container first runs `tailscaled` with `tailscale up` without a time limit w
 (`command` in `apps/projects/assistant/terminal.yaml`). Then the pod was deleted once.
 
 ## Verification
-After the change the container must stay up for more than 60 s with one and the same link, and `tailscale status` must show the device
-after the login.
+The link stayed the same for more than 90 s with 0 restarts. The owner logged in at 14:41 UTC, the pod became 2/2 ready, and the page
+answered with a valid certificate. After a restart it was still logged in.
 
 ## Next time (quick check + fix)
 `kubectl -n assistant logs terminal-0 -c tailscale | grep login.tailscale.com | tail -1` gives the link that works now. Remove the old

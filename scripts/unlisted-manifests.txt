@@ -4,5 +4,3 @@ apps/media/qbittorrent/pvc-recover.yaml   # one-off helper to recover a PVC
 apps/media/media-shared/pvc.yaml          # immutable PVC fields, applied once by hand
 apps/projects/nextcloud/nfs-pvc.yaml         # PV/PVC with immutable fields, applied once by hand
 apps/media/nfs-media/pv-pvc.yaml          # PV/PVC with immutable fields, applied once by hand
-apps/projects/assistant/reader.yaml           # same
-apps/projects/assistant/agent.yaml            # same

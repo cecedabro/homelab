@@ -7,3 +7,5 @@ resources:
   - ai-networkpolicy.yaml
   - reader-rbac.yaml
   - model.yaml
+  - reader.yaml
+  - agent.yaml

@@ -11,7 +11,10 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-23 | change [secret] | Scopeo: revoked unused access | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-4) |
 | 2026-12-23 | change [app-change] | Scopeo 0.3.0 -> 0.4.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-5) |
 | 2026-12-23 | change [app-change] | Scopeo 0.4.0 -> 0.5.0 (2026-12-23, Cédric asked for a fresh review and to apply it) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-6) |
+| 2026-12-23 | change [app-change] | Seerr looks for new titles in Jellyfin every minute instead of every 5 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-7) |
+| 2026-12-23 | change [app-change] | Scopeo 0.5.0 -> 0.6.0 (2026-12-23, feedback from Cédric's iPhone) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-8) |
 | 2026-12-23 | incident | Radarr: finished film not in Jellyfin, import blocked | [incidents/2026-12-23-radarr-import-blocked-matched-by-id.md](incidents/2026-12-23-radarr-import-blocked-matched-by-id.md) |
+| 2026-12-23 | incident | Scopeo: finished film still says "Looking for a download" | [incidents/2026-12-23-scopeo-status-lags-behind-download.md](incidents/2026-12-23-scopeo-status-lags-behind-download.md) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 7, logs (2026-12-22, owner approved the log reading and the node placement in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-1) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 6 (the parts that need no hardware), network probes (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-2) |
 | 2026-12-22 | change [docs] | Repo restructure, last group | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-3) |

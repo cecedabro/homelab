@@ -24,7 +24,8 @@ first, no cinema recordings, and a lower copy is replaced when the chosen qualit
 `1080p or lower`. The film was moved to it and searched again: the DVD release was taken at once.
 
 ## Verification
-The release is in Radarr's queue. The import was not seen yet.
+The release was taken at once, but only started downloading after a qBittorrent restart at 16:14, which was a separate
+problem: [2026-12-09](2026-12-09-qbittorrent-no-traffic.md).
 
 ## Next time (quick check + fix)
 Radarr, the film, Interactive Search: the red icon says why a release is rejected. Wrong profile: edit the film,
@@ -34,6 +35,7 @@ choose `1080p or lower`, search again.
 - "Athos: The Holy Mountain" and "My Fault" moved to `1080p or lower` and searched again (Cédric's yes). Athos: no
   release exists on any indexer. My Fault was never a quality problem: it was imported on 2026-10-31, and on
   2026-12-10 Radarr found its folder gone from `/media/movies` (`MissingFromDisk`; who or what removed it is not
-  known). The old download is still in `/media/downloads`. Radarr now took another 1080p release.
+  known). The old download is still in `/media/downloads`. It was removed from
+  Radarr and Seerr the same day (Cédric asked).
 
 ## Recurrences

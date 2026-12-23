@@ -72,4 +72,13 @@ After the second (Flux-triggered) restart `tun0` received about 4.4 MB/s while t
   before the restart, to turn the hypotheses above into a cause.
 
 ## Recurrences
-- (none recorded yet; Cédric says it has happened before, those cases were not written down)
+- Before 2026-12-09: Cédric says it has happened before, those cases were not written down.
+- **2026-12-23, about 15:43 to 16:14.** Two new torrents ("Het Paard van Sinterklaas", listed with 4 seeders, and "My
+  Fault", 36) stayed on "downloading metadata". The last good download had finished at 15:09. Before the restart:
+  pod 2/2 with 0 restarts and 2d20h old, VPN working (Mullvad exit 185.184.222.67), `tun0` 3 to 6 kB/s in with 32
+  peer connections, no lines in the gluetun or qBittorrent log between 15:09 and 15:43 that explain it. gluetun had
+  restarted the VPN by itself on 2026-12-22 23:39 (health check failed), and four films downloaded fine after that.
+  Restart (`delete pod`, 16:14): 2.9 to 4.3 MB/s within half a minute, exit 194.36.27.121.
+  New about the cause: it can start within days of a restart, so "after weeks" (hypothesis 1) is too narrow, and it
+  came back with the interface set to `tun0`, which speaks against hypothesis 2. A few kB/s is not healthy:
+  the check in step 1 must be read as "far below 100 kB/s while something should be downloading".

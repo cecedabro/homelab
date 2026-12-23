@@ -44,6 +44,6 @@ in the same session, and commits it together with any manifest change.
 | 2026-12-16 | [Two episode torrents stalled at 0 B/s (dead or one-seeder swarms)](2026-12-16-torrents-stalled-no-seeders.md) | media | Fixed (to be confirmed) |
 | 2026-12-12 | [Jellyfin cache volume fills to 100% during long 4K streams](2026-12-12-jellyfin-cache-pvc-full.md) | media | Fixed (to be confirmed) |
 | 2026-12-12 | [Minecraft: two servers crash-loop after restart (server-udp-ports)](2026-12-12-minecraft-udp-ports-crashloop.md) | minecraft | Fixed |
-| 2026-12-09 | [qBittorrent: no traffic until the pod is restarted](2026-12-09-qbittorrent-no-traffic.md) | media | Mitigated (restart); cause open |
+| 2026-12-09 | [qBittorrent: no traffic until the pod is restarted](2026-12-09-qbittorrent-no-traffic.md) | media | Mitigated (restart), again on 2026-12-23; cause open |
 | 2026-10-13 | Minecraft Bedrock 1.26.52 switched to NetherNet, players could not connect (no file; see `docs/changes/changes-2026-10.md` "Minecraft" and `apps/minecraft/service-nethernet.yaml`) | minecraft | Fixed |
 | 2026-07/08 | qBittorrent + gluetun with ProtonVPN kept failing (commits `7f240d3`, `d9cbaf5`, `f4e17eb`, `9e860da`); fixed by switching to Mullvad (`d4f3390`) | media | Fixed |

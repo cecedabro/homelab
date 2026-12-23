@@ -93,6 +93,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-22 | Scopeo 0.2.1 -> 0.2.2 (Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-22-11) |
 | 2026-12-23 | Lidarr: removed the redundant, importFailed Led Zeppelin III download from the queue | [changes-2026-12.md](changes-2026-12.md#2026-12-23-1) |
 | 2026-12-23 | Scopeo 0.2.2 -> 0.3.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-2) |
+| 2026-12-23 | Scopeo 0.3.0 -> 0.4.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-5) |
 
 ## [incident]
 
@@ -100,6 +101,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 |---|---|---|
 | 2026-12-16 | Stalled torrents replaced (2026-12-16, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-16-1) |
 | 2026-12-22 | Scopeo image 0.2.0 -> 0.2.1 (2026-12-22) | [changes-2026-12.md](changes-2026-12.md#2026-12-22-7) |
+| 2026-12-23 | Radarr: imported the finished film "Ebenezer Scrooge: A Christmas Carol Horror" by hand | [changes-2026-12.md](changes-2026-12.md#2026-12-23-3) |
 
 ## [node]
 
@@ -164,6 +166,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-10-14 | ntfy URLs, dashboard login (ESO now generates a bcrypt htpasswd), k3s backup passphrase moved to OpenBao | [changes-2026-10.md](changes-2026-10.md#2026-10-14-3) |
 | 2026-10-15 | Secret `open-webui-secret` (random, live only) | [changes-2026-10.md](changes-2026-10.md#2026-10-15-2) |
 | 2026-11-17 | agent-status | [changes-2026-11.md](changes-2026-11.md#2026-11-17-3) |
+| 2026-12-23 | Scopeo: revoked unused access | [changes-2026-12.md](changes-2026-12.md#2026-12-23-4) |
 
 ## [monitoring]
 

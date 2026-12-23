@@ -94,6 +94,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Lidarr: removed the redundant, importFailed Led Zeppelin III download from the queue | [changes-2026-12.md](changes-2026-12.md#2026-12-23-1) |
 | 2026-12-23 | Scopeo 0.2.2 -> 0.3.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-2) |
 | 2026-12-23 | Scopeo 0.3.0 -> 0.4.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-5) |
+| 2026-12-23 | Scopeo 0.4.0 -> 0.5.0 (2026-12-23, Cédric asked for a fresh review and to apply it) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-6) |
 
 ## [incident]
 

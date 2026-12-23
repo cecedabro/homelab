@@ -3,6 +3,7 @@
 # Usage: scripts/changes-index.sh          rewrite both files
 #        scripts/changes-index.sh --check  fail if they are stale (used by scripts/check.sh and CI)
 set -euo pipefail
+export LC_ALL=C  # count bytes everywhere: gawk (CI) counts characters in UTF-8, macOS awk bytes, so long rows were cut differently
 cd "$(dirname "$0")/.." || exit 1
 CATS="app-new app-change incident node storage network secret monitoring backup ruilingen docs"
 out=${TMPDIR:-/tmp}/changes-index.$$; mkdir -p "$out"; trap 'rm -rf "$out"' EXIT

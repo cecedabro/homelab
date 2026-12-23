@@ -21,6 +21,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-23 | incident | Radarr: finished film not in Jellyfin, import blocked | [incidents/2026-12-23-radarr-import-blocked-matched-by-id.md](incidents/2026-12-23-radarr-import-blocked-matched-by-id.md) |
 | 2026-12-23 | incident | Scopeo: finished film still says "Looking for a download" | [incidents/2026-12-23-scopeo-status-lags-behind-download.md](incidents/2026-12-23-scopeo-status-lags-behind-download.md) |
 | 2026-12-23 | incident | Scopeo: black "S" instead of the icon on an iPhone | [incidents/2026-12-23-scopeo-black-s-home-screen-icon.md](incidents/2026-12-23-scopeo-black-s-home-screen-icon.md) |
+| 2026-12-23 | incident | CI check red on every push: "INDEX.md is stale" | [incidents/2026-12-23-ci-check-red-index-stale.md](incidents/2026-12-23-ci-check-red-index-stale.md) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 7, logs (2026-12-22, owner approved the log reading and the node placement in chat) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-1) |
 | 2026-12-22 | change [monitoring] | Monitoring Phase 6 (the parts that need no hardware), network probes (2026-12-22) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-2) |
 | 2026-12-22 | change [docs] | Repo restructure, last group | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-22-3) |

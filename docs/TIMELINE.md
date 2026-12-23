@@ -27,6 +27,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-23 | change [app-change] | Radarr: "Athos: The Holy Mountain" and "My Fault" from HD-1080p to "1080p or lower" and searched again | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-20) |
 | 2026-12-23 | change [app-change] | Scopeo 0.8.0 -> 0.9.0 (2026-12-23, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-21) |
 | 2026-12-23 | change [app-new] | Assistant phase 2, look only | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-22) |
+| 2026-12-23 | change [app-change] | Film "My Fault" (2023) removed from Radarr, its waiting download from qBittorrent, and its entry and old re... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-23) |
 | 2026-12-23 | incident | Homelab terminal: device added in Tailscale, but the terminal did not notice | [incidents/2026-12-23-terminal-tailscale-login-link-expires.md](incidents/2026-12-23-terminal-tailscale-login-link-expires.md) |
 | 2026-12-23 | incident | Homelab terminal: Tailscale would forget its login at every restart | [incidents/2026-12-23-terminal-tailscale-state-in-memory.md](incidents/2026-12-23-terminal-tailscale-state-in-memory.md) |
 | 2026-12-23 | incident | Radarr: finished film not in Jellyfin, import blocked | [incidents/2026-12-23-radarr-import-blocked-matched-by-id.md](incidents/2026-12-23-radarr-import-blocked-matched-by-id.md) |

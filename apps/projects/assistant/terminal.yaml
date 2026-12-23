@@ -72,7 +72,7 @@ spec:
             - {name: TS_HOSTNAME, value: homelab-terminal}
             - {name: TS_USERSPACE, value: "true"}
             - {name: TS_AUTH_ONCE, value: "true"}
-            - {name: TS_STATE_DIR, value: /var/lib/tailscale}
+            - {name: TS_STATE_DIR, value: /var/lib/tailscale/state} # a folder of its own: tailscaled must own it (chmod)
             - {name: TS_SOCKET, value: /run/tailscale/tailscaled.sock}
             - {name: TS_KUBE_SECRET, value: ""} # keep its state on the volume, not in a Kubernetes Secret
             - {name: TS_SERVE_CONFIG, value: /etc/serve/serve.json}

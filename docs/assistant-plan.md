@@ -70,7 +70,7 @@ Clones live in `~/repos` on a volume in the homelab, like the clones on the Mac.
 `download_status`, `torrent_details`, `find_movie_releases`, `find_episode_releases`, `find_incident`, `list_files`,
 `search_files`, `read_file`. Built as the "reader" (`assistant/reader/` in `local-ai-agent`), not deployed.
 
-**Changing, always a card, first set:** `download_release`, `replace_stuck_download`, `restart_app`, `edit_file`, `create_file`.
+**Changing, always a card, first set:** `download_release`, `add_torrent`, `remove_torrent`, `replace_stuck_download`, `restart_app`, `edit_file`, `create_file`.
 Later, when missed: `stop_app`, `start_app`, `add_movie`, `add_album`, `run_backup`, `flux_sync`. A short list keeps the model accurate.
 
 **No tool, use the terminal:** deleting volumes or backups, restores over live data, Ruilingen changes, VPN settings, node
@@ -102,7 +102,14 @@ Effect: downloads stop for about a minute
    reached, a speed limit, other downloads, or the VPN. When the whole VPN is silent it says so and does not blame the torrent.
 2. If another release would help, the agent searches and compares them, and proposes one.
 3. On approval the bad one is blocked and replaced. The agent looks again after a few minutes and says if it runs.
-4. Proposal, not decided: one card may cover "try up to 3 releases of this title, at most X GB".
+4. **One card may cover up to 3 tries** for one title, within a size limit on the card. The agent checks each one after a few
+   minutes, stops at the first that runs, and reports which one. The card lists the releases, and nothing outside it is tried.
+
+**Adding and removing torrents:**
+- `add_torrent`: normally a release that Radarr or Sonarr found, so importing works. A magnet link only when the owner pasted
+  it in the chat; code compares it with the owner's own message, so a link from a log or web text is refused.
+- `remove_torrent`: the card names the torrent and says what happens to its files. Unfinished: the partial files go too.
+  Finished: only the torrent goes and the files stay. Deleting finished files has no tool.
 
 qBittorrent, Radarr and Sonarr have no read-only keys. The reader holds the keys and only calls a short list of addresses.
 
@@ -175,6 +182,7 @@ That repo is public: no real logs, addresses or keys in it.
 
 - Start building phase 1. No Claude Code or other third-party AI in the homelab.
 - 2026-12-23: full cluster rights for the terminal and starting it; the tool list in section 5, with torrent checking added.
+- 2026-12-23: one approval may cover up to 3 releases for a stuck title; the AI may add and remove torrents, with a card.
 
 Phase 1 so far: code in `cecedabro/local-ai-agent` (`assistant/terminal/`), manifests in `apps/projects/assistant/`,
 deployed 2026-12-23. Still open: the owner's setup (Tailscale login, passkey, GitHub login) and its SSH key on the nodes.

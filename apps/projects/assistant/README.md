@@ -24,6 +24,9 @@ Nothing may connect to the pod. Outgoing is open.
 `kubectl -n assistant delete pod terminal-0`. Ends what is running in the shell; files stay.
 ## Dependencies
 Longhorn, Tailscale, internet. Not OpenBao, Traefik, the GPU node or any AI model.
+## The nodes
+`ssh k3s-cp-01` and so on (user `cedric`; names in `~/.ssh/config` on the `home` volume). Not yet on `k3s-worker-04`: it refuses the
+Mac's key too, so its key has to be added with the password (`ssh-copy-id k3s-worker-04`).
 ## The PC
 `ssh pc` and `ai status` work in the terminal as on the Mac (admin on the PC), when the PC is awake. The pod has no tailnet network
 card, so `~/.ssh/config` has `ProxyCommand tailnet-nc %h %p`, which goes through the Tailscale container. That file, `known_hosts`

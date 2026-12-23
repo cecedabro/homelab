@@ -187,6 +187,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Scopeo: revoked unused access | [changes-2026-12.md](changes-2026-12.md#2026-12-23-4) |
 | 2026-12-23 | ExternalSecret `scopeo-keys` for the Radarr, Sonarr and Seerr API keys | [changes-2026-12.md](changes-2026-12.md#2026-12-23-13) |
 | 2026-12-23 | The homelab terminal can log in to the PC with admin rights, like the Mac | [changes-2026-12.md](changes-2026-12.md#2026-12-23-25) |
+| 2026-12-23 | The homelab terminal's SSH key added on five nodes | [changes-2026-12.md](changes-2026-12.md#2026-12-23-26) |
 
 ## [monitoring]
 

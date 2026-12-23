@@ -190,7 +190,7 @@ That repo is public: no real logs, addresses or keys in it.
 - 2026-12-23: one approval may cover up to 3 releases for a stuck title; the AI may add and remove torrents, with a card.
 
 Phase 1 so far: code in `cecedabro/local-ai-agent` (`assistant/terminal/`), manifests in `apps/projects/assistant/`,
-deployed 2026-12-23. Tailscale login and passkey done. Still open: GitHub login, and its SSH key on the nodes.
+deployed 2026-12-23. Tailscale login and passkey done. Its SSH key is on the nodes except `k3s-worker-04`. Still open: GitHub login.
 
 Phase 2: `model.yaml`, `reader*.yaml`, `agent.yaml`, `ai-networkpolicy.yaml` in the same folder and
 `apps/platform/network-policies/assistant-reader.yaml`, not applied. Needs the owner's yes: a read-only cluster account (no Secrets), the

@@ -36,6 +36,7 @@ in the same session, and commits it together with any manifest change.
 | 2026-12-23 | [Scopeo: black "S" instead of the icon on an iPhone](2026-12-23-scopeo-black-s-home-screen-icon.md) | media | Mitigated |
 | 2026-12-23 | [CI check red on every push: "INDEX.md is stale"](2026-12-23-ci-check-red-index-stale.md) | docs | Fixed |
 | 2026-12-23 | [Radarr: old film never found, the default profile took only 1080p](2026-12-23-radarr-only-1080p-old-film-stuck.md) | media | Mitigated |
+| 2026-12-23 | [Scopeo: Cloudflare "Bad gateway" after cancelling a request](2026-12-23-scopeo-502-cancel-page-again.md) | media | Fixed |
 | 2026-12-22 | [Scopeo: posters on "Your requests" are stretched and nearly invisible](2026-12-22-scopeo-request-thumbnails.md) | scopeo | Fixed |
 | 2026-12-22 | [All probes slow for ~20 min at 06:00 (upstream DNS timeouts)](2026-12-22-dns-upstream-timeouts-slow-probes.md) | network | Cause unknown (upstream) |
 | 2026-12-22 | [Scopeo crash-looped on its first deploy](2026-12-22-scopeo-crashloop-first-deploy.md) | media | Fixed |

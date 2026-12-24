@@ -42,6 +42,19 @@ losing 1; 2 tolerates losing 0 and doubles the ways it can break). Path:
 4. Put a fixed address in front of the API (kube-vip or a DNS name) so kubeconfigs don't
    point at a single node.
 
+**When (owner, 2026-12-24):** not yet. First the new RAM in the four workers (memory test on each), then `k3s-worker-05`,
+then from one to three servers in one sitting with the owner at the machines; never stop at two. Owner's yes needed again before the start.
+
+**Rehearsed 2026-12-24** with three throwaway k3s v1.35.12 containers (not on the real nodes, and without Longhorn, MetalLB or Flux):
+- SQLite to etcd with `--cluster-init`: all data kept, API away for 4 s.
+- A worker becomes a server in place: stop the agent, start `k3s server --server https://<cp-01>:6443` on the same data
+  folder with the same node name and the same server flags as cp-01. Node identity and pod network stay the same.
+- One of three servers stopped: writing still works. Two stopped: writes are refused, as expected.
+- Restore from an etcd snapshot (`--cluster-reset --cluster-reset-restore-path`) works. Going back to SQLite works too, by putting
+  back `server/db/state.db` and `server/token` from before the switch; every later change is lost.
+- Disks (fio, 2300-byte writes with fdatasync, 30 s): 99% within 2.8 ms on worker-03 and worker-04 (etcd wants under 10 ms).
+- `k3s-datastore-backup` only works with SQLite, so step 3 belongs in the same session.
+
 ## Known weak spots and the plan for them
 1. **k3s-cp-01 is a single point of failure** for the control plane, the datastore and the NAS. The NAS data survives a
    dead laptop (separate drive caddy), and the backups are also off-site in B2. Plan: the HA control plane above.

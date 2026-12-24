@@ -14,6 +14,7 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 - **MetalLB on gpu-01**: its two pods there (`metallb-speaker`, `metallb-frr-k8s`) have no toleration for the GPU taint and would not come back after a
   delete. Not urgent: the other five nodes can announce the addresses. Fix: a toleration, or accept five nodes.
 - **HA control plane**: needs 3 etcd servers (2 is worse than 1); convert cp-01 from SQLite to embedded etcd first.
+  Rehearsed 2026-12-24; waits for the new RAM and worker-05.
   Plan: [architecture/cluster.md](architecture/cluster.md). Owner's yes needed (control-plane count, datastore).
 - **NAS**: LVM linear over 4 x 1 TB, no redundancy, data mostly on the first drive, and the USB caddy runs at USB 2.0 speed. Advice so far: two larger
   CMR drives as a mirror, on USB 3. Backups are off-site in B2, media is not.

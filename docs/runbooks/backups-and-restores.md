@@ -54,6 +54,22 @@ rclone copy offsite:k3s-backups ./k3s-backups             # then see "Restore th
 
 Restored volume or database opens, row counts match the source; `kubectl -n kube-system get jobs` shows recent successful backup jobs.
 
+**Last test: 2026-12-24, passed.** Repeat about every three months.
+
+| What | From | Result |
+|---|---|---|
+| Newest backup of all 30 volumes: every block present and checksum right | NAS | ok, 19 GiB in 25 min |
+| Ruilingen database and Bazarr, restored with Longhorn to new volumes | NAS | ok, about a minute; `pg_amcheck` and SQLite integrity check clean |
+| The same two, rebuilt without Longhorn | B2 | ok, download 41 s, one day older than the NAS (sync is at 05:00 UTC) |
+| k3s datastore: decrypts, SQLite integrity ok, token present | B2 | ok |
+
+Not tested: starting a new cluster from the k3s backup, and the other volumes in B2 (the nightly job compares their sizes only).
+
+**Repeat it**: [`scripts/backup-check/`](../../scripts/backup-check/): `verify.py` checks all volumes on the NAS (mount `longhorn-backups` read-only
+in a temporary pod); `rebuild.py` makes a disk image from the backup files of one volume, for when Longhorn is gone too. A volume's files are in
+`backupstore/volumes/<first 2>/<next 2 characters of the sha512 of the volume name>/<volume name>`. For a Longhorn restore: a new Volume with
+`fromBackup` set to the backup's URL. Restored copies hold real data: no network access, and delete them right after.
+
 ## Undo
 
 Delete the scratch restore. Never restore over a live volume without the owner.

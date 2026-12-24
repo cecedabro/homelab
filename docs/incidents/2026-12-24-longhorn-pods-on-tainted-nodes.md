@@ -14,21 +14,24 @@ None today. When those two pods are deleted, by a Longhorn upgrade or by hand, K
 - `k3s-gpu-01` can no longer mount Longhorn volumes, so Jellyfin does not start.
 - The copies on both nodes are lost to Longhorn. 15 volumes have two of their three copies there.
 
-A normal reboot should not trigger it: the pod stays assigned to the node and `NoSchedule` does not remove it. Not tested.
+A reboot does not trigger it: the pods date from June 2026 and survived the full shutdown of 2026-12-11.
 
 ## Investigation
 - `kubectl get nodes`: cp-01 has taint `node-role.kubernetes.io/control-plane:NoSchedule`, gpu-01 has `dedicated=gpu:NoSchedule`.
 - The pods on those nodes have only the standard tolerations, and Longhorn's setting `taint-toleration` is empty.
 - All six Longhorn nodes are `Ready` and schedulable, so Longhorn itself shows nothing wrong.
-- No earlier incident about this. When the taints were added is not in the change log.
+- No earlier incident about this. Who added the taints is not in the change log. The gpu-01 one dates from about 2026-06-17,
+  right after the node joined; the cp-01 one was probably set by hand (it is not in the k3s arguments).
 
 ## Cause
 The nodes were tainted while the Longhorn pods were already running. `NoSchedule` only stops *new* pods.
 
 ## Fix
-Not done. Proposal: give Longhorn (and the MetalLB speaker, if wanted) tolerations for both taints in their Helm values. Read the
-Longhorn 1.12 documentation first: changing tolerations restarts its system pods and may require detached volumes, so plan it
-as maintenance with recent backups.
+Not done. Options:
+1. Tolerations for both taints in the Longhorn Helm values. The Longhorn 1.12 documentation says to stop all workloads and detach all volumes
+   first, so this means downtime for every app with a volume, Ruilingen included.
+2. Change both taints from `NoSchedule` to `PreferNoSchedule`. The DaemonSets then want all six nodes and nothing restarts. Downside: ordinary
+   pods may land on these nodes when the workers are full. Can also be the bridge until option 1.
 
 ## Verification
 After the fix: `numberMisscheduled` is 0 and `desiredNumberScheduled` is 6 for the three Longhorn DaemonSets.

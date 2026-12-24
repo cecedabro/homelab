@@ -14,7 +14,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: web
-          image: ghcr.io/cecedabro/homelab-reader@sha256:8fa40eb83a51d43b36ab7377ee84b644a481b5d24a6040b7a941f8258121917d # by hand, the same as in reader.yaml
+          image: ghcr.io/cecedabro/homelab-reader@sha256:897df49ec0e6bc9315a975d7424c0c7cda7c7269ecc40b3f9e53a8f71b1994f1 # by hand, the same as in reader.yaml
           env: [{name: ROLE, value: web}]
           ports: [{containerPort: 8080}]
           readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}

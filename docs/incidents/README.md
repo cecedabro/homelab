@@ -30,7 +30,7 @@ in the same session, and commits it together with any manifest change.
 | Date | Incident | Area | Status |
 |---|---|---|---|
 | 2026-12-24 | [Scopeo: "Problem, looking into it" on every new download](2026-12-24-scopeo-problem-while-connecting.md) | scopeo | Fixed |
-| 2026-12-24 | [Assistant: "Radarr refused this" when switching to a better torrent](2026-12-24-assistant-duplicate-torrent.md) | assistant | Open (fix not live yet) |
+| 2026-12-24 | [Assistant: "Radarr refused this" when switching to a better torrent](2026-12-24-assistant-duplicate-torrent.md) | assistant | Fixed |
 | 2026-12-24 | [Homelab terminal: the web app gets its own local address](2026-12-24-terminal-local-address.md) | assistant | Fixed |
 | 2026-12-24 | [Renovate never opened an update PR](2026-12-24-renovate-never-ran.md) | platform | Mitigated |
 | 2026-12-24 | [Alert "Prometheus volume is predicted to fill" while it is not filling](2026-12-24-prometheus-disk-false-alarm.md) | monitoring | Fixed |

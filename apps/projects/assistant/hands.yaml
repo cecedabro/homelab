@@ -105,7 +105,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: hands
-          image: ghcr.io/cecedabro/homelab-hands@sha256:df44850bace9867d62d428ce3435118fe6ed7e642b65593c858af28cf810a0f0 # by hand, never by Flux
+          image: ghcr.io/cecedabro/homelab-hands@sha256:be9168e8d39fd369605810e7faa773c005c6a4151ce403ebc922f25aba36e16d # by hand, never by Flux
           env:
             - {name: APPROVE_KEY, valueFrom: {secretKeyRef: {name: hands-approve, key: key}}}
           envFrom:

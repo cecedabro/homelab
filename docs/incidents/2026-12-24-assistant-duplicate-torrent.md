@@ -1,7 +1,7 @@
 # Assistant: "Radarr refused this" when switching to a better torrent
 
 - **Date noticed:** 2026-12-24, 14:34
-- **Status:** Open (cause known; fix written in local-ai-agent, not live yet)
+- **Status:** Fixed
 - **Affected:** the AI tab of the assistant (`assistant` namespace); Radarr and qBittorrent themselves work
 - **Noticed by:** Cédric (phone screenshot); Claude investigated
 
@@ -29,7 +29,7 @@ Three gaps in the assistant's tools: the release list did not say which one was 
 did not check for a duplicate, and its error text hid the reason.
 
 ## Fix
-Not live yet. In local-ai-agent, branch `assistant-duplicate-torrent`: the list marks the running release (by name or
+Live since 2026-12-24 (new `reader`, `web` and `hands` images, from local-ai-agent PR 80): the list marks the running release (by name or
 hash), `download_release` refuses it before a card is shown, and the error names qBittorrent and says a restart does not help.
 
 ## Verification
@@ -42,6 +42,6 @@ After going live: ask the AI for a better torrent for a running download and che
 3. Use "replace the stuck download" instead: it removes the running torrent and tries other releases.
 
 ## Prevention / follow-ups
-- Put the fix live (new `reader`, `web` and `hands` images): proposed.
+- Put the fix live (new `reader`, `web` and `hands` images): done.
 
 ## Recurrences

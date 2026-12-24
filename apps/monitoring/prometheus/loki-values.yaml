@@ -37,6 +37,9 @@ singleBinary:
     enabled: true
     storageClass: longhorn
     size: 10Gi
+    # The chart's default is Delete: scaling Loki to 0 then deletes the volume with all logs (it did on 2026-12-24)
+    whenScaled: Retain
+    whenDeleted: Retain
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:

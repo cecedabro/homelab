@@ -32,7 +32,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
           containers:
             - name: read
-              image: ghcr.io/cecedabro/scopeo:0.10.0
+              image: ghcr.io/cecedabro/scopeo:0.11.0
               command: [python, -m, app.cli, cinema-refresh]
               env:
                 - name: DATABASE_URL

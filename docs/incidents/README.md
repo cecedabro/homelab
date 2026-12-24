@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-24 | [Scopeo: "Problem, looking into it" on every new download](2026-12-24-scopeo-problem-while-connecting.md) | scopeo | Fixed |
 | 2026-12-24 | [Assistant: "Radarr refused this" when switching to a better torrent](2026-12-24-assistant-duplicate-torrent.md) | assistant | Open (fix not live yet) |
 | 2026-12-24 | [Homelab terminal: the web app gets its own local address](2026-12-24-terminal-local-address.md) | assistant | Fixed |
 | 2026-12-24 | [Renovate never opened an update PR](2026-12-24-renovate-never-ran.md) | platform | Mitigated |

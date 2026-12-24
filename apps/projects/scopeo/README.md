@@ -39,7 +39,8 @@ Seerr (login and all data), the Cloudflare tunnel, OpenBao and External Secrets.
 ## Known gotchas and incidents
 Rate limits trust `CF-Connecting-IP`, so only cloudflared may reach the pod. Admin only from the command line:
 `kubectl -n scopeo exec deploy/scopeo -- python -m app.cli invite-create <jellyfin-username>`
-(also `invite-list`, `device-list`, `device-revoke`, `user-disable`, `stats`, `audit`).
+(also `invite-list`, `device-list`, `device-revoke`, `user-disable`, `stats`, `audit`, and `history [title]`:
+every step of a request and its download).
 
 ## How to verify it works
 Pod ready; the public address shows the "private" page (HTTP 404 is normal); an invite link leads to the sign-in page; after sign-in

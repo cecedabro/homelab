@@ -19,7 +19,6 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 - **NAS**: LVM linear over 4 x 1 TB, no redundancy, data mostly on the first drive, and the USB caddy runs at USB 2.0 speed. Advice so far: two larger
   CMR drives as a mirror, on USB 3. Backups are off-site in B2, media is not.
 - **Bad sectors** on the SSD of `k3s-worker-01`: watch the alert `DiskSectorsGrowing`.
-- **`k3s-worker-04` login**: no SSH key on it yet; bring it in line with the other nodes (keys only, sudo with a password).
 - **NetworkPolicies without worker-03/04**: agent-status, dewdrop, scopeo, scrum-agent, searxng, weatherstation and woodshed keep their own node list, still
   with only the older nodes. The apps work now, also on the new nodes; add `10.42.3.0/32`, `.3.1/32`, `.6.0/32` and `.6.1/32` to be safe.
 - **Hand-made secrets** not yet in OpenBao: list in [architecture/secrets.md](architecture/secrets.md). Moving them is a possible cleanup (owner

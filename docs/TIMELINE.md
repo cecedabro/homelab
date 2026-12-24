@@ -25,6 +25,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-24 | change [storage] | Volume `media/media-shared` (100 Gi) deleted | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-18) |
 | 2026-12-24 | change [monitoring] | Prometheus volume 10 to 20 Gi, history 15 to 30 days with a limit of 16 GB | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-19) |
 | 2026-12-24 | change [network] | Tailscale access rules written out per device and `devbox` made a tagged machine | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-20) |
+| 2026-12-24 | change [app-change] | Scopeo 0.9.0 -> 0.10.0 (2026-12-24, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-21) |
 | 2026-12-24 | incident | Homelab terminal: the web app gets its own local address | [incidents/2026-12-24-terminal-local-address.md](incidents/2026-12-24-terminal-local-address.md) |
 | 2026-12-24 | incident | Renovate never opened an update PR | [incidents/2026-12-24-renovate-never-ran.md](incidents/2026-12-24-renovate-never-ran.md) |
 | 2026-12-24 | incident | Alert "Prometheus volume is predicted to fill" while it is not filling | [incidents/2026-12-24-prometheus-disk-false-alarm.md](incidents/2026-12-24-prometheus-disk-false-alarm.md) |

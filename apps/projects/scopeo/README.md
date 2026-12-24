@@ -10,7 +10,9 @@ media. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS
 
 ## Deployment
 Plain manifests in this folder, listed in `apps/kustomization.yaml`, applied by Flux. Image tag pinned in
-`app.yaml` (no image automation): to update, change the tag.
+`app.yaml` and `cinema.yaml` (no image automation): to update, change both tags.
+`cinema.yaml`: a daily job (05:40) that reads the film titles from the homepage of uitkijk.nl for the page `/uitkijk`.
+It asks for one page a day, plus the page of a new film without a year, 5 seconds apart as their robots.txt asks.
 
 ## Namespace and node pinning
 `scopeo` (restricted Pod Security). Not on `k3s-gpu-01`.
@@ -26,7 +28,7 @@ deleting titles. Optional: without it those buttons are hidden. After a change: 
 
 ## Network policy
 In from cloudflared and node probes only; out to DNS, its database, Seerr, Radarr and Sonarr only (`networkpolicy.yaml`, whose node list lacks
-worker-03/04, plus `apps/platform/network-policies/scopeo-seerr.yaml` in `media`).
+worker-03/04; the daily job may also reach the internet over HTTPS, `cinema.yaml`), plus `apps/platform/network-policies/scopeo-seerr.yaml` in `media`.
 
 ## How to restart
 `kubectl -n scopeo delete pod -l app.kubernetes.io/name=scopeo`

@@ -156,6 +156,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-10-31 | Longhorn `storageOverProvisioningPercentage` 100 -> 150 | [changes-2026-10.md](changes-2026-10.md#2026-10-31-10) |
 | 2026-12-21 | NAS folder `/mnt/media-storage/music` created for the music stack | [changes-2026-12.md](changes-2026-12.md#2026-12-21-1) |
 | 2026-12-24 | Longhorn tolerates the taints of cp-01 and gpu-01 | [changes-2026-12.md](changes-2026-12.md#2026-12-24-13) |
+| 2026-12-24 | Volume `media/media-shared` (100 Gi) deleted | [changes-2026-12.md](changes-2026-12.md#2026-12-24-18) |
 
 ## [network]
 
@@ -221,6 +222,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-24 | Scopeo public page probed | [changes-2026-12.md](changes-2026-12.md#2026-12-24-4) |
 | 2026-12-24 | Dewdrop probe moved to the 404-accepting module | [changes-2026-12.md](changes-2026-12.md#2026-12-24-16) |
 | 2026-12-24 | Alert `PrometheusDiskFilling` looks at a full day and only fires below 25% free, it was a false alarm | [changes-2026-12.md](changes-2026-12.md#2026-12-24-17) |
+| 2026-12-24 | Prometheus volume 10 to 20 Gi, history 15 to 30 days with a limit of 16 GB | [changes-2026-12.md](changes-2026-12.md#2026-12-24-19) |
 
 ## [backup]
 

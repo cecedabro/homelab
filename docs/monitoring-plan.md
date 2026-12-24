@@ -12,7 +12,7 @@ are they using; and what changed. Get a phone alert for the failures that matter
 
 | Area | State |
 |---|---|
-| Prometheus (chart `prometheus` 29.27.0) | 40 targets up, ~232k series, retention 15 d, 10 Gi volume 62 % full |
+| Prometheus (chart `prometheus` 29.27.0) | 40 targets up, ~232k series, retention 15 d, 10 Gi volume 62 % full (30 d and 20 Gi since 2026-12-24) |
 | Alertmanager | to ntfy (normal + critical topic), 12 rules: node down/disk/memory/link speed, crash loops, pod not ready, OpenBao sealed, Longhorn |
 | Grafana (chart `grafana` 10.5.15) | runs, Prometheus datasource OK, **zero dashboards** |
 | Already scraped but never shown | node-exporter (incl. 18 `node_hwmon` temperature series, NFS client), cadvisor, kube-state-metrics, kubelet volume stats, Longhorn (61 metrics), **Traefik (18), cert-manager (18), Flux `gotk_*` (12)**, kube-dns, API server |

@@ -34,7 +34,7 @@ incident files and some comments inside manifests and values files still say the
 | `apps/seerr/` | `apps/media/seerr/` | 2026-12-21 |
 | `apps/sonarr/` | `apps/media/sonarr/` | 2026-12-21 |
 | `apps/nfs-media/` | `apps/media/nfs-media/` | 2026-12-21 |
-| `apps/media-shared/` | `apps/media/media-shared/` | 2026-12-21 |
+| `apps/media-shared/` | removed 2026-12-24 (was `apps/media/media-shared/`) | 2026-12-21 |
 | `apps/ai-agent/` | `apps/projects/ai-agent/` | 2026-12-21 |
 | `apps/dewdrop/` | `apps/projects/dewdrop/` | 2026-12-21 |
 | `apps/scrum-agent/` | `apps/projects/scrum-agent/` | 2026-12-21 |

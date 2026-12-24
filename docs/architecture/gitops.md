@@ -52,7 +52,7 @@ running job. **Not automatic on purpose:** Scopeo (tag by hand) and everything i
 | Minecraft survival and creative | installed by hand with Helm; their probes are hand-patched |
 | Portfolio sites (`portfolio`, `hva`) | deployed from their own repos |
 | NVIDIA device plugin (`kube-system`) | installed by hand |
-| Existing PV/PVC manifests such as `nfs-media` and `media-shared` | most of their fields cannot be changed after creation |
+| Existing PV/PVC manifests such as `nfs-media` | most of their fields cannot be changed after creation |
 | Secrets and settings made by hand | see the list in [secrets.md](secrets.md) |
 
 A rebuild from git alone does not bring these back.

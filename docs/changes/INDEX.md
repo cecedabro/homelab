@@ -183,6 +183,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | Navidrome reachable from Woodshed | [changes-2026-12.md](changes-2026-12.md#2026-12-21-19) |
 | 2026-12-22 | Scopeo public hostname `scopeo.cedricschippers.dev` added by Cédric in the Cloudflare tunnel, no Access po... | [changes-2026-12.md](changes-2026-12.md#2026-12-22-9) |
 | 2026-12-23 | Scopeo may reach Radarr (7878) and Sonarr (8989) (2026-12-23, owner approved) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-12) |
+| 2026-12-24 | Tailscale access rules written out per device and `devbox` made a tagged machine | [changes-2026-12.md](changes-2026-12.md#2026-12-24-20) |
 
 ## [secret]
 

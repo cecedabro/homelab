@@ -1,2 +1,5 @@
 **/.DS_Store
 .DS_Store
+
+# Homelab atlas: the finished page stays on this Mac, only the scripts are in git
+/atlas/

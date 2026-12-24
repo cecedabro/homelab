@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Homelab atlas</title>
+<style>
+:root{color-scheme:light;--bg:#e9eef2;--slab:#f8fafb;--slab2:#ffffff;--ink:#16212b;--ink2:#51606d;--ink3:#6f7f8c;--line:#d2dbe2;--dot:#a3b3c0;--hover:#e3ebf1;
+--f0:#1f5ae0;--f1:#b13a26;--f2:#0d9279;--f3:#dc9a1e;--f4:#b98af0;--f5:#6b7a87;--down:#cf3434;--part:#b87900;--moves:#008a17;--glow:.28;--shadow:0 10px 40px rgba(20,40,60,.16);
+--sans:"Avenir Next","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#0c1219;--slab:#121a23;--slab2:#172230;--ink:#e6edf3;--ink2:#9fb0be;--ink3:#7d8e9c;--line:#22303e;--dot:#46596b;--hover:#1c2937;
+--f0:#3263dc;--f1:#c0503a;--f2:#149a87;--f3:#cd8f07;--f4:#b07cfb;--f5:#8b9aa7;--down:#f06262;--part:#e0a526;--moves:#2fbf48;--glow:.5;--shadow:0 14px 50px rgba(0,0,0,.55)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1219;--slab:#121a23;--slab2:#172230;--ink:#e6edf3;--ink2:#9fb0be;--ink3:#7d8e9c;--line:#22303e;--dot:#46596b;--hover:#1c2937;
+--f0:#3263dc;--f1:#c0503a;--f2:#149a87;--f3:#cd8f07;--f4:#b07cfb;--f5:#8b9aa7;--down:#f06262;--part:#e0a526;--moves:#2fbf48;--glow:.5;--shadow:0 14px 50px rgba(0,0,0,.55)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--f0);outline-offset:2px;border-radius:6px}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+/* header */
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav button{padding:7px 12px;border-radius:8px;color:var(--ink2);white-space:nowrap;font-weight:500;transition:background .15s,color .15s}
+nav button:hover{background:var(--hover);color:var(--ink)}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.find{position:relative;margin-left:auto;flex:0 1 270px;min-width:130px}
+.find input{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--slab)}
+.find ul{position:absolute;right:0;top:calc(100% + 6px);width:min(400px,92vw);max-height:62vh;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--slab2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.find li button{display:flex;gap:10px;align-items:baseline;width:100%;padding:7px 10px;border-radius:7px}
+.find li button:hover,.find li.on button{background:var(--hover)}
+.find li small{margin-left:auto;color:var(--ink3);white-space:nowrap}
+#theme{padding:7px 10px;border-radius:8px;color:var(--ink2)}#theme:hover{background:var(--hover)}
+main{padding:18px 20px 60px;max-width:1760px;margin:0 auto}
+/* map */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:12px;min-height:36px}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--slab);border:1px solid var(--line)}
+.seg button{padding:5px 13px;border-radius:7px;color:var(--ink2);font-weight:500;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:4px}
+.legend button{display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:8px;color:var(--ink2);font-size:14px;transition:background .15s,opacity .15s}
+.legend button:hover{background:var(--hover)}
+.legend i,.fam{display:inline-block;width:16px;height:4px;border-radius:2px;background:var(--c)}
+.legend button[aria-pressed=false]{opacity:.42;text-decoration:line-through}
+.hint{color:var(--ink2);font-size:14px;margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.stage.with{grid-template-columns:minmax(0,1fr) 400px}
+#map{position:relative}
+#cv{position:fixed;inset:0;z-index:1;pointer-events:none}
+.slab{border:1px solid var(--line);background:var(--slab);border-radius:12px;margin-bottom:7px;display:grid;grid-template-columns:208px minmax(0,1fr);transition:border-color .25s}
+.slab:hover{border-color:var(--ink3)}
+.slab>button{padding:10px 14px;display:block;position:relative;z-index:2;border-radius:12px 0 0 12px;transition:background .2s}
+.slab>button:hover{background:var(--hover)}
+.slab h2{font-size:15px;font-weight:650;display:flex;align-items:baseline;gap:8px}
+.slab h2 span{font-weight:500;color:var(--ink3);font-size:13px;font-variant-numeric:tabular-nums}
+.slab p{margin:2px 0 0;color:var(--ink3);font-size:12.5px;line-height:1.35}
+.field{padding:11px 14px 11px 4px;display:flex;flex-wrap:wrap;gap:7px 13px;align-content:center}
+.grp{display:flex;flex-wrap:wrap;gap:4px}
+.grp>b{display:none}
+.dot{position:relative;z-index:2;width:12px;height:12px;border-radius:4px;background:var(--dot);overflow:hidden;color:transparent;font-size:0;
+ transition:background .22s,opacity .3s,transform .18s cubic-bezier(.3,1.6,.6,1),box-shadow .22s}
+.dot[data-k=workload],.dot[data-k=node],.dot[data-k=machine],.dot[data-k=host],.dot[data-k=public],.dot[data-k=volume],.dot[data-k=nas]{background:var(--ink3)}
+.dot::before{content:"";position:absolute;inset:-2px}
+.dot[data-k=workload],.dot[data-k=node],.dot[data-k=machine]{border-radius:50%}
+.dot:hover,.dot.hot{transform:scale(1.55);z-index:4}
+.slab.open{grid-template-columns:minmax(0,1fr)}
+.slab.open>button{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.slab.open .field{padding:14px;gap:12px;align-items:stretch}
+.slab.open .grp{border:1px solid var(--line);border-radius:10px;padding:9px 10px 10px;gap:6px;align-content:flex-start;max-width:100%}
+.slab.open .grp>b{display:block;width:100%;font-size:12.5px;font-weight:600;color:var(--ink2);position:relative;z-index:2}
+.slab.open .dot{width:auto;height:auto;max-width:230px;padding:5px 10px;border-radius:8px;background:var(--slab2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:13px;line-height:1.3;white-space:nowrap;text-overflow:ellipsis;animation:grow .3s both}
+.slab.open .dot:hover,.slab.open .dot.hot{transform:translateY(-1px)}
+@keyframes grow{from{opacity:0;transform:scale(.7)}}
+/* lit state */
+#map.lit .dot{opacity:.2}
+#map.lit .dot.on{opacity:1;background:var(--c);box-shadow:0 0 0 2px var(--slab),0 0 0 3.5px var(--c)}
+#map.lit .slab.open .dot.on{background:var(--slab2);box-shadow:inset 0 0 0 2px var(--c)}
+#map .dot.me{opacity:1!important;background:var(--ink)!important;box-shadow:0 0 0 3px var(--slab),0 0 0 5px var(--ink),0 0 22px 6px color-mix(in srgb,var(--f0) 45%,transparent)!important;transform:scale(1.45);z-index:5}
+#map .slab.open .dot.me{color:var(--bg);transform:none}
+#map.gaps .dot.gap:not(.on):not(.me){box-shadow:0 0 0 1.5px var(--part)}
+#map.sim .dot{opacity:.3;transition:background .35s var(--d,0s),opacity .35s var(--d,0s),box-shadow .35s var(--d,0s),transform .18s}
+#map.sim .dot.st{opacity:1;background:var(--c);box-shadow:0 0 0 2px var(--slab),0 0 0 3.5px var(--c)}
+#map.sim .dot.st.moves,#map.sim .dot.st.part{background:var(--slab2);box-shadow:inset 0 0 0 2.5px var(--c)}
+#map.sim .slab.open .dot.st{background:color-mix(in srgb,var(--c) 18%,var(--slab2));box-shadow:inset 0 0 0 2px var(--c)}
+#tip{position:fixed;z-index:50;pointer-events:none;max-width:320px;padding:9px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.4;box-shadow:var(--shadow);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.show{opacity:1;transform:none}#tip b{display:block;overflow-wrap:anywhere}#tip span{opacity:.75}
+/* inspector */
+#side{position:sticky;top:72px;z-index:6;max-height:calc(100vh - 90px);overflow:auto;background:var(--slab2);border:1px solid var(--line);border-radius:14px;padding:18px;animation:slide .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}}
+#side h2{font-size:20px;overflow-wrap:anywhere;padding-right:34px}
+#side h3,.page h3{font-size:14px;margin:20px 0 6px}
+#side .x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:8px;text-align:center;color:var(--ink2);font-size:18px}
+#side .x:hover{background:var(--hover)}
+.sub{color:var(--ink2);margin:3px 0 0;font-size:14px}
+.gloss{margin:10px 0 0;color:var(--ink2);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{display:inline-block;padding:7px 13px;border-radius:9px;border:1px solid var(--line);font-weight:550;font-size:14px;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--hover);border-color:var(--ink3)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dl{margin:0}
+.fact{padding:7px 0;border-top:1px solid var(--line)}
+.fact:first-child{border-top:0}
+.fact dt{color:var(--ink2);font-size:13px}
+.fact dd{margin:0;overflow-wrap:anywhere}
+.src{display:block;font:11.5px/1.45 var(--mono);color:var(--ink3);overflow-wrap:anywhere;margin-top:1px;text-decoration:none;width:fit-content;max-width:100%}
+a.src:hover,button.src:hover{color:var(--f0);text-decoration:underline}
+.src em{font-style:normal;font-family:var(--sans);font-weight:600;margin-right:5px;color:var(--ink2)}
+.rel{display:flex;gap:9px;padding:7px 0;border-top:1px solid var(--line)}
+.rel:first-of-type{border-top:0}
+.rel>.fam{margin-top:9px;flex:none}
+.rel button.to{font-weight:600;overflow-wrap:anywhere}.rel button.to:hover{text-decoration:underline}
+.rel div{min-width:0}.rel small{color:var(--ink2);font-size:13px;display:block}
+.more{color:var(--f0);font-weight:600;padding:6px 0;font-size:14px}
+.ctr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+.ctr code,.pre{font:12px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0}
+.tag{padding:1px 8px;border-radius:6px;background:var(--hover);font-size:12.5px;color:var(--ink2)}
+.tag.warn{box-shadow:inset 0 0 0 1px var(--part);color:var(--ink)}
+.res b.n{font-size:26px;font-variant-numeric:tabular-nums;margin-right:6px}
+.st-h{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px}
+.why{color:var(--ink2);font-size:13px}
+/* diagram */
+#dia{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:18px 20px 60px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dwrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,290px) minmax(0,1fr);gap:clamp(40px,9vw,170px);max-width:1500px;margin:0 auto;align-items:center}
+.dwrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dcol{display:flex;flex-direction:column;gap:8px;position:relative}
+.dcol h3{font-size:14px;color:var(--ink2);margin:0 0 4px}
+.dn{position:relative;display:block;width:100%;padding:9px 13px;border-radius:10px;background:var(--slab2);border:1px solid var(--line);transition:border-color .15s,box-shadow .2s,transform .2s;animation:pop .35s both cubic-bezier(.2,.9,.3,1.2)}
+.dn:hover{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 6px 24px color-mix(in srgb,var(--c) 24%,transparent);transform:translateY(-1px)}
+.dn b{display:block;overflow-wrap:anywhere;line-height:1.3}.dn small{color:var(--ink2);font-size:13px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.dc{padding:20px;border-radius:16px;background:var(--ink);color:var(--bg);text-align:center;box-shadow:var(--shadow);position:relative;animation:pop .4s both}
+.dc b{font-size:19px;display:block;overflow-wrap:anywhere;line-height:1.25}.dc span{opacity:.75;font-size:14px}
+.dwrap path{fill:none;stroke:var(--c);stroke-width:1.6;opacity:.38;transition:opacity .15s,stroke-width .15s}
+.dwrap path.fl{stroke-width:3.2;stroke-linecap:round;opacity:.95;stroke-dasharray:2 26;animation:flow 1.5s linear infinite}
+.dwrap path.hi{opacity:1;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-28}}
+/* text pages */
+.page{max-width:1060px;margin:0 auto}
+.page h1{font-size:30px;margin:14px 0 6px;letter-spacing:-.01em}
+.page>p,.lead{max-width:68ch}
+.lead{color:var(--ink2);margin:0 0 20px}
+.lay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:34px}
+.lay menu{position:sticky;top:76px;align-self:start;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.lay menu button{padding:7px 11px;border-radius:8px;color:var(--ink2);font-weight:500}
+.lay menu button:hover{background:var(--hover)}
+.lay menu button[aria-current=true]{background:var(--slab2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.para{margin:0 0 14px;max-width:68ch}
+details{border:1px solid var(--line);border-radius:12px;background:var(--slab);margin-bottom:8px}
+summary{padding:11px 15px;cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border:solid var(--ink3);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s;flex:none;position:relative;top:-2px}
+details[open]>summary::before{transform:rotate(45deg)}
+summary small{font-weight:500;color:var(--ink3);margin-left:auto;white-space:nowrap}
+.in{padding:0 15px 13px}
+.row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:4px 16px;padding:8px 0;border-top:1px solid var(--line)}
+.row button.to{font-weight:600;overflow-wrap:anywhere}.row button.to:hover{text-decoration:underline}
+.row>div{min-width:0;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px}
+.cap{width:100%;min-width:620px}
+.cap th,.cap td{padding:8px 12px 8px 0;text-align:left;border-top:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+.cap thead th{border:0;color:var(--ink2);font-weight:550}
+.mt{height:8px;border-radius:4px;background:var(--hover);width:190px;overflow:hidden;margin-bottom:3px}
+.mt i{display:block;height:100%;background:var(--f0);border-radius:4px}
+.links{display:grid;grid-template-columns:max-content minmax(60px,1fr) max-content;gap:5px 12px;align-items:center;max-width:560px;font-size:14px}
+.links i{height:8px;border-radius:0 4px 4px 0;background:var(--f0);display:block}
+/* matrix */
+.mx{font-size:12.5px}
+.mx th{font-weight:500;color:var(--ink2);white-space:nowrap}
+.mx thead th{height:118px;vertical-align:bottom;padding:0}
+.mx thead th div{width:23px;transform:rotate(-58deg) translate(2px,8px);transform-origin:left bottom;white-space:nowrap}
+.mx tbody th{text-align:right;padding-right:9px}
+.mx td{padding:1px}
+.mx td i{display:block;width:21px;height:21px;border-radius:5px;background:var(--hover);transition:transform .12s}
+.mx td i.o{background:repeating-linear-gradient(135deg,var(--f1) 0 3px,color-mix(in srgb,var(--f1) 45%,var(--slab)) 3px 6px)}
+.mx td i.a{background:var(--f0)}.mx td i.s{background:color-mix(in srgb,var(--f0) 48%,var(--slab))}
+.mx td i.u{background:none;box-shadow:inset 0 0 0 2px var(--ink3)}
+.mx td i.self{opacity:.55}
+.mx td i:hover{transform:scale(1.25);box-shadow:0 0 0 2px var(--ink)}
+.mx .hl{color:var(--ink);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 14px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:7px}
+#mxs{min-height:48px;margin:12px 0 0}
+/* gaps */
+.sev{font-size:12.5px;font-weight:650;padding:1px 8px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--c);white-space:nowrap}
+.sev.high{--c:var(--down)}.sev.medium{--c:var(--part)}.sev.low{--c:var(--ink3)}.sev.info{--c:var(--line)}
+.gmeta{color:var(--ink2);font-size:14px;margin:0 0 8px;max-width:72ch}
+.foot{margin-top:30px;color:var(--ink3);font-size:13px}
+@media(max-width:1000px){.stage.with{grid-template-columns:minmax(0,1fr)}#side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:35;max-height:58vh;border-radius:18px 18px 0 0;box-shadow:var(--shadow);animation-name:up;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.stage.with #map{padding-bottom:58vh}}
+@media(max-width:720px){header{flex-wrap:wrap;gap:8px 10px;padding:8px 14px}.brand{flex:1}nav{order:4;width:100%}.find{order:2;flex:1 1 130px}main{padding:12px 12px 50px}
+.slab{grid-template-columns:minmax(0,1fr)}.slab>button{padding:9px 12px 2px}.slab p{display:none}.slab.open p{display:block}.field{padding:7px 12px 11px}.dot{width:13px;height:13px}.grp{gap:5px}
+.lay{grid-template-columns:minmax(0,1fr);gap:14px}.lay menu{position:static;flex-direction:row;overflow-x:auto}.lay menu button{white-space:nowrap}
+.dwrap{grid-template-columns:minmax(0,1fr);gap:26px}.dwrap svg{display:none}.row{grid-template-columns:minmax(0,1fr)}.page h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Homelab atlas</div>
+  <nav aria-label="Pages"></nav>
+  <div class="find"><input id="q" type="search" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><ul id="hits" hidden></ul></div>
+  <button id="theme" aria-label="Switch between light and dark">Light / dark</button>
+</header>
+<main id="main"></main>
+<canvas id="cv" aria-hidden="true"></canvas>
+<div id="tip" role="status"></div>
+<div id="dia" hidden></div>
+<script>
+const D=/*DATA*/null;
+const N=D.nodes,E=D.edges,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FAM=['Traffic','Secrets and rights','Data and backups','Updates','Monitoring','Runs on'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const byId=new Map(N.map((n,i)=>[n.id,i])),outE=N.map(()=>[]),inE=N.map(()=>[]);
+E.forEach((e,i)=>{outE[e[0]].push(i);inE[e[1]].push(i)});
+const S={view:'map',sel:null,hover:null,mode:'explore',trace:'direct',fam:[1,1,1,1,1,1],open:new Set(),gaps:false,sim:null,ambient:!calm};
+/* ---------- sources ---------- */
+const SK={live:'Live cluster',git:'Code',doc:'Docs',metric:'Measured',ssh:'Read on the machine',rule:'Worked out'};
+function src(i){const [k,r,l]=D.src[i];
+ if(k=='git'||k=='doc')return `<a class="src" target="_blank" rel="noopener" href="https://github.com/cecedabro/homelab/blob/${D.sha}/${encodeURI(r)}${r.endsWith('.md')?'?plain=1':''}#L${l}"><em>${SK[k]}</em>${esc(r)}:${l}</a>`;
+ if(k=='live')return `<button class="src" data-copy="${esc(r.split('  →  ')[0])}" title="Copy this command"><em>${SK[k]}</em>${esc(r)}</button>`;
+ return `<span class="src"><em>${SK[k]}</em>${esc(r)}</span>`}
+const srcs=a=>a.slice(0,3).map(src).join('')+(a.length>3?`<span class="src">and ${a.length-3} more</span>`:'');
+const link=i=>`<button class="to" data-go="${i}">${esc(N[i].n)}</button>`;
+const where=n=>n.ns&&n.ns!=n.n?n.ns:n.s;
+/* ---------- routes ---------- */
+const VIEWS={map:'Map',layers:'Layers',talk:'Who may connect',gaps:'Gaps',sources:'Sources'};
+$('nav').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button data-view="${k}">${v}</button>`).join('');
+function go(h){if(location.hash==h)route();else location.hash=h}
+function route(){const h=decodeURIComponent(location.hash.slice(1)),[v,...r]=h.split('/'),a=r.join('/');
+ $('#dia').hidden=true;$('#dia').innerHTML='';document.body.style.overflow='';hideTip();
+ if(v=='c'&&byId.has(a)){S.sel=byId.get(a);S.mode='explore';S.sim=null;show('map');peek()}
+ else if(v=='d'&&byId.has(a)){if(S.view!='map'||!$('#map'))show('map');diagram(byId.get(a))}
+ else if(v=='break'){S.mode='break';S.sel=byId.has(a)?byId.get(a):null;S.sim=S.sel==null?null:simulate(S.sel);show('map')}
+ else if(v in VIEWS){if(v=='map'){S.sel=null;S.mode='explore';S.sim=null}show(v,a)}
+ else show('map')}
+function show(v,a){S.view=v;$$('nav button').forEach(b=>b.toggleAttribute('aria-current',false)||(b.dataset.view==v&&b.setAttribute('aria-current','page')));
+ $('#cv').style.display=v=='map'?'':'none';
+ if(v=='map'){if(!$('#map'))buildMap();refresh()}
+ else{els=[];$('#main').innerHTML={layers:pLayers,talk:pTalk,gaps:pGaps,sources:pSources}[v](a);if(v=='talk')wireTalk();scrollTo(0,0)}}
+// on a phone the panel covers the lower half: bring the chosen dot above it
+function peek(){if(innerWidth<=1000&&S.sel!=null)setTimeout(()=>{const r=els[S.sel]?.getBoundingClientRect();if(r)scrollBy({top:r.top-innerHeight*.3,behavior:calm?'auto':'smooth'})},60)}
+/* ---------- map ---------- */
+let els=[],pos=[],lit=null;
+function buildMap(){const L=D.layers.map((l,li)=>{const g=new Map();N.forEach((n,i)=>{if(n.l==li)(g.get(n.g)||g.set(n.g,[]).get(n.g)).push(i)});
+  return `<section class="slab" data-l="${li}"><button aria-expanded="false" data-slab="${li}"><h2>${esc(l.name)} <span>${[...g.values()].reduce((a,b)=>a+b.length,0)}</span></h2><p>${esc(l.short)}</p></button><div class="field">${[...g].map(([k,v])=>`<div class="grp"><b>${esc(k)}</b>${v.map(i=>`<button class="dot${N[i].gp?' gap':''}" tabindex="-1" data-i="${i}" data-k="${N[i].k}" aria-label="${esc(N[i].n)}">${esc(N[i].n)}</button>`).join('')}</div>`).join('')}</div></section>`}).join('');
+ $('#main').innerHTML=`<div class="bar"><div class="seg" id="mode"><button data-mode="explore">Explore</button><button data-mode="break">What if it breaks?</button></div><div class="legend" id="leg">${FAM.map((f,i)=>`<button data-fam="${i}" style="--c:var(--f${i})"><i></i>${f}</button>`).join('')}</div><button class="btn" id="gapb">Mark gaps</button><button class="btn" id="amb">Pause movement</button></div><p class="hint" id="hint" style="margin-bottom:10px"></p><div class="stage"><div id="map">${L}</div><aside id="side" hidden></aside></div>`;
+ els=[];$$('#map .dot').forEach(d=>els[+d.dataset.i]=d);S.open.forEach(l=>slab(l,true));
+ if(calm)$('#amb').hidden=true;measureSoon()}
+function slab(l,o){const s=$(`.slab[data-l="${l}"]`);s.classList.toggle('open',o);s.firstElementChild.setAttribute('aria-expanded',o);o?S.open.add(l):S.open.delete(l)}
+function measure(){const m=$('#map');if(!m)return;const r=m.getBoundingClientRect();pos=els.map(e=>{const b=e.getBoundingClientRect();return [b.left-r.left+b.width/2,b.top-r.top+b.height/2,b.width/2]})}
+let mt;function measureSoon(){measure();clearTimeout(mt);mt=setTimeout(measure,340)}
+function direct(i){const on=new Map(),ed=[];for(const k of [...outE[i],...inE[i]]){const e=E[k];if(!S.fam[e[2]])continue;ed.push(k);const o=e[0]==i?e[1]:e[0];if(!on.has(o))on.set(o,e[2])}return{on,ed}}
+function chain(i,needs){const on=new Map(),ed=new Set(),q=[i],seen=new Set([i]);while(q.length){const x=q.shift();for(const k of [...outE[x],...inE[x]]){const e=E[k];if(!e[5]||!S.fam[e[2]])continue;const dep=e[5]==1?e[0]:e[1],prov=e[5]==1?e[1]:e[0];if(needs?dep!=x:prov!=x)continue;const o=needs?prov:dep;ed.add(k);if(!seen.has(o)){seen.add(o);on.set(o,e[2]);q.push(o)}}}return{on,ed:[...ed]}}
+function refresh(){const m=$('#map');if(!m)return;
+ const brk=S.mode=='break',f=S.sel??S.hover;
+ $$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode==S.mode));$$('#leg button').forEach(b=>b.setAttribute('aria-pressed',!!S.fam[b.dataset.fam]));$('#leg').hidden=brk;$('#gapb').hidden=brk;
+ $('#gapb').classList.toggle('main',S.gaps);$('#gapb').textContent=S.gaps?'Gaps marked':'Mark gaps';$('#amb').textContent=S.ambient?'Pause movement':'Start movement';m.classList.toggle('gaps',S.gaps&&!brk);
+ $('#hint').textContent=brk?(S.sel==null?'Click something to break it, and see what stops working. Nothing happens to the real cluster.':'Worked out from the connections, not tested for real. Click something else to break that instead.'):S.sel==null?'Every dot is one real component. Point at a dot to see its connections, click it for details, or open a layer to read the names.':'Point at the lit dots to see how they are connected.';
+ els.forEach(e=>{e.classList.remove('on','me','st','down','part','moves','hot');e.style.removeProperty('--c');e.style.removeProperty('--d')});
+ m.classList.toggle('sim',brk&&!!S.sim);lit=null;
+ if(brk&&S.sim){for(const [i,x] of S.sim.st){const e=els[i];e.classList.add('st',x.s);e.style.setProperty('--c',`var(--${x.s})`);e.style.setProperty('--d',Math.min(x.d,9)*.13+'s')}els[S.sel].classList.add('me');lit={on:new Map(),ed:S.sim.ed}}
+ else if(!brk&&f!=null){lit=S.sel!=null&&S.trace!='direct'?chain(f,S.trace=='needs'):direct(f);lit.on.forEach((c,i)=>{els[i].classList.add('on');els[i].style.setProperty('--c',`var(--f${c})`)});els[f].classList.add('me')}
+ m.classList.toggle('lit',!!lit&&!brk);
+ const had=$('.stage').classList.contains('with');side();if(had!=$('.stage').classList.contains('with'))measureSoon()}
+/* ---------- drawing ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d');let W,H,col=[],ink,bgc,amb=[],T0=performance.now();
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(r,0,0,r,0,0);const c=getComputedStyle(document.documentElement);col=[0,1,2,3,4,5].map(i=>c.getPropertyValue('--f'+i).trim());col.down=c.getPropertyValue('--down').trim();ink=c.getPropertyValue('--ink').trim();bgc=c.getPropertyValue('--slab').trim()}
+function curve(k,ox,oy){const e=E[k],a=pos[e[0]],b=pos[e[1]];if(!a||!b)return;const x1=a[0]+ox,y1=a[1]+oy,x2=b[0]+ox,y2=b[1]+oy,dy=y2-y1,dx=x2-x1;if(Math.max(y1,y2)<-50||Math.min(y1,y2)>H+50)return;
+ if(Math.abs(dy)>34)return[x1,y1,x1+dx*.06,y1+dy*.5,x2-dx*.06,y2-dy*.5,x2,y2];const l=Math.min(64,16+Math.abs(dx)*.16);return[x1,y1,x1+dx*.2,y1-l,x2-dx*.2,y2-l,x2,y2]}
+const at=(p,t)=>{const u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;return[a*p[0]+b*p[2]+c*p[4]+d*p[6],a*p[1]+b*p[3]+c*p[5]+d*p[7]]};
+function spark(p,t,c,r,al){cx.strokeStyle=c;cx.lineCap='round';for(let j=0;j<7;j++){const a=t-j*.016,b=a-.016;if(b<0||a>1)continue;const u=at(p,a),v=at(p,b);cx.globalAlpha=al*(1-j/7)**1.4;cx.lineWidth=r*2*(1-j*.11);cx.beginPath();cx.moveTo(u[0],u[1]);cx.lineTo(v[0],v[1]);cx.stroke()}}
+function frame(t){requestAnimationFrame(frame);const m=$('#map');if(S.view!='map'||!m||!$('#dia').hidden)return;const r=m.getBoundingClientRect(),ox=r.left,oy=r.top;cx.clearRect(0,0,W,H);
+ const s=(t-T0)/1000,mv=!calm;
+ if(lit){const n=lit.ed.length,al=n>260?.16:n>90?.3:.55,brk=S.mode=='break';cx.lineWidth=n>260?.9:1.5;const ps=[];
+  for(const k of lit.ed){const p=curve(k,ox,oy);if(!p)continue;const c=brk?col.down:col[E[k][2]],hot=S.hover!=null&&S.sel!=null&&(E[k][0]==S.hover||E[k][1]==S.hover);cx.globalAlpha=hot?1:al;cx.lineWidth=hot?3:n>260?.9:1.5;cx.strokeStyle=c;cx.beginPath();cx.moveTo(p[0],p[1]);cx.bezierCurveTo(p[2],p[3],p[4],p[5],p[6],p[7]);cx.stroke();ps.push([p,c,k])}
+  if(mv)for(let i=0;i<Math.min(ps.length,320);i++){const [p,c,k]=ps[i],len=Math.hypot(p[6]-p[0],p[7]-p[1]),d=Math.max(1.1,len/330);spark(p,((s/d)+(k*.377)%1)%1.12,c,n>120?1.7:2.6,.95)}
+  if(!brk)labels(ox,oy)}
+ else if(S.ambient&&S.mode=='explore'&&!calm){while(amb.length<90){const k=Math.random()*E.length|0;if(S.fam[E[k][2]]&&N[E[k][0]].l!=N[E[k][1]].l)amb.push([k,s+Math.random()*3,2+Math.random()*2.4]);else if(!S.fam.some(x=>x))break}
+  amb=amb.filter(a=>{const q=(s-a[1])/a[2];if(q>1.5||!S.fam[E[a[0]][2]])return false;if(q>0){const p=curve(a[0],ox,oy);if(p){const c=col[E[a[0]][2]];if(q<1.12)spark(p,q,c,1.5,.75*Math.min(1,q*8));if(q>.97){const z=(q-.97)/.53;cx.globalAlpha=(1-z)*.9;cx.strokeStyle=c;cx.lineWidth=2;cx.beginPath();cx.arc(p[6],p[7],6+z*9,0,7);cx.stroke();cx.fillStyle=c;cx.globalAlpha=(1-z)*.8;cx.beginPath();cx.arc(p[6],p[7],5.5,0,7);cx.fill()}}}return true})}
+ cx.globalAlpha=1}
+function labels(ox,oy){const set=[...lit.on.keys()].filter(i=>!S.open.has(N[i].l));if(set.length>46)return;const box=[...lit.on.keys(),S.sel??S.hover].filter(i=>pos[i]).map(i=>[pos[i][0]+ox-9,pos[i][1]+oy-9,pos[i][0]+ox+9,pos[i][1]+oy+9]);cx.font='600 12px "Avenir Next",system-ui,sans-serif';cx.textBaseline='middle';const lim=ox+$('#map').clientWidth-6;
+ for(const i of [S.sel??S.hover,...set]){if(i==null||!pos[i]||S.open.has(N[i].l))continue;let t=N[i].n;if(t.length>30)t=t.slice(0,29)+'…';const w=cx.measureText(t).width;for(const [dx,dy] of [[14,0],[-14-w,0],[13,19],[13,-19],[-13-w,19],[-13-w,-19],[-w/2,19],[-w/2,-19]]){const x=pos[i][0]+ox+dx,y=pos[i][1]+oy+dy,b=[x-3,y-8,x+w+3,y+8];if(b[2]>lim||b[0]<ox+4||box.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))continue;box.push(b);cx.globalAlpha=.88;cx.fillStyle=bgc;cx.beginPath();cx.roundRect(b[0],b[1],b[2]-b[0],16,4);cx.fill();cx.globalAlpha=1;cx.fillStyle=ink;cx.fillText(t,x,y);break}}}
+/* ---------- what if ---------- */
+function simulate(x){const st=new Map(),ed=[],api=byId.get('k3s/api'),deadN=new Set(),q=[];
+ const why=(i,s,d,t,k)=>{const o=st.get(i);if(o&&(o.s=='down'||o.s==s))return;st.set(i,{s,d,t});if(k!=null)ed.push(k);if(s=='down')q.push(i)};
+ why(x,'down',0,'You broke this');
+ const settle=()=>{ // apps whose pods were on a machine that is gone
+  const cp=st.get(api)?.s=='down';N.forEach((n,i)=>{if((n.k!='workload'&&n.k!='job')||st.get(i)?.s=='down')return;
+   if(n.k=='job'){if(n.pin&&deadN.has(n.pin))why(i,'down',3,'Can only run on '+n.pin);else if(cp)why(i,'down',4,'No control plane to start it');return}
+   const pods=outE[i].filter(k=>E[k][7]=='run'&&N[E[k][1]].k=='pod').map(k=>E[k][1]);const lost=pods.filter(p=>deadN.has(N[p].g));if(!lost.length)return;const d=Math.max(...lost.map(p=>st.get(p)?.d??2))+1;
+   if(lost.length<pods.length)why(i,'part',d,`${lost.length} of ${pods.length} copies gone`);else if(n.w=='DaemonSet'||n.pin&&deadN.has(n.pin))why(i,'down',d,'May only run on '+(n.pin||'that machine'));else if(cp)why(i,'down',d,'No control plane to start it somewhere else');else why(i,'moves',d,'Starts again on another node')});
+  N.forEach((n,i)=>{if(!n.cp||!n.cp.length)return;const g=n.cp.filter(c=>deadN.has(c)).length;if(!g)return;g==n.cp.length?why(i,'down',3,'The only copy was there'):why(i,'part',3,`${n.cp.length-g} of ${n.cp.length} copies left`)})};
+ for(let guard=0;guard<40;guard++){while(q.length){const i=q.shift(),d=st.get(i).d,n=N[i];if(n.k=='node')deadN.add(n.n);if(n.id=='Deployment/kube-system/coredns')N.forEach((m,j)=>{if(m.k=='service')why(j,'part',d+1,'Its name can no longer be looked up');else if(m.k=='workload'&&outE[j].some(z=>E[z][7]=='call'))why(j,'part',d+2,'Can’t find other apps by name')});
+   for(const k of [...outE[i],...inE[i]]){const e=E[k];if(!e[5])continue;const dep=e[5]==1?e[0]:e[1],prov=e[5]==1?e[1]:e[0];if(prov!=i)continue;
+    if(N[dep].k=='service'&&e[7]=='web'){const t=outE[dep].filter(z=>E[z][7]=='web'&&E[z][5]==1);if(t.some(z=>st.get(E[z][1])?.s!='down'))continue}
+    if(N[dep].k=='volume'&&N[dep].cp&&e[7]=='storage'&&N[i].k=='disk'){const c=N[dep].cp;why(dep,c.length<2?'down':'part',d+1,c.length<2?'The only copy was there':`${c.length-1} of ${c.length} copies left`,k);continue}
+    why(dep,e[6]?'down':'part',d+1,(e[5]==1?`${e[3]} ${n.n}`:`${n.n} ${e[3]}`),k)}}
+  const b=st.size+[...st.values()].filter(v=>v.s=='down').length;settle();if(!q.length&&b==st.size+[...st.values()].filter(v=>v.s=='down').length)break}
+ return{st,ed}}
+/* ---------- side panel ---------- */
+const lim=(a,n,f,id)=>a.slice(0,n).map(f).join('')+(a.length>n?`<div hidden id="${id}">${a.slice(n).map(f).join('')}</div><button class="more" data-more="${id}">Show ${a.length-n} more</button>`:'');
+function rels(i){let h='';
+ const rel=(ks,out)=>FAM.map((f,fi)=>{const a=ks.filter(k=>E[k][2]==fi);return a.length?lim(a,8,k=>{const e=E[k],o=out?e[1]:e[0];return`<div class="rel" data-hot="${o}"><i class="fam" style="--c:var(--f${fi})" title="${f}"></i><div>${out?`<small>${esc(e[3])||'connected to'}</small>${link(o)}`:`${link(o)}<small>${esc(e[3])||'connected'}</small>`}${srcs(e[4])}</div></div>`},'m'+i+(out?'o':'i')+fi):''}).join('');
+ if(inE[i].length)h+=`<h3>Comes in from (${inE[i].length})</h3>`+rel(inE[i],false);if(outE[i].length)h+=`<h3>Goes out to (${outE[i].length})</h3>`+rel(outE[i],true);return h||'<h3>Connections</h3><p class="sub">No connection found in the cluster, the code or the docs.</p>'}
+function facts(n){const g=new Map();n.f.forEach(f=>(g.get(f[0])||g.set(f[0],[]).get(f[0])).push(f));return['About','Facts','Rights','Backup','Where it comes from'].filter(k=>g.has(k)).map(k=>`<h3>${k}</h3><dl>${g.get(k).map(f=>`<div class="fact"><dt>${esc(f[1])}</dt><dd>${esc(f[2])}${src(f[3])}</dd></div>`).join('')}</dl>`).join('')}
+function ctr(n){if(!n.c||!n.c.length)return'';return`<h3>Containers (${n.c.length})</h3>`+n.c.map(c=>{const r=(o,k)=>o[k]||'none';return`<div class="ctr"><b>${esc(c.name)}</b> <span class="sub">${c.role=='main'?'':c.role}</span><br><code>${esc(c.image)}</code>${src(c.src)}<div class="tags"><span class="tag">memory: asks ${r(c.req,'memory')}, max ${r(c.lim,'memory')}</span><span class="tag">cpu: asks ${r(c.req,'cpu')}</span>${c.ports.map(p=>`<span class="tag">port ${esc(p)}</span>`).join('')}<span class="tag">${c.ready||c.alive?'has a health check':'no health check'}</span>${c.priv?'<span class="tag warn">privileged</span>':''}${c.caps.map(x=>`<span class="tag warn">${esc(x)}</span>`).join('')}${c.nonroot?'<span class="tag">not root</span>':''}${c.ro?'<span class="tag">read-only disk</span>':''}${c.gpu?'<span class="tag">GPU</span>':''}</div>${c.mounts.length?`<div class="tags">${c.mounts.map(m=>`<span class="tag">${esc(m.at)}${m.sub?' ← '+esc(m.sub):''}${m.ro?' (read-only)':''}</span>`).join('')}</div>`:''}${src(c.live)}</div>`}).join('')}
+function may(n){if(n.k!='workload')return'';if(n.open)return`<h3>Who may connect to it</h3><p class="sub">Every pod in the cluster. No firewall rule guards it.</p>`;if(!n.may)return'';return`<h3>Who may connect to it (${n.may.length} apps)</h3><p class="sub" style="margin-bottom:6px">Allowed by the firewall rules. That does not mean they do it.</p>`+lim(n.may,10,i=>`<div>${link(i)} <span class="sub">${esc(N[i].ns)}</span></div>`,'may')}
+function side(){const s=$('#side'),st=$('.stage'),i=S.sel;st.classList.toggle('with',i!=null);s.hidden=i==null;if(i==null){s.dataset.i='';return}
+ const key=S.mode+i+S.trace;if(s.dataset.i==key)return;const same=s.dataset.i&&s.dataset.i.replace(/\D/g,'')==i;s.dataset.i=key;const n=N[i],top=s.scrollTop;
+ const head=`<button class="x" data-close aria-label="Close">×</button><h2>${esc(n.n)}</h2><p class="sub">${esc(D.layers[n.l].name)}${n.ns&&n.ns!=n.n?', '+esc(n.ns):''}${n.s&&n.s!=n.ns?', '+esc(n.s):''}</p>`;
+ if(S.mode=='break'){const g={down:[],part:[],moves:[]};S.sim.st.forEach((x,j)=>j!=i&&g[x.s].push([j,x]));const t={down:'stops working',part:'keeps going, with less',moves:'moves to another node'};
+  s.innerHTML=head.replace('<h2>','<h2>If this breaks: ')+`<div class="acts"><button class="btn" data-go="${i}">See its details</button></div><div class="res">${Object.entries(g).map(([k,a])=>{a.sort((p,q)=>rank(p[0])-rank(q[0])||p[1].d-q[1].d);return`<div class="st-h" style="color:var(--${k})"><b class="n">${a.length}</b><b>${t[k]}</b></div>${lim(a,12,([j,x])=>`<div class="rel" data-hot="${j}"><div><button class="to" data-go="${j}">${esc(N[j].n)}</button> <span class="why">${esc(D.layers[N[j].l].name)}</span><small>${esc(x.t)}</small></div></div>`,'b'+k)}`}).join('')}</div><p class="sub" style="margin-top:16px">Rules used: a pinned app waits for its node. Other apps move, as long as the control plane works. A volume survives while one copy is left. Copies of secrets stay when OpenBao is down.</p>`}
+ else s.innerHTML=head+`<p class="gloss">${esc(D.gloss[n.k])}</p><div class="acts"><button class="btn main" data-dia="${i}">Show as diagram</button><button class="btn" data-brk="${i}">What if it breaks?</button></div><h3>Show on the map</h3><div class="seg">${[['direct','Direct'],['needs','All it needs'],['by','All that need it']].map(([k,v])=>`<button data-trace="${k}" aria-pressed="${S.trace==k}">${v}</button>`).join('')}</div>${n.gp?`<h3>Gaps found here</h3>${n.gp.map(g=>`<div><button class="to more" data-gap="${g}">${esc(D.gaps[g].title)}</button></div>`).join('')}`:''}${facts(n)}${ctr(n)}${rels(i)}${may(n)}`;
+ s.scrollTop=same?top:0}
+const rank=j=>({public:0,workload:N[j].l==2?1:2,host:3,volume:4,address:5}[N[j].k]??9);
+/* ---------- diagram ---------- */
+function diagram(i){const d=$('#dia'),n=N[i];d.hidden=false;document.body.style.overflow='hidden';const all=d.dataset.all==i;d.scrollTop=0;
+ const colm=(ks,out)=>{ks=[...ks].sort((a,b)=>E[a][2]-E[b][2]);const c=all?ks:ks.slice(0,14);return`<div class="dcol"><h3>${out?'Goes out to':'Comes in from'} (${ks.length})</h3>${c.map((k,j)=>{const e=E[k],o=out?e[1]:e[0];return`<button class="dn" data-dia="${o}" data-e="${k}" style="--c:var(--f${e[2]});animation-delay:${Math.min(j,16)*22}ms"><b>${esc(N[o].n)}</b><small>${esc(e[3])||'connected'}<br>${esc(KN[N[o].k])}${N[o].ns?', '+esc(N[o].ns):''}</small></button>`}).join('')||'<p class="sub">Nothing</p>'}${ks.length>c.length?`<button class="more" data-all="${i}">Show ${ks.length-c.length} more</button>`:''}</div>`};
+ d.innerHTML=`<div class="dtop"><button class="btn main" data-go="${i}">Back to the map</button><button class="btn" data-back>Previous</button><div class="legend">${FAM.map((f,x)=>`<span style="display:flex;align-items:center;gap:7px;padding:5px 9px;font-size:14px;color:var(--ink2);--c:var(--f${x})"><i></i>${f}</span>`).join('')}</div></div><div class="dwrap"><svg aria-hidden="true"></svg>${colm(inE[i],false)}<div class="dc"><b>${esc(n.n)}</b><span>${esc(D.layers[n.l].name)}${n.s?', '+esc(n.s):''}</span></div>${colm(outE[i],true)}</div>`;
+ requestAnimationFrame(()=>setTimeout(wires,60));setTimeout(wires,720)}
+function wires(){const w=$('.dwrap');if(!w)return;const b=w.getBoundingClientRect(),c=$('.dc',w).getBoundingClientRect(),cy=c.top-b.top+c.height/2;let h='';const cols=$$('.dcol',w);cols.forEach((q,out)=>{const l=$$('.dn',q);l.forEach((n,j)=>{const r=n.getBoundingClientRect(),y=r.top-b.top+r.height/2,off=(j-(l.length-1)/2)*Math.min(7,c.height*.7/l.length);const x1=out?c.right-b.left:r.right-b.left,x2=out?r.left-b.left:c.left-b.left,y1=out?cy+off:y,y2=out?y:cy+off,m=(x1+x2)/2,p=`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`,s=n.style.getPropertyValue('--c');h+=`<path data-e="${n.dataset.e}" style="--c:${s}" d="${p}"/><path class="fl" style="--c:${s};animation-delay:-${(j*.37)%1.5}s" d="${p}"/>`})});$('svg',w).innerHTML=h}
+/* ---------- layer pages ---------- */
+const GB=b=>(b/1e9).toFixed(0)+' GB',pct=(a,b)=>Math.round(a/b*100);
+function pLayers(a){const li=Math.max(0,D.layers.findIndex(l=>l.id==a)),l=D.layers[li],g=new Map();N.forEach((n,i)=>{if(n.l==li)(g.get(n.g)||g.set(n.g,[]).get(n.g)).push(i)});
+ const c={};E.forEach(e=>{const x=N[e[0]].l,y=N[e[1]].l;if(x==li&&y!=li)c[y]=(c[y]||0)+1;if(y==li&&x!=li)c[x]=(c[x]||0)+1});const cs=Object.entries(c).sort((p,q)=>q[1]-p[1]),mx=cs[0]?.[1]||1;
+ return`<div class="page lay"><menu>${D.layers.map((x,i)=>`<button data-layer="${x.id}" aria-current="${i==li}">${esc(x.name)}</button>`).join('')}</menu><div><h1>${esc(l.name)}</h1><p class="lead">${esc(l.short)}</p>${l.body.map(p=>`<div class="para">${esc(p.t)}${p.src.length?srcs(p.src):'<span class="src"><em>General explanation</em>how Kubernetes works, not a fact about your setup</span>'}</div>`).join('')}
+ ${l.id=='hardware'||l.id=='cluster'?`<h3>Room left on each node</h3><div class="scroll"><table class="cap"><thead><tr><th>Node</th><th>Memory used by pods</th><th>Disk promised to volumes</th><th>Disk really free</th></tr></thead><tbody>${D.cap.map(x=>`<tr><td>${link(x.i)}</td><td><div class="mt"><i style="width:${pct(x.pods,x.mem)}%"></i></div>${GB(x.pods)} of ${GB(x.mem)}, ${pct(x.pods,x.mem)}%</td><td><div class="mt"><i style="width:${pct(x.prom,x.max)}%"></i></div>${GB(x.prom)} of ${GB(x.max)}, ${pct(x.prom,x.max)}%</td><td>${GB(x.free)}</td></tr>`).join('')}</tbody></table></div>${srcs(D.capsrc)}`:''}
+ <h3>Connected to these layers</h3><div class="links">${cs.map(([y,v])=>`<span>${esc(D.layers[y].name)}</span><i style="width:${v/mx*100}%"></i><span>${v}</span>`).join('')}</div>
+ <h3>Everything in this layer</h3>${[...g].map(([k,v])=>`<details${g.size<3?' open':''}><summary>${esc(k)}<small>${v.length}</small></summary><div class="in">${v.map(i=>{const n=N[i],f=n.f.find(f=>f[0]=='About')||n.f.find(f=>!['Namespace','Kubernetes kind'].includes(f[1]))||n.f[0];return`<div class="row"><div>${link(i)}<div class="sub">${esc(n.s)}</div></div><div>${esc(f[0]=='About'?'':f[1]+': ')}${esc(f[2])}${src(f[3])}</div></div>`}).join('')}</div></details>`).join('')}</div></div>`}
+/* ---------- matrix ---------- */
+function pTalk(){const c=(x,s)=>!x[2]?['','no apps to connect']:x[3]==x[2]?['u','can’t tell. These apps use the node’s own network, so a rule sees the node and not the app']:x[1]==x[2]?['o','open: no rule guards it']:x[0]==x[2]?['a','allowed for all']:x[0]+x[1]+x[3]?['s','some can connect']:['','blocked'];
+ return`<div class="page" style="max-width:1200px"><h1>Who may connect to whom</h1><p class="lead">Read a row from the left: may apps in that namespace open a connection to apps in the column? Worked out from all ${N.filter(n=>n.k=='policy').length} firewall rules in the live cluster. It shows what is allowed, not what happens.</p><div class="key"><span><i style="background:var(--f0)"></i>All apps allowed</span><span><i style="background:color-mix(in srgb,var(--f0) 48%,var(--slab))"></i>Some allowed</span><span><i style="background:repeating-linear-gradient(135deg,var(--f1) 0 3px,color-mix(in srgb,var(--f1) 45%,var(--slab)) 3px 6px)"></i>Open, no rule guards it</span><span><i style="background:var(--hover)"></i>Blocked</span><span><i style="box-shadow:inset 0 0 0 2px var(--ink3)"></i>Can’t tell</span></div><p id="mxs" class="hint">Point at a square to read it.</p><div class="scroll"><table class="mx"><thead><tr><th></th>${D.ns.map((n,j)=>`<th data-c="${j}"><div>${esc(n)}</div></th>`).join('')}</tr></thead><tbody>${D.ns.map((a,r)=>`<tr><th data-r="${r}">${esc(a)}</th>${D.ns.map((b,j)=>{const x=D.mx[r][j],k=c(x);return`<td><i class="${k[0]}${r==j?' self':''}" data-m="${r},${j}" data-t="${k[1]}"></i></td>`}).join('')}</tr>`).join('')}</tbody></table></div><span class="src" style="margin-top:14px"><em>${SK.live}</em>kubectl get networkpolicies -A, matched with the labels of every app and namespace</span></div>`}
+function wireTalk(){const t=$('.mx');t.onpointerover=e=>{const m=e.target.dataset.m;$$('.hl',t).forEach(x=>x.classList.remove('hl'));if(!m)return;const [r,c]=m.split(',').map(Number),x=D.mx[r][c];$(`[data-r="${r}"]`,t).classList.add('hl');$(`[data-c="${c}"]`,t).classList.add('hl');$('#mxs').innerHTML=`<b>${esc(D.ns[r])} to ${esc(D.ns[c])}:</b> ${e.target.dataset.t}${x[2]?`. ${x[0]+x[1]} of ${x[2]} possible app pairs can connect${x[3]&&x[3]<x[2]?`, ${x[3]} can’t be told`:''}.`:'.'}`};t.onclick=t.onpointerover}
+/* ---------- gaps, sources ---------- */
+let sev=null;const SN={high:'Important',medium:'Worth fixing',low:'Small',info:'Good to know'};
+function pGaps(a){const c=k=>D.gaps.filter(g=>g.sev==k).length;return`<div class="page"><h1>Gaps</h1><p class="lead">Found by comparing what runs, what is in git and what the docs say. Every finding shows its evidence and how it was checked. Nothing here has been changed.</p><div class="seg" style="margin-bottom:16px;flex-wrap:wrap"><button data-sev="" aria-pressed="${!sev}">All ${D.gaps.length}</button>${Object.keys(SN).map(k=>`<button data-sev="${k}" aria-pressed="${sev==k}">${SN[k]} ${c(k)}</button>`).join('')}</div>${D.gaps.map((g,i)=>sev&&g.sev!=sev?'':`<details id="g${i}"${a==i&&a!==''?' open':''}><summary><span class="sev ${g.sev}">${SN[g.sev]}</span>${esc(g.title)}<small>${esc(g.area)}, ${g.items.length}</small></summary><div class="in"><p class="gmeta">${esc(g.why)}</p><p class="gmeta"><b>Next step:</b> ${esc(g.next)}</p>${lim(g.items,12,x=>`<div class="row"><div>${x.i!=null?link(x.i)+`<div class="sub">${esc(where(N[x.i])||'')}</div>`:'<span class="sub">Not a live component</span>'}</div><div>${esc(x.t)}${src(x.src)}</div></div>`,'gi'+i)}<span class="src" style="margin-top:8px"><em>How it was checked</em>${esc(g.how)}</span></div></details>`).join('')}
+ <h1 style="font-size:22px;margin-top:34px">Already on your list</h1><p class="lead">Open points that the docs themselves mention.</p>${D.open.map(o=>`<div class="row" style="grid-template-columns:1fr"><div>${esc(o.t)}${src(o.src)}</div></div>`).join('')}</div>`}
+function pSources(){const c={},f=N.reduce((a,n)=>a+n.f.length,0);N.forEach(n=>n.f.forEach(x=>{const k=D.src[x[3]][0];c[k]=(c[k]||0)+1}));const T={live:'Read from the running cluster with the kubectl command shown. Click it to copy.',git:'A manifest or settings file in the repo, with the line.',doc:'A page in the repo’s docs, with the line. The build stops if the quoted text is no longer there.',metric:'A measurement in Prometheus.',ssh:'A read-only command on the machine itself.',rule:'Worked out from other facts. The rule is written next to it.'};
+ return`<div class="page"><h1>Where everything comes from</h1><p class="lead">This atlas is built by a script. A component, fact or connection without a source is not allowed in: the build stops. Read from the cluster on ${esc(D.at.replace('T',' at ').slice(0,19))} UTC, with commit ${D.sha.slice(0,10)}.</p>${Object.entries(T).map(([k,t])=>`<div class="row"><div><b>${SK[k]}</b><div class="sub">${c[k]||0} of ${f} facts</div></div><div>${t}</div></div>`).join('')}
+ <h3>What it can’t know</h3><p>Settings made in an app’s own web page, like which apps Prowlarr feeds, come from the docs. So do the router, the switch and the Cloudflare routes. If the docs are wrong there, so is the atlas. It also shows one moment: pods move, and numbers change.</p><p>Secret values are never read. Only their names are here. Tailscale names and addresses are masked.</p>
+ <h3>Refresh it</h3><p class="pre">scripts/atlas/update.sh</p>
+ <h3>Words used here</h3>${Object.entries(D.gloss).map(([k,v])=>{const x=N.filter(n=>n.k==k).length;return`<div class="row"><div><b>${esc(KN[k]||k)}</b><div class="sub">${x} in this atlas</div></div><div>${esc(v)}</div></div>`}).join('')}<span class="src" style="margin-top:8px"><em>General explanation</em>not facts about your setup</span></div>`}
+const KN={machine:'Machine',disk:'Drive',gpu:'Graphics card','network-hw':'Network equipment',node:'Node',control:'Control plane',plan:'Upgrade plan',workload:'App (workload)',job:'Scheduled job',pod:'Pod',volume:'Volume',storageclass:'Storage type',nas:'NAS',folder:'NAS folder',service:'Service',policy:'Firewall rule (NetworkPolicy)',address:'LAN address',pool:'Address pool',entry:'Traefik',host:'Home name',public:'Public name',secret:'Secret',baopath:'OpenBao path',store:'Secret store',identity:'Account (ServiceAccount)',role:'Role',middleware:'Login wall (Middleware)',cert:'Certificate',issuer:'Certificate issuer',repo:'Git repo',flux:'Flux job (Kustomization)',helmrepo:'Chart source',helmrelease:'Helm release',image:'Image',registry:'Image registry',follow:'Image policy',config:'Settings (ConfigMap)',scrape:'Measurement job',alert:'Alert',person:'People',device:'Device','service-ext':'Outside service'};
+/* ---------- search ---------- */
+let hit=0,hs=[];const q=$('#q'),hl=$('#hits');
+function find(){const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);hs=w.length?N.map((n,i)=>{const nm=n.n.toLowerCase(),t=nm+' '+(n.ns||'')+' '+(n.s||'').toLowerCase()+' '+(KN[n.k]||'').toLowerCase();return w.every(x=>t.includes(x))?[i,(nm==w[0]?0:nm.startsWith(w[0])?1:nm.includes(w[0])?2:3)*10+({workload:0,node:0,machine:0,volume:2,host:2,service:4,pod:6,image:5}[n.k]??3)]:0}).filter(Boolean).sort((a,b)=>a[1]-b[1]).slice(0,40).map(x=>x[0]):[];hit=0;hl.hidden=!w.length;hl.innerHTML=hs.map((i,j)=>`<li class="${j?'':'on'}"><button data-hit="${i}"><span>${esc(N[i].n)}</span><small>${esc(KN[N[i].k])}${N[i].ns?', '+esc(N[i].ns):''}</small></button></li>`).join('')||'<li style="padding:8px 10px" class="sub">Nothing found</li>'}
+q.oninput=find;q.onkeydown=e=>{if(e.key=='Enter'&&hs.length){pick(hs[hit])}else if(e.key=='Escape'){q.value='';find()}else if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();hit=Math.max(0,Math.min(hs.length-1,hit+(e.key=='ArrowDown'?1:-1)));$$('li',hl).forEach((l,j)=>{l.classList.toggle('on',j==hit);j==hit&&l.scrollIntoView({block:'nearest'})})}};
+function pick(i){q.value='';find();q.blur();go((S.view=='map'&&S.mode=='break'?'#break/':'#c/')+encodeURIComponent(N[i].id));setTimeout(()=>els[i]?.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'}),80)}
+/* ---------- events ---------- */
+const tip=$('#tip');function hideTip(){tip.classList.remove('show')}
+function showTip(i,x,y){const n=N[i];let r='';if(S.mode=='break'&&S.sim){const s=S.sim.st.get(i);r=s?`<br><span>${esc(s.t)}</span>`:'<br><span>Not affected</span>'}else if(S.sel!=null&&S.sel!=i){const k=[...outE[S.sel],...inE[S.sel]].find(k=>E[k][0]==i||E[k][1]==i);if(k!=null){const e=E[k];r=`<br><span>${esc(N[e[0]].n)} ${esc(e[3])} ${esc(N[e[1]].n)}</span>`}}
+ tip.innerHTML=`<b>${esc(n.n)}</b><span>${esc(KN[n.k])}${n.ns?', '+esc(n.ns):n.s?', '+esc(n.s):''}</span>${r}`;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+16))+'px';tip.style.top=(y+h+26>innerHeight?y-h-14:y+18)+'px';tip.classList.add('show')}
+let ho=0;
+document.addEventListener('pointerover',e=>{if(e.pointerType=='touch')return;const d=e.target.closest('.dot'),w=e.target.closest('[data-hot]'),x=e.target.closest('.dn');
+ $$('.dwrap path.hi').forEach(p=>p.classList.remove('hi'));if(x)$$(`.dwrap path[data-e="${x.dataset.e}"]:not(.fl)`).forEach(p=>p.classList.add('hi'));
+ const i=d?+d.dataset.i:w?+w.dataset.hot:null;if(d)showTip(i,e.clientX,e.clientY);else hideTip();if(i===S.hover||!els.length)return;clearTimeout(ho);
+ if(S.sel!=null||S.mode=='break'){els[S.hover]?.classList.remove('hot');S.hover=i;els[i]?.classList.add('hot')}
+ else ho=setTimeout(()=>{S.hover=i;refresh()},i==null?110:35)});
+document.addEventListener('pointermove',e=>{if(tip.classList.contains('show')&&S.hover!=null&&e.target.closest('.dot'))showTip(S.hover,e.clientX,e.clientY)});
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-m]');if(!e.target.closest('.find')){hl.hidden=true}if(!t)return;const d=t.dataset,id=i=>encodeURIComponent(N[i].id);
+ if(d.view)go('#'+d.view);else if(d.i&&t.classList.contains('dot'))go((S.mode=='break'?'#break/':S.sel==d.i?'#map':'#c/')+(S.sel==d.i&&S.mode!='break'?'':id(d.i)));
+ else if(d.slab){slab(+d.slab,!S.open.has(+d.slab));measureSoon()}else if(d.mode)go(d.mode=='break'?'#break'+(S.sel!=null?'/'+id(S.sel):''):S.sel!=null?'#c/'+id(S.sel):'#map');
+ else if(d.fam){S.fam[d.fam]^=1;refresh()}else if(t.id=='gapb'){S.gaps=!S.gaps;refresh()}else if(t.id=='amb'){S.ambient=!S.ambient;amb=[];refresh()}
+ else if(d.trace){S.trace=d.trace;refresh()}else if('close' in d)go(S.mode=='break'?'#break':'#map');else if(d.go)go('#c/'+id(d.go));else if(d.brk)go('#break/'+id(d.brk));else if(d.dia)go('#d/'+id(d.dia));
+ else if('back' in d)history.back();else if(d.all){$('#dia').dataset.all=d.all;diagram(+d.all)}else if(d.hit)pick(+d.hit);else if(d.more){$('#'+CSS.escape(d.more)).hidden=false;t.remove()}
+ else if(d.layer)go('#layers/'+d.layer);else if(d.gap){sev=null;go('#gaps/'+d.gap);setTimeout(()=>$('#g'+d.gap)?.scrollIntoView({block:'center'}),60)}else if('sev' in d){sev=d.sev||null;show('gaps','')}
+ else if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>{const m=$('em',t),o=m.textContent;m.textContent='Copied';setTimeout(()=>m.textContent=o,1100)}).catch(()=>{})}
+ else if(t.id=='theme'){const r=document.documentElement,dk=getComputedStyle(r).colorScheme=='dark';r.dataset.theme=dk?'light':'dark';try{localStorage.atlasTheme=r.dataset.theme}catch{}size()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&document.activeElement!=q){if(!$('#dia').hidden)history.back();else if(S.sel!=null)go(S.mode=='break'?'#break':'#map')}if(e.key=='/'&&document.activeElement!=q){e.preventDefault();q.focus()}});
+try{if(localStorage.atlasTheme)document.documentElement.dataset.theme=localStorage.atlasTheme}catch{}
+addEventListener('hashchange',route);addEventListener('resize',()=>{size();measureSoon();wires()});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',size);
+document.fonts?.ready.then(measureSoon);size();route();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

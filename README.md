@@ -48,7 +48,7 @@ What each one is for and why it is set up that way: [docs/architecture/apps.md](
 | `clusters/homelab/` | Flux bootstrap and the Kustomization `apps` |
 | `docs/archive/legacy-cluster/` | superseded files of the old `cluster/` and `infrastructure/` folders (not applied) |
 | `docs/` | architecture, runbooks, incidents, change log, plans |
-| `scripts/` | check and helper scripts (`scripts/check.sh` is the local and CI check) |
+| `scripts/` | check and helper scripts (`scripts/check.sh` is the local and CI check; [`scripts/atlas/`](scripts/atlas/README.md) builds the map of everything) |
 
 Flux applies the repo since 13 October 2026: change a file, push to `main`, and check
 `kubectl -n flux-system get kustomization,helmrelease`. No secret values are stored here.

@@ -1,0 +1,259 @@
+# Parts of the atlas that the cluster itself cannot tell: devices, outside services, connections set up in an app's own web page,
+# and the explanations. Every entry needs a cite: "file :: exact quote". build.py stops when a quote is no longer in that file.
+nodes:
+  # --- outside ---
+  - {id: ext/visitors, kind: person, layer: outside, group: People and devices, name: People on the internet, sub: "visitors, family, Ruilingen users", text: "Use the public names. They never connect to the house directly.", cite: "docs/architecture.md :: outbound tunnel, no open ports at home"}
+  - {id: ext/phone, kind: device, layer: outside, group: People and devices, name: Your phone, sub: "terminal and alerts", text: "Opens the homelab terminal over Tailscale with a passkey, and gets the alerts.", cite: "docs/architecture/apps.md :: full control from the phone. Only over Tailscale and then a passkey"}
+  - {id: ext/lan, kind: device, layer: outside, group: People and devices, name: Devices at home, sub: "laptop, TV, phones on the LAN", text: "Use the names under home.cedricschippers.dev, or an app's own address.", cite: "docs/architecture/network.md :: works only at home or over Tailscale"}
+  - {id: ext/pc, kind: device, layer: outside, group: People and devices, name: Windows PC, sub: "192.168.50.17, runs the big AI model", text: "Runs llama-server (alias coder) and Ollama. Sleeps until it is woken.", cite: ["apps/projects/ai-agent/README.md :: The model runs on the Windows PC (WSL2 + llama.cpp, served as alias `coder`)", "apps/projects/ai-agent/README.md :: reserve **192.168.50.17** for the PC"]}
+  - {id: ext/pi, kind: device, layer: outside, group: People and devices, name: Raspberry Pi relay, sub: "at another house", text: "Passes Minecraft players on to the homelab over Tailscale.", cite: "docs/architecture.md :: Pi 2 relay ─(Tailscale, through cp-01)─► .104 / .113"}
+  - {id: ext/cf-dns, kind: service-ext, layer: outside, group: Cloudflare, name: Cloudflare DNS, sub: "names to addresses", text: "The home names point to Traefik's private address, so they only work at home or over Tailscale.", cite: "docs/architecture/network.md :: `*.home.cedricschippers.dev → 192.168.50.100` (DNS-only, private IP"}
+  - {id: ext/cf-tunnel, kind: service-ext, layer: outside, group: Cloudflare, name: Cloudflare Tunnel, sub: "the only way in from the internet", text: "cloudflared dials out from the cluster, so no port is open at home. The routes are set by hand in the Cloudflare dashboard.", cite: ["docs/architecture/network.md :: the only way in from the internet; cloudflared dials out, so no port is open at home", "docs/architecture/network.md :: The routes are set by hand in the Cloudflare dashboard, not in git"]}
+  - {id: ext/tailscale, kind: service-ext, layer: outside, group: Remote access, name: Tailscale, sub: "private network over the internet", text: "Personal remote access, the homelab terminal, the PC, and Minecraft traffic from the Pi relay.", cite: "docs/architecture/network.md :: personal remote access, the homelab terminal, the PC, and Minecraft traffic from the Pi relay"}
+  - {id: ext/renovate, kind: service-ext, layer: outside, group: Code and images, name: Renovate, sub: "proposes updates", text: "Watches chart and image versions and opens pull requests on Saturdays.", cite: "docs/architecture/gitops.md :: and container images in manifests/values, and opens PRs on Saturdays"}
+  - {id: ext/letsencrypt, kind: service-ext, layer: outside, group: Other services, name: "Let's Encrypt", sub: "issues the https certificate", text: "Gives one certificate for every name under home.cedricschippers.dev.", cite: "docs/architecture/network.md :: gets a Let's Encrypt wildcard cert `*.home.cedricschippers.dev` via DNS-01 on Cloudflare"}
+  - {id: ext/b2, kind: service-ext, layer: outside, group: Other services, name: Backblaze B2, sub: "encrypted copy off-site", text: "Gets an encrypted copy of the NAS backups every day. Media is not in it.", cite: ["docs/architecture/maintenance-and-monitoring.md :: encrypted copy of the NAS backups to Backblaze B2", "docs/architecture/storage.md :: Backups go off-site to B2 every night; **media is not backed up**"]}
+  - {id: ext/mullvad, kind: service-ext, layer: outside, group: Other services, name: Mullvad VPN, sub: "for torrents", text: "qBittorrent has no other way out.", cite: "docs/architecture/apps.md :: torrents, only through the Mullvad VPN: both containers share one network, so there is no other way out"}
+  - {id: ext/ntfy, kind: service-ext, layer: outside, group: Other services, name: ntfy, sub: "sends alerts to the phone", text: "The topic name works as a password, so it is in OpenBao.", cite: "docs/architecture/maintenance-and-monitoring.md :: sends alerts to the ntfy app; `critical` arrives as urgent"}
+  # --- hardware the cluster cannot see ---
+  - {id: hw/router, kind: network-hw, layer: hardware, group: Network at home, name: ASUS RT-AX82U, sub: router, text: "Connects the house to the internet and hands out addresses.", cite: "README.md :: Network: ASUS RT-AX82U + 8-port gigabit switch"}
+  - {id: hw/switch, kind: network-hw, layer: hardware, group: Network at home, name: 8-port switch, sub: gigabit, text: "Joins the machines with cables.", cite: "README.md :: Network: ASUS RT-AX82U + 8-port gigabit switch"}
+  - {id: hw/caddy, kind: network-hw, layer: hardware, group: USB drive caddy, name: USB 4-bay caddy, sub: "holds the NAS drives", text: "Runs at USB 2.0 speed.", cite: ["docs/architecture.md :: USB 4-bay drive caddy, ext4, /mnt/media-storage", "docs/open-followups.md :: the USB caddy runs at USB 2.0 speed"]}
+  # --- folders on the NAS ---
+  - {id: nasdir/movies, kind: folder, layer: storage, group: NAS (on k3s-cp-01), name: movies/, sub: films, text: "Radarr's library, read by Jellyfin.", cite: "docs/architecture/storage.md :: movies/      Radarr root folder  → Jellyfin"}
+  - {id: nasdir/tv, kind: folder, layer: storage, group: NAS (on k3s-cp-01), name: tv/, sub: series, text: "Sonarr's library, read by Jellyfin.", cite: "docs/architecture/storage.md :: tv/          Sonarr root folder  → Jellyfin"}
+  - {id: nasdir/music, kind: folder, layer: storage, group: NAS (on k3s-cp-01), name: music/, sub: music, text: "Lidarr's library, read by Navidrome.", cite: "docs/architecture/storage.md :: music/       Lidarr root folder → Navidrome (read-only)"}
+  - {id: nasdir/books, kind: folder, layer: storage, group: NAS (on k3s-cp-01), name: books/, sub: books, text: "Readarr's library.", cite: "docs/architecture/storage.md :: books/       Readarr"}
+  - {id: nasdir/downloads, kind: folder, layer: storage, group: NAS (on k3s-cp-01), name: downloads/, sub: torrents, text: "Imports are hardlinks, so nothing is stored twice.", cite: "docs/architecture/storage.md :: downloads/   qBittorrent (seeding copies; imports are hardlinked, so no double space)"}
+  - {id: nasdir/longhorn-backups, kind: folder, layer: storage, group: NAS (on k3s-cp-01), name: longhorn-backups/, sub: volume backups, text: "Where Longhorn puts its nightly backups.", cite: "docs/architecture/storage.md :: longhorn-backups/   Longhorn backup target"}
+  - {id: nasdir/k3s-backups, kind: folder, layer: storage, group: NAS (on k3s-cp-01), name: k3s-backups/, sub: cluster database backups, text: "Encrypted copies of the cluster's own database.", cite: "docs/architecture/storage.md :: k3s-backups/        encrypted k3s datastore backups (root only)"}
+  # --- public names ---
+  - {id: pub/cedricschippers.dev, kind: public, layer: ways, group: Names on the internet, name: cedricschippers.dev, sub: portfolio, cite: "docs/architecture/network.md :: `cedricschippers.dev`, `hva-portfolio.cedricschippers.dev` | portfolio sites"}
+  - {id: pub/hva-portfolio.cedricschippers.dev, kind: public, layer: ways, group: Names on the internet, name: hva-portfolio.cedricschippers.dev, sub: school portfolio, cite: "docs/architecture/network.md :: `cedricschippers.dev`, `hva-portfolio.cedricschippers.dev` | portfolio sites"}
+  - {id: pub/jellyfin.cedricschippers.dev, kind: public, layer: ways, group: Names on the internet, name: jellyfin.cedricschippers.dev, sub: its own login, cite: "docs/architecture/network.md :: `jellyfin.cedricschippers.dev` | Jellyfin (its own login)"}
+  - {id: pub/scopeo.cedricschippers.dev, kind: public, layer: ways, group: Names on the internet, name: scopeo.cedricschippers.dev, sub: invited devices only, cite: "docs/architecture/network.md :: `scopeo.cedricschippers.dev` | Scopeo (invited devices only)"}
+  - {id: pub/dewdrop.cedricschippers.dev, kind: public, layer: ways, group: Names on the internet, name: dewdrop.cedricschippers.dev, sub: its own login, cite: "docs/architecture/network.md :: `dewdrop.cedricschippers.dev` | Dewdrop (its own login)"}
+  - {id: pub/scrum.cedricschippers.dev, kind: public, layer: ways, group: Names on the internet, name: scrum.cedricschippers.dev, sub: team password, cite: "docs/architecture/network.md :: `scrum.cedricschippers.dev` | scrum-agent (team password)"}
+  - {id: pub/ruilingen.app, kind: public, layer: ways, group: Names on the internet, name: ruilingen.app, sub: used by other people, cite: "docs/architecture/network.md :: `ruilingen.app`, `test.ruilingen.app` | Ruilingen and its test copy"}
+  - {id: pub/test.ruilingen.app, kind: public, layer: ways, group: Names on the internet, name: test.ruilingen.app, sub: test copy, cite: "docs/architecture/network.md :: `ruilingen.app`, `test.ruilingen.app` | Ruilingen and its test copy"}
+
+# kinds: hardware storage run control web call secret identity guard deploy watch backup.  need: a = from needs to, b = to needs from
+edges:
+  - {a: hw/router, b: hw/switch, kind: hardware, label: cabled to, cite: "docs/architecture.md :: ASUS RT-AX82U ── 8-port gigabit switch"}
+  - {a: hw/switch, b: "machine/*", kind: hardware, label: connects, need: b, cite: "docs/architecture.md :: ASUS RT-AX82U ── 8-port gigabit switch"}
+  - {a: hw/caddy, b: disk/k3s-cp-01/sda, kind: hardware, label: holds, need: b, cite: "docs/architecture.md :: USB 4-bay drive caddy, ext4, /mnt/media-storage"}
+  - {a: hw/caddy, b: disk/k3s-cp-01/sdb, kind: hardware, label: holds, need: b, cite: "docs/architecture.md :: USB 4-bay drive caddy, ext4, /mnt/media-storage"}
+  - {a: hw/caddy, b: disk/k3s-cp-01/sdc, kind: hardware, label: holds, need: b, cite: "docs/architecture.md :: USB 4-bay drive caddy, ext4, /mnt/media-storage"}
+  - {a: hw/caddy, b: disk/k3s-cp-01/sdd, kind: hardware, label: holds, need: b, cite: "docs/architecture.md :: USB 4-bay drive caddy, ext4, /mnt/media-storage"}
+  - {a: machine/k3s-cp-01, b: hw/caddy, kind: hardware, label: USB cable, need: b, cite: "README.md :: Dell Latitude 3420 + USB 4-bay drive caddy"}
+  - {a: hw/router, b: ext/cf-tunnel, kind: web, label: the house reaches it through, need: b, cite: "docs/architecture.md :: Home LAN 192.168.50.0/24 ── ASUS RT-AX82U"}
+  - {a: hw/router, b: ext/tailscale, kind: web, label: the house reaches it through, need: b, cite: "docs/architecture.md :: Home LAN 192.168.50.0/24 ── ASUS RT-AX82U"}
+  - {a: hw/router, b: ext/mullvad, kind: web, label: the house reaches it through, need: b, cite: "docs/architecture.md :: Home LAN 192.168.50.0/24 ── ASUS RT-AX82U"}
+  - {a: hw/router, b: ext/b2, kind: web, label: the house reaches it through, need: b, cite: "docs/architecture.md :: Home LAN 192.168.50.0/24 ── ASUS RT-AX82U"}
+  - {a: hw/router, b: ext/ntfy, kind: web, label: the house reaches it through, need: b, cite: "docs/architecture.md :: Home LAN 192.168.50.0/24 ── ASUS RT-AX82U"}
+  # ways in
+  - {a: ext/visitors, b: "pub/*", kind: web, label: opens, cite: "docs/architecture/network.md :: ## Public names (through the tunnel)"}
+  - {a: "pub/*", b: ext/cf-tunnel, kind: web, label: arrives at, need: a, cite: "docs/architecture/network.md :: ## Public names (through the tunnel)"}
+  - {a: ext/cf-tunnel, b: Deployment/cloudflare/cloudflared, kind: web, label: through the outgoing connection, need: a, cite: "docs/architecture.md :: cloudflared x2 (namespace cloudflare)"}
+  - {a: Deployment/cloudflare/cloudflared, b: Deployment/portfolio/portfolio-site, kind: web, label: cedricschippers.dev, need: "", cite: "docs/architecture/network.md :: `cedricschippers.dev`, `hva-portfolio.cedricschippers.dev` | portfolio sites"}
+  - {a: Deployment/cloudflare/cloudflared, b: Deployment/hva/portfolio-web, kind: web, label: hva-portfolio, cite: "docs/architecture/network.md :: `cedricschippers.dev`, `hva-portfolio.cedricschippers.dev` | portfolio sites"}
+  - {a: Deployment/cloudflare/cloudflared, b: Deployment/media/jellyfin, kind: web, label: jellyfin, cite: "docs/architecture/network.md :: `jellyfin.cedricschippers.dev` | Jellyfin (its own login)"}
+  - {a: Deployment/cloudflare/cloudflared, b: Deployment/scopeo/scopeo, kind: web, label: scopeo, cite: "docs/architecture/network.md :: `scopeo.cedricschippers.dev` | Scopeo (invited devices only)"}
+  - {a: Deployment/cloudflare/cloudflared, b: Deployment/dewdrop/dewdrop, kind: web, label: dewdrop, cite: "docs/architecture/network.md :: `dewdrop.cedricschippers.dev` | Dewdrop (its own login)"}
+  - {a: Deployment/cloudflare/cloudflared, b: Deployment/scrum-agent/scrum-agent, kind: web, label: scrum, cite: "docs/architecture/network.md :: `scrum.cedricschippers.dev` | scrum-agent (team password)"}
+  - {a: Deployment/cloudflare/cloudflared, b: Deployment/ruilingen/ruilingen, kind: web, label: ruilingen.app, cite: "docs/architecture/network.md :: `ruilingen.app`, `test.ruilingen.app` | Ruilingen and its test copy"}
+  - {a: Deployment/cloudflare/cloudflared, b: Deployment/ruilingen-test/ruilingen-test, kind: web, label: test.ruilingen.app, cite: "docs/architecture/network.md :: `ruilingen.app`, `test.ruilingen.app` | Ruilingen and its test copy"}
+  - {a: ext/lan, b: ip/192.168.50.100, kind: web, label: opens the home names, cite: "docs/architecture/network.md :: single HTTPS entry point at **192.168.50.100**, routes by hostname"}
+  - {a: ext/cf-dns, b: ip/192.168.50.100, kind: web, label: the home names point here, cite: "docs/architecture/network.md :: `*.home.cedricschippers.dev → 192.168.50.100` (DNS-only, private IP"}
+  - {a: ext/lan, b: ip/192.168.50.102, kind: web, label: Jellyfin on the TV, cite: "docs/architecture/network.md :: Jellyfin (TV app)"}
+  - {a: ext/tailscale, b: node/k3s-cp-01, kind: web, label: reaches the LAN through, cite: "docs/architecture.md :: Tailscale on the nodes (subnet routing); homelab terminal (its own Tailscale device)"}
+  - {a: ext/phone, b: ext/tailscale, kind: web, label: connects with, need: a, cite: "docs/architecture/apps.md :: full control from the phone. Only over Tailscale and then a passkey"}
+  - {a: ext/tailscale, b: StatefulSet/assistant/terminal, kind: web, label: its own device, need: "", cite: "docs/architecture/network.md :: it is its own device in Tailscale, so it also works when Traefik or the LAN names do not"}
+  - {a: ext/pi, b: ext/tailscale, kind: web, label: sends players through, need: a, cite: "docs/architecture.md :: Pi 2 relay ─(Tailscale, through cp-01)─► .104 / .113"}
+  - {a: ext/pi, b: ip/192.168.50.104, kind: web, label: survival, cite: "docs/architecture.md :: Pi 2 relay ─(Tailscale, through cp-01)─► .104 / .113"}
+  - {a: ext/pi, b: ip/192.168.50.113, kind: web, label: creative, cite: "docs/architecture.md :: Pi 2 relay ─(Tailscale, through cp-01)─► .104 / .113"}
+  # media stack: set up in the apps' own web pages
+  - {a: Deployment/media/prowlarr, b: Deployment/media/sonarr, kind: call, label: gives it the indexers, cite: "docs/architecture/apps.md :: Prowlarr manages the indexers for all of them"}
+  - {a: Deployment/media/prowlarr, b: Deployment/media/radarr, kind: call, label: gives it the indexers, cite: "docs/architecture/apps.md :: Prowlarr manages the indexers for all of them"}
+  - {a: Deployment/media/prowlarr, b: Deployment/media/readarr, kind: call, label: gives it the indexers, cite: "docs/architecture/apps.md :: Prowlarr manages the indexers for all of them"}
+  - {a: Deployment/media/prowlarr, b: Deployment/media/lidarr, kind: call, label: gives it the indexers, cite: "docs/architecture/apps.md :: Lidarr grabs through Prowlarr and qBittorrent"}
+  - {a: Deployment/media/prowlarr, b: Deployment/media/flaresolverr, kind: call, label: gets past Cloudflare checks with, cite: "docs/architecture/apps.md :: gets Prowlarr past Cloudflare checks on some indexers"}
+  - {a: StatefulSet/media/seerr, b: Deployment/media/radarr, kind: call, label: sends film requests to, need: a, cite: "docs/architecture/apps.md :: request page: a request goes to Radarr or Sonarr"}
+  - {a: StatefulSet/media/seerr, b: Deployment/media/sonarr, kind: call, label: sends series requests to, need: a, cite: "docs/architecture/apps.md :: request page: a request goes to Radarr or Sonarr"}
+  - {a: Deployment/media/sonarr, b: Deployment/media/qbittorrent, kind: call, label: starts downloads in, need: a, cite: "docs/architecture/apps.md :: Seerr (requests) ─► Sonarr (TV) / Radarr (films) ──grab──► qBittorrent"}
+  - {a: Deployment/media/radarr, b: Deployment/media/qbittorrent, kind: call, label: starts downloads in, need: a, cite: "docs/architecture/apps.md :: Seerr (requests) ─► Sonarr (TV) / Radarr (films) ──grab──► qBittorrent"}
+  - {a: Deployment/media/lidarr, b: Deployment/media/qbittorrent, kind: call, label: starts downloads in, need: a, cite: "docs/architecture/apps.md :: Lidarr grabs through Prowlarr and qBittorrent"}
+  - {a: Deployment/media/sonarr, b: Deployment/media/jellyfin, kind: call, label: asks for a library scan, cite: "docs/architecture/secrets.md :: Radarr/Sonarr → Jellyfin library scans"}
+  - {a: Deployment/media/radarr, b: Deployment/media/jellyfin, kind: call, label: asks for a library scan, cite: "docs/architecture/secrets.md :: Radarr/Sonarr → Jellyfin library scans"}
+  - {a: Deployment/media/bazarr, b: nasdir/movies, kind: storage, label: adds subtitles, cite: "docs/architecture/apps.md :: ◄── Bazarr adds subtitles"}
+  - {a: Deployment/media/bazarr, b: nasdir/tv, kind: storage, label: adds subtitles, cite: "docs/architecture/apps.md :: ◄── Bazarr adds subtitles"}
+  - {a: Deployment/media/qbittorrent, b: nasdir/downloads, kind: storage, label: saves downloads in, need: a, cite: "docs/architecture/storage.md :: downloads/   qBittorrent"}
+  - {a: nasdir/downloads, b: Deployment/media/sonarr, kind: storage, label: imported by, cite: "docs/architecture/apps.md :: import (hardlink) ◄── /media/downloads"}
+  - {a: nasdir/downloads, b: Deployment/media/radarr, kind: storage, label: imported by, cite: "docs/architecture/apps.md :: import (hardlink) ◄── /media/downloads"}
+  - {a: Deployment/media/radarr, b: nasdir/movies, kind: storage, label: files films in, need: a, cite: "docs/architecture/storage.md :: movies/      Radarr root folder"}
+  - {a: Deployment/media/sonarr, b: nasdir/tv, kind: storage, label: files series in, need: a, cite: "docs/architecture/storage.md :: tv/          Sonarr root folder"}
+  - {a: Deployment/media/lidarr, b: nasdir/music, kind: storage, label: files music in, need: a, cite: "docs/architecture/storage.md :: music/       Lidarr root folder"}
+  - {a: Deployment/media/readarr, b: nasdir/books, kind: storage, label: files books in, need: a, cite: "docs/architecture/storage.md :: books/       Readarr"}
+  - {a: nasdir/movies, b: Deployment/media/jellyfin, kind: storage, label: played by, need: b, cite: "docs/architecture/storage.md :: Jellyfin only gets `movies` and `tv`"}
+  - {a: nasdir/tv, b: Deployment/media/jellyfin, kind: storage, label: played by, need: b, cite: "docs/architecture/storage.md :: Jellyfin only gets `movies` and `tv`"}
+  - {a: nasdir/music, b: Deployment/media/navidrome, kind: storage, label: played by, need: b, cite: "docs/architecture/storage.md :: Navidrome only gets `music`, read-only"}
+  - {a: nas, b: "nasdir/*", kind: storage, label: contains, need: b, cite: "docs/architecture/storage.md :: NAS layout:"}
+  - {a: Deployment/media/qbittorrent, b: ext/mullvad, kind: call, label: all torrent traffic, need: a, cite: "docs/architecture/apps.md :: torrents, only through the Mullvad VPN"}
+  # assistant and AI
+  - {a: Deployment/assistant/agent, b: Deployment/assistant/reader, kind: call, label: asks for status and logs, need: a, cite: "docs/architecture/apps.md :: call the reader and the model"}
+  - {a: Deployment/assistant/agent, b: Deployment/assistant/model, kind: call, label: asks for answers, need: a, cite: "docs/architecture/apps.md :: call the reader and the model"}
+  - {a: StatefulSet/open-webui/open-webui, b: ext/pc, kind: call, label: chats with Ollama over Tailscale, need: a, cite: "docs/architecture/apps.md :: chat with Ollama on the PC over Tailscale; answers only while the PC is on"}
+  - {a: Deployment/ai-waker/waker, b: ext/pc, kind: call, label: switches it on, need: "", cite: "docs/architecture/apps.md :: the waker switches the PC on (Wake-on-LAN needs the host network"}
+  - {a: StatefulSet/assistant/terminal, b: k3s/api, kind: control, label: full control, need: a, cite: "docs/architecture/apps.md :: everything (cluster-admin, SSH to the nodes and the PC)"}
+  - {a: StatefulSet/assistant/terminal, b: ext/pc, kind: call, label: SSH, cite: "docs/architecture/apps.md :: everything (cluster-admin, SSH to the nodes and the PC)"}
+  - {a: Deployment/assistant/reader, b: Deployment/media/radarr, kind: call, label: reads the queue of, cite: "docs/architecture/apps.md :: read status, logs of chosen namespaces, metrics, repo files, Radarr/Sonarr/qBittorrent"}
+  - {a: Deployment/assistant/reader, b: Deployment/media/sonarr, kind: call, label: reads the queue of, cite: "docs/architecture/apps.md :: read status, logs of chosen namespaces, metrics, repo files, Radarr/Sonarr/qBittorrent"}
+  - {a: Deployment/assistant/reader, b: Deployment/media/qbittorrent, kind: call, label: reads the queue of, cite: "docs/architecture/apps.md :: read status, logs of chosen namespaces, metrics, repo files, Radarr/Sonarr/qBittorrent"}
+  - {a: Deployment/assistant/hands, b: Deployment/media/radarr, kind: call, label: "may change things in, after your button", cite: "apps/projects/assistant/README.md :: Radarr, Sonarr and qBittorrent logins. Every change needs the owner's button"}
+  - {a: Deployment/assistant/hands, b: Deployment/media/sonarr, kind: call, label: "may change things in, after your button", cite: "apps/projects/assistant/README.md :: Radarr, Sonarr and qBittorrent logins. Every change needs the owner's button"}
+  - {a: Deployment/assistant/hands, b: Deployment/media/qbittorrent, kind: call, label: "may change things in, after your button", cite: "apps/projects/assistant/README.md :: Radarr, Sonarr and qBittorrent logins. Every change needs the owner's button"}
+  - {a: Deployment/assistant/web, b: Deployment/searxng/searxng, kind: call, label: searches the web with, cite: "apps/projects/assistant/README.md :: internet over HTTPS and SearXNG; no keys, no cluster account"}
+  - {a: Deployment/scopeo/scopeo, b: Deployment/media/radarr, kind: call, label: reads progress and cancels in, cite: "apps/projects/scopeo/README.md :: out to DNS, its database, Seerr, Radarr and Sonarr only"}
+  - {a: Deployment/scopeo/scopeo, b: Deployment/media/sonarr, kind: call, label: reads progress and cancels in, cite: "apps/projects/scopeo/README.md :: out to DNS, its database, Seerr, Radarr and Sonarr only"}
+  # delivery, backup, alerts
+  - {a: ext/renovate, b: repo, kind: deploy, label: opens pull requests on, cite: "docs/architecture/gitops.md :: Renovate opens a version-bump PR"}
+  - {a: ext/letsencrypt, b: issuer/letsencrypt, kind: secret, label: signs for, need: "", cite: "docs/architecture/network.md :: gets a Let's Encrypt wildcard cert `*.home.cedricschippers.dev` via DNS-01 on Cloudflare"}
+  - {a: Deployment/cert-manager/cert-manager, b: ext/cf-dns, kind: secret, label: proves ownership with a DNS record, cite: "docs/architecture/network.md :: gets a Let's Encrypt wildcard cert `*.home.cedricschippers.dev` via DNS-01 on Cloudflare"}
+  - {a: CronJob/longhorn-system/daily-backup, b: nasdir/longhorn-backups, kind: backup, label: writes to, need: a, cite: "docs/architecture/maintenance-and-monitoring.md :: backup to the NAS of every volume in the `default` group (7 kept)"}
+  - {a: k3s/api, b: CronJob/kube-system/k3s-datastore-backup, kind: backup, label: its database is copied by, cite: "docs/architecture/maintenance-and-monitoring.md :: encrypted SQLite + token backup to the NAS (14 kept)"}
+  - {a: CronJob/kube-system/k3s-datastore-backup, b: nasdir/k3s-backups, kind: backup, label: writes to, need: a, cite: "docs/architecture/maintenance-and-monitoring.md :: encrypted SQLite + token backup to the NAS (14 kept)"}
+  - {a: nasdir/longhorn-backups, b: CronJob/kube-system/offsite-backup, kind: backup, label: copied by, need: b, cite: "docs/architecture/maintenance-and-monitoring.md :: encrypted copy of the NAS backups to Backblaze B2"}
+  - {a: nasdir/k3s-backups, b: CronJob/kube-system/offsite-backup, kind: backup, label: copied by, need: b, cite: "docs/architecture/maintenance-and-monitoring.md :: encrypted copy of the NAS backups to Backblaze B2"}
+  - {a: CronJob/kube-system/offsite-backup, b: ext/b2, kind: backup, label: sends encrypted copies to, need: a, cite: "docs/architecture/maintenance-and-monitoring.md :: encrypted copy of the NAS backups to Backblaze B2"}
+  - {a: StatefulSet/ruilingen/ruilingen-db, b: CronJob/ruilingen/ruilingen-db-dump, kind: backup, label: dumped every hour by, need: b, cite: "docs/architecture/maintenance-and-monitoring.md :: `pg_dump` of the Ruilingen database (72 hourly + 14 daily kept)"}
+  - {a: StatefulSet/monitoring/prometheus-alertmanager, b: ext/ntfy, kind: watch, label: sends alerts to, need: a, cite: "docs/architecture/maintenance-and-monitoring.md :: sends alerts to the ntfy app; `critical` arrives as urgent"}
+  - {a: ext/ntfy, b: ext/phone, kind: watch, label: shows them on, cite: "docs/architecture/maintenance-and-monitoring.md :: sends alerts to the ntfy app; `critical` arrives as urgent"}
+  - {a: DaemonSet/monitoring/alloy, b: StatefulSet/monitoring/loki, kind: watch, label: sends the logs of all pods to, need: a, cite: "docs/architecture/maintenance-and-monitoring.md :: logs of all pods, kept 14 days"}
+
+layers:
+  - id: outside
+    name: Outside world
+    short: People, devices and services that are not in the cluster
+    body:
+      - {t: "Nothing at home is open to the internet. Visitors reach Cloudflare, and Cloudflare reaches the cluster through a connection the cluster itself opened.", cite: "docs/architecture.md :: the tunnel dials out, and everything private needs the LAN or Tailscale"}
+      - {t: "You come in over Tailscale, a private network between your own devices.", cite: "docs/architecture/network.md :: personal remote access, the homelab terminal, the PC, and Minecraft traffic from the Pi relay"}
+      - {t: "The big AI model runs on your Windows PC. The pod called waker switches that PC on when there is work.", cite: "docs/architecture/apps.md :: The model runs on the owner's PC; the waker switches the PC on"}
+  - id: ways
+    name: Ways in
+    short: Names and addresses that lead to an app
+    body:
+      - {t: "There are two front doors. Traefik handles every name under home.cedricschippers.dev, for you. The Cloudflare Tunnel handles the public names, for everyone.", cite: ["docs/architecture/network.md :: single HTTPS entry point at **192.168.50.100**, routes by hostname", "docs/architecture/network.md :: the only way in from the internet; cloudflared dials out, so no port is open at home"]}
+      - {t: "MetalLB gives some apps their own address on your LAN. Only Minecraft, Jellyfin's TV app and Traefik really need one. The others date from before the https names.", cite: "docs/architecture/network.md :: Minecraft, Jellyfin's TV app and Traefik need an address of their own. The others are from before the https names"}
+      - {t: "Longhorn, Prometheus and Alertmanager have no login of their own, so Traefik asks for one first.", cite: "docs/architecture/network.md :: because these have no login of their own"}
+  - id: apps
+    name: Apps
+    short: What you and others actually use
+    body:
+      - {t: "Every app has its own namespace that is closed by default, so a problem in one app stays there.", cite: "docs/architecture.md :: **One namespace per app, closed by default**, so one app's problem stays there"}
+      - {t: "The media apps work as one chain: a request goes to Radarr or Sonarr, qBittorrent downloads it, and Jellyfin plays it.", cite: "docs/architecture/apps.md :: ## How the media stack clicks together"}
+      - {t: "Each app that needs a database has its own Postgres. There is no shared database server.", cite: "docs/decisions/0001-postgres-per-app-no-operator.md :: need a relational database"}
+      - {t: "Other people use Ruilingen, so it runs twice. One copy can restart while the other keeps answering.", cite: "docs/architecture/apps.md :: Two replicas, so one can restart while the other answers"}
+  - id: platform
+    name: Platform services
+    short: Programs that keep the cluster itself working
+    body:
+      - {t: "These are the programs that apps lean on: Flux deploys them, OpenBao keeps their secrets, Longhorn stores their data and Prometheus watches them.", cite: "docs/architecture/apps.md :: ## Platform and tools"}
+      - {t: "The descheduler moves pods from busy to quiet workers every night. It leaves the system, OpenBao and Ruilingen alone.", cite: "docs/architecture/maintenance-and-monitoring.md :: moves pods from busy to quiet workers; skips system namespaces, OpenBao and Ruilingen"}
+  - id: pods
+    name: Running pods
+    short: What is running right now, grouped by node
+    body:
+      - {t: "A pod is one running copy of an app, with one or more containers inside. Kubernetes picks a node for it and starts a new one if it stops.", general: true}
+      - {t: "Two nodes are reserved. Ordinary apps stay off the control plane and off the GPU node, unless they are allowed there.", cite: "docs/architecture/cluster.md :: keep ordinary apps away from the control plane and the GPU node"}
+  - id: network
+    name: Inside network
+    short: Fixed names for apps, and rules for who may talk to whom
+    body:
+      - {t: "Pods come and go, so apps call each other by a fixed name: a Service. It passes the traffic on to whichever pod is running.", general: true}
+      - {t: "Firewall rules (NetworkPolicies) decide who may connect. App namespaces accept traffic only from themselves, Traefik, Homepage, monitoring, the LAN, Tailscale and the nodes.", cite: "docs/architecture/network.md :: app namespaces only accept traffic from themselves, Traefik, Homepage, monitoring, LAN/Tailscale and the node addresses"}
+  - id: access
+    name: Access and secrets
+    short: Passwords, keys, accounts and what they allow
+    body:
+      - {t: "The real values live in OpenBao. External Secrets copies them into normal Kubernetes Secrets every hour, and apps read those.", cite: "docs/architecture/secrets.md :: ExternalSecret per secret, refresh every hour"}
+      - {t: "Apps keep running while OpenBao is sealed, because they read the copies. After a restart you have to unseal it by hand.", cite: ["docs/architecture/secrets.md :: Secrets, they keep running while OpenBao is sealed", "docs/architecture/secrets.md :: OpenBao (namespace openbao, manual Shamir unseal, KV v2 at secret/)"]}
+      - {t: "Some secrets were made by hand and are not in OpenBao. A rebuild from git does not bring those back.", cite: "docs/architecture/secrets.md :: A rebuild does not bring these back"}
+      - {t: "Apps that talk to Kubernetes do that with an account. A role says what that account may do.", general: true}
+  - id: delivery
+    name: Code and updates
+    short: How a change in git becomes a running app
+    body:
+      - {t: "Git decides what runs. Flux reads this repo every minute and applies what changed.", cite: ["docs/architecture.md :: **Git decides** (Flux)", "docs/architecture/gitops.md :: ──(Flux polls every minute)──► cluster"]}
+      - {t: "Your own apps update themselves: Flux sees a new image, writes the version into git and then deploys it.", cite: "docs/architecture/gitops.md :: Flux watches ghcr.io, rewrites the marked image line to the newest version and commits that"}
+      - {t: "Removing a file from git does not remove the app. That is switched off on purpose.", cite: "docs/architecture/gitops.md :: deleting a file from git does not delete"}
+      - {t: "An image is the packaged program. A Helm chart is a ready-made set of manifests, and the values file holds your settings for it.", general: true}
+  - id: monitoring
+    name: Monitoring
+    short: What is measured, and what sends an alert
+    body:
+      - {t: "Prometheus collects numbers from everything on the left and checks the alert rules. Alertmanager sends what fires to your phone.", cite: "docs/architecture/maintenance-and-monitoring.md :: sends alerts to the ntfy app; `critical` arrives as urgent"}
+      - {t: "The blackbox exporter opens your sites the way a visitor would.", cite: "docs/architecture/maintenance-and-monitoring.md :: opens the public and internal sites, checks DNS and the internet"}
+      - {t: "Nothing outside the house notices when the whole cluster is down.", cite: "docs/architecture/maintenance-and-monitoring.md :: nothing outside the house notices when the whole cluster or the internet is down"}
+  - id: storage
+    name: Storage and backups
+    short: Where data lives and where the copies go
+    body:
+      - {t: "Longhorn keeps three copies of each volume on three different nodes, so an app can move and find its data there.", cite: "docs/architecture/storage.md :: 3 replicas over all six nodes; nightly backup to the NAS (7 kept)"}
+      - {t: "The NAS holds the big files. It is four drives joined into one, with no spare: one dead drive breaks the filesystem.", cite: "docs/architecture/storage.md :: no redundancy: one dead drive breaks the filesystem"}
+      - {t: "At night the order matters: first make the backups, then copy them off-site.", cite: "docs/architecture/maintenance-and-monitoring.md :: first make backups, then clean up, then copy them off-site"}
+  - id: cluster
+    name: Cluster
+    short: k3s, which turns six machines into one
+    body:
+      - {t: "One node, k3s-cp-01, is the control plane. If it is down, the workers keep running their pods, but nothing can be changed or moved.", cite: "docs/architecture/cluster.md :: Workers keep running their pods if the server is down, but nothing can be changed or rescheduled"}
+      - {t: "The plan is to go from one to three control planes, after the new memory and a fifth worker.", cite: "docs/architecture/cluster.md :: then from one to three servers in one sitting"}
+  - id: hardware
+    name: Hardware
+    short: The machines, drives and cables everything stands on
+    body:
+      - {t: "Six machines on one gigabit switch. k3s-cp-01 does two jobs: it is the control plane and it carries the NAS drives.", cite: ["README.md :: Network: ASUS RT-AX82U + 8-port gigabit switch", "docs/architecture/cluster.md :: is a single point of failure** for the control plane, the datastore and the NAS"]}
+      - {t: "Only k3s-gpu-01 has a graphics card. Jellyfin and the assistant's AI model share it.", cite: "README.md :: Jellyfin and the assistant's AI model"}
+
+glossary:
+  machine: A physical computer.
+  disk: A drive in or on a machine.
+  gpu: "A graphics card: used for video and AI, not for a screen."
+  network-hw: Equipment outside the cluster. The cluster cannot see it, so this comes from the docs.
+  node: A machine as Kubernetes sees it, with room for pods.
+  control: The part of k3s that decides what runs where. Everything that changes the cluster goes through it.
+  plan: "A k3s upgrade order. It only runs on nodes you label for it."
+  workload: "An app as Kubernetes sees it: which containers, how many copies and with which rights. Kubernetes keeps its pods running."
+  job: A task that runs on a schedule and then stops.
+  pod: One running copy of an app, with its containers.
+  volume: A claim for disk space plus the real volume behind it.
+  storageclass: A way of making volumes.
+  nas: The big shared folder on the USB drives.
+  folder: One folder on the NAS.
+  service: A fixed name and address inside the cluster for pods that come and go.
+  policy: "A firewall rule: who may connect to the app, or where the app may connect to."
+  address: An address of its own on your LAN, given by MetalLB.
+  pool: The range of LAN addresses MetalLB may give out.
+  entry: The door for all https names at home.
+  host: A web name that only works at home or over Tailscale.
+  public: A web name that works from anywhere, through the Cloudflare Tunnel.
+  secret: "A place in Kubernetes for passwords and keys. This atlas only knows the names, never the values."
+  baopath: Where the real value is kept in OpenBao.
+  store: The link that lets External Secrets read OpenBao.
+  identity: The account an app uses to talk to Kubernetes.
+  role: A list of what an account may do.
+  middleware: A step Traefik does before passing you on, here a login.
+  cert: The proof behind the https lock.
+  issuer: The account that asks for certificates.
+  repo: The git repository that decides what runs.
+  flux: A Flux job that applies a folder from git.
+  helmrepo: A place where ready-made app packages (charts) are downloaded.
+  helmrelease: "An app installed from a chart, with your settings."
+  image: "The packaged program a container runs. Locked by digest means it can't change unnoticed."
+  registry: A server where images are downloaded.
+  follow: "A rule that picks the newest version of an image and writes it into git."
+  config: A settings file that an app reads.
+  scrape: A group of things Prometheus measures at a fixed interval.
+  alert: "A rule that warns you when something is wrong for long enough."
+  person: Someone who uses the homelab.
+  device: A device outside the cluster.
+  service-ext: A service run by someone else.

@@ -28,7 +28,7 @@ Do not restart Longhorn components without the owner.
 open-iscsi on nodes, NAS.
 
 ## Known gotchas and incidents
-**Do not upgrade the chart yet**: Longhorn's pods on cp-01 and gpu-01 would not come back ([incident](../../../docs/incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)). Volumes that are detached at 02:00 are not backed up ([incident](../../../docs/incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)). Deleting volumes or backups needs the owner's yes. Repeated pod deletes disturb attach/detach. multipath must blacklist `sd*` on every node. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
+**Do not upgrade the chart yet**: Longhorn's pods on cp-01 and gpu-01 would not come back ([incident](../../../docs/incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)). Volumes that no pod uses at 02:00 are backed up only because of `allowRecurringJobWhileVolumeDetached` ([incident](../../../docs/incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)). Deleting volumes or backups needs the owner's yes. Repeated pod deletes disturb attach/detach. multipath must blacklist `sd*` on every node. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 Longhorn UI: volumes healthy, last backup recent.

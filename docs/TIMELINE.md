@@ -6,6 +6,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | Date | Kind | Summary | Link |
 |---|---|---|---|
 | 2026-12-24 | change [docs] | Documentation compared with the running cluster and updated | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-1) |
+| 2026-12-24 | change [backup] | Longhorn also backs up volumes that no pod uses at that moment, so Ruilingen's hourly dumps get into the ni... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-2) |
 | 2026-12-24 | incident | Longhorn on cp-01 and gpu-01 would not come back after an upgrade | [incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md](incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md) |
 | 2026-12-24 | incident | Ruilingen: the hourly database dumps are not in the nightly backup | [incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md](incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md) |
 | 2026-12-23 | change [app-change] | Lidarr: removed the redundant, importFailed Led Zeppelin III download from the queue | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-23-1) |

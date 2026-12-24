@@ -5,7 +5,7 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 ## Needs a decision from the owner
 - **Longhorn on cp-01 and gpu-01** would not come back after an upgrade: add tolerations first, and do not upgrade Longhorn until then
   ([incident](incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)).
-- **Ruilingen's hourly dumps are not in the nightly backup** ([incident](incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)).
+- **Ruilingen's hourly dumps**: setting changed on 2026-12-24; check that the first nightly backup is there ([incident](incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)).
 - **Prometheus is backed up although that was not the plan**: its volume is in the groups `metrics` and `default`. It costs space on the NAS
   and in B2. Either take it out of `default`, or accept it.
 - **`media/media-shared`** (100 Gi) seems unused. Deleting it frees reserved space on three nodes.

@@ -13,6 +13,9 @@ defaultSettings:
   # room; storageMinimalAvailablePercentage (25) still stops new replicas on disks that are
   # really filling up.
   storageOverProvisioningPercentage: 150
+  # Back up volumes that no pod uses at 02:00 too (Longhorn attaches them for the backup). Without this the hourly
+  # Ruilingen dumps were never backed up: docs/incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md
+  allowRecurringJobWhileVolumeDetached: true
   # Move pods automatically when a node dies instead of leaving them stuck on its volumes
   nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
   # `kubectl drain` waits for replicas to be rebuilt elsewhere before the node goes down

@@ -1,7 +1,7 @@
 # Ruilingen: the hourly database dumps are not in the nightly backup
 
 - **Date noticed:** 2026-12-24
-- **Status:** Open (the fix needs the owner's yes)
+- **Status:** Mitigated (setting changed 2026-12-24; Fixed once the first nightly backup is seen)
 - **Affected:** the volume `ruilingen/ruilingen-db-dumps`
 - **Noticed by:** Claude, while comparing the docs with the cluster
 
@@ -25,13 +25,15 @@ Most likely: the 02:00 backup job skips volumes that are detached at that moment
 volumes have no backup; the backup job's own log was not checked.
 
 ## Fix
-Not done. Options:
-1. Set `allow-recurring-job-while-volume-detached` to `true` (recommended). Longhorn then attaches such volumes itself for the backup. It
-   applies to every detached volume in the group, so also to `media-shared` and `ruilingen-data`.
-2. Let the dump job also write a copy to the NAS, which goes to B2 every night.
+`allowRecurringJobWhileVolumeDetached: true` in `apps/platform/longhorn/values.yaml` (2026-12-24, Cédric agreed). Longhorn now attaches such
+volumes itself for the backup. It applies to every detached volume in the group, so also to `media-shared` and `ruilingen-data`.
+Checked first with `helm template`: only the settings ConfigMap changes, so no Longhorn pod restarts (that matters, see
+[the tainted nodes](2026-12-24-longhorn-pods-on-tainted-nodes.md)).
+
+Not chosen: letting the dump job also write a copy to the NAS.
 
 ## Verification
-After the fix, `ruilingen-db-dumps` has a `lastBackupAt` from the last night.
+Still to see after 2026-12-25 02:00 UTC: `ruilingen-db-dumps` has a `lastBackupAt` from the last night.
 
 ## Next time (quick check + fix)
 ```bash

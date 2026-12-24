@@ -9,7 +9,7 @@ Times are UTC, unless noted. The order at night matters: first make backups, the
 | When | Job | What |
 |---|---|---|
 | daily 01:30 | `kube-system/k3s-datastore-backup` | encrypted SQLite + token backup to the NAS (14 kept) |
-| daily 02:00 | Longhorn `daily-backup` | backup to the NAS of every *attached* volume in the `default` group (7 kept); exceptions in [storage.md](storage.md) |
+| daily 02:00 | Longhorn `daily-backup` | backup to the NAS of every volume in the `default` group (7 kept); exceptions in [storage.md](storage.md) |
 | Sunday 03:00 | Longhorn `weekly-trim` | fstrim (keeps replicas from growing) |
 | daily 04:00 | `kube-system/descheduler` | moves pods from busy to quiet workers; skips system namespaces, OpenBao and Ruilingen |
 | daily 05:00 | `kube-system/offsite-backup` | encrypted copy of the NAS backups to Backblaze B2 |

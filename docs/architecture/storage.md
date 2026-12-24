@@ -32,7 +32,7 @@ Exports (`/etc/exports` on cp-01): the whole share to the LAN and Tailscale, plu
 
 ## What is in the nightly backup, and what is not (checked 2026-12-24)
 
-A volume is backed up when it is in Longhorn's `default` group **and attached at 02:00**. New volumes join that group by
+A volume is backed up when it is in Longhorn's `default` group, since 2026-12-24 also when no pod uses it at 02:00. New volumes join that group by
 themselves, unless their PVC carries other `recurring-job` labels.
 
 | Not backed up | Why |
@@ -40,9 +40,10 @@ themselves, unless their PVC carries other `recurring-job` labels.
 | `ai-agent/home-devbox-0` | on purpose: the work is in git |
 | all volumes in `assistant` | on purpose: keys, clones of git repos, a downloaded model, chats |
 | `ruilingen-test` database | on purpose: throwaway data |
-| `ruilingen/ruilingen-db-dumps` | **not on purpose**: only attached for moments, so the job skips it. The database volume itself *is* backed up. [Incident](../incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md) |
-| `media/media-shared` (100 Gi) | never attached; no pod uses it |
 | Alertmanager, Portainer | on `local-path` |
+
+`ruilingen/ruilingen-db-dumps` and `media/media-shared` had no backup before that change; the first is expected on 2026-12-25
+([incident](../incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)).
 
 `monitoring/prometheus-server` is the other way around: it was meant to be left out (large, changes all the time, little
 value), but its volume is in both groups and is backed up every night. See [open-followups.md](../open-followups.md).

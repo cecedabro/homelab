@@ -59,12 +59,12 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "No Longhorn upgrades until its pods tolerate the node taints: docs/incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md",
+      "description": "Longhorn holds all app data: only after a tick on the dashboard, with fresh backups",
       "matchPackageNames": [
         "longhorn",
         "longhornio/**"
       ],
-      "enabled": false
+      "dependencyDashboardApproval": true
     },
     {
       "description": "Ruilingen has other users: never in one PR with other apps, and only after a tick on the dashboard",

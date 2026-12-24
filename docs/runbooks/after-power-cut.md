@@ -12,6 +12,7 @@
    ```bash
    kubectl -n openbao exec -it openbao-0 -- bao operator unseal
    ```
+   The https page of OpenBao gives 503 while it is sealed (Traefik skips a pod that is not ready), so use this command.
    Apps keep working while sealed (their Secrets are already synced); only new/changed secrets wait.
 3. Check for stuck pods: `kubectl get pods -A | grep -vE 'Running|Completed'`.
 

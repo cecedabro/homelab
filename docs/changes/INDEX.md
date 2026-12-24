@@ -126,6 +126,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-22 | Scopeo image 0.2.0 -> 0.2.1 (2026-12-22) | [changes-2026-12.md](changes-2026-12.md#2026-12-22-7) |
 | 2026-12-23 | Radarr: imported the finished film "Ebenezer Scrooge: A Christmas Carol Horror" by hand | [changes-2026-12.md](changes-2026-12.md#2026-12-23-3) |
 | 2026-12-24 | Terminal: the web app listens on its own local address, new image, and it shows the assistant's cards | [changes-2026-12.md](changes-2026-12.md#2026-12-24-9) |
+| 2026-12-24 | Loki: log volume deleted by scaling to 0, restored from the nightly backup | [changes-2026-12.md](changes-2026-12.md#2026-12-24-14) |
 
 ## [node]
 
@@ -142,6 +143,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-20 | Added worker node `k3s-worker-04` | [changes-2026-12.md](changes-2026-12.md#2026-12-20-6) |
 | 2026-12-20 | Root filesystem grown to the whole disk on `k3s-worker-04` and `k3s-gpu-01` | [changes-2026-12.md](changes-2026-12.md#2026-12-20-7) |
 | 2026-12-23 | `k3s-worker-03` login the same as on the older nodes | [changes-2026-12.md](changes-2026-12.md#2026-12-23-27) |
+| 2026-12-24 | k3s 1.35.5 to 1.35.12 on all six nodes, one at a time, with Traefik 3.6 to 3.8 | [changes-2026-12.md](changes-2026-12.md#2026-12-24-15) |
 
 ## [storage]
 
@@ -153,6 +155,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-10-13 | Prometheus volume in group `metrics` | [changes-2026-10.md](changes-2026-10.md#2026-10-13-11) |
 | 2026-10-31 | Longhorn `storageOverProvisioningPercentage` 100 -> 150 | [changes-2026-10.md](changes-2026-10.md#2026-10-31-10) |
 | 2026-12-21 | NAS folder `/mnt/media-storage/music` created for the music stack | [changes-2026-12.md](changes-2026-12.md#2026-12-21-1) |
+| 2026-12-24 | Longhorn tolerates the taints of cp-01 and gpu-01 | [changes-2026-12.md](changes-2026-12.md#2026-12-24-13) |
 
 ## [network]
 

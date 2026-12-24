@@ -4,6 +4,8 @@
 
 **Prerequisites:** `kubectl` access, owner approval; check that Longhorn volumes are healthy first.
 
+Scaling apps to 0? First check which StatefulSets delete their volume then ([incident](../incidents/2026-12-24-loki-volume-deleted-on-scale-down.md)).
+
 ## Steps
 
 ```bash

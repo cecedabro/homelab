@@ -3,9 +3,6 @@
 So a fresh checkout has them. Keep this short and true; remove a line when it is done. No secrets here.
 
 ## Needs a decision from the owner
-- **Longhorn on cp-01 and gpu-01** would not come back after an upgrade: add tolerations in a planned maintenance moment (all apps with a volume stop,
-  Ruilingen too; the taints stay as they are, decided 2026-12-24), and do not upgrade Longhorn until then
-  ([incident](incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)).
 - **Ruilingen's hourly dumps**: setting changed on 2026-12-24; check that the first nightly backup is there ([incident](incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)).
 - **Prometheus is backed up although that was not the plan**: its volume is in the groups `metrics` and `default`. It costs space on the NAS
   and in B2. Either take it out of `default`, or accept it.
@@ -15,6 +12,8 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 - **Renovate**: dashboard works since 2026-12-24; check that PRs come on Saturday 2026-12-26 ([incident](incidents/2026-12-24-renovate-never-ran.md)).
 
 ## Open projects
+- **MetalLB on gpu-01**: its two pods there (`metallb-speaker`, `metallb-frr-k8s`) have no toleration for the GPU taint and would not come back after a
+  delete. Not urgent: the other five nodes can announce the addresses. Fix: a toleration, or accept five nodes.
 - **HA control plane**: needs 3 etcd servers (2 is worse than 1); convert cp-01 from SQLite to embedded etcd first.
   Plan: [architecture/cluster.md](architecture/cluster.md). Owner's yes needed (control-plane count, datastore).
 - **NAS**: LVM linear over 4 x 1 TB, no redundancy, data mostly on the first drive, and the USB caddy runs at USB 2.0 speed. Advice so far: two larger

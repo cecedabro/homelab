@@ -4,7 +4,7 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
 
 ## Cluster: k3s
 
-- Six nodes, k3s v1.35.5, Ubuntu 24.04. One server (`k3s-cp-01`) with the embedded **SQLite** datastore (not etcd).
+- Six nodes, k3s v1.35.12, Ubuntu 24.04. One server (`k3s-cp-01`) with the embedded **SQLite** datastore (not etcd).
   Workers keep running their pods if the server is down, but nothing can be changed or rescheduled.
 - k3s' built-in **ServiceLB is disabled** (`/etc/rancher/k3s/config.yaml` on cp-01: `disable: [servicelb]`), MetalLB
   hands out LoadBalancer IPs instead ([why](../decisions/0003-metallb-instead-of-servicelb.md)).
@@ -23,8 +23,8 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
 | `k3s-gpu-01` | 10.42.4.0/24 | `dedicated=gpu:NoSchedule` | Jellyfin, the assistant's model, the GPU exporter, Longhorn replicas |
 
 - **The taints** keep ordinary apps away from the control plane and the GPU node. Only pods that tolerate them land there.
-- **Longhorn on the tainted nodes is a leftover**: its pods there were running before the taints and would not come back after an
-  upgrade. Do not upgrade Longhorn before this is fixed ([incident](../incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)).
+- **Longhorn runs on the tainted nodes too**, on purpose: it has tolerations for both taints (`apps/platform/longhorn/values.yaml`,
+  [incident](../incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)).
 - **One GPU, shared**: Jellyfin requests the only `nvidia.com/gpu`. The assistant's model and the GPU exporter use the
   `nvidia` runtime class *without* requesting it, so all three share the card. A test showed that a 4K transcode stays
   faster than playback next to the model ([results](../assistant-phase0/README.md)).

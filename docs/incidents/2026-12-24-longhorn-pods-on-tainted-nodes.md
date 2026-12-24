@@ -1,7 +1,7 @@
 # Longhorn on cp-01 and gpu-01 would not come back after an upgrade
 
 - **Date noticed:** 2026-12-24
-- **Status:** Open (nothing is broken now; waits for a planned maintenance moment)
+- **Status:** Fixed (2026-12-24, planned maintenance)
 - **Affected:** every volume with a copy on `k3s-cp-01` or `k3s-gpu-01` (36 of 40), and Jellyfin
 - **Noticed by:** Claude, while comparing the docs with the cluster
 
@@ -27,24 +27,30 @@ A reboot does not trigger it: the pods date from June 2026 and survived the full
 The nodes were tainted while the Longhorn pods were already running. `NoSchedule` only stops *new* pods.
 
 ## Fix
-Not done. Cédric decided on 2026-12-24 to keep the taints as they are (not option 2), so option 1 remains. Options:
+Option 1, done on 2026-12-24 with Cédric's approval (he keeps the taints, so not option 2):
+1. Commit `270fdf3` (`longhornManager.tolerations` and `defaultSettings.taintToleration`). Longhorn accepts it, but shows `applied: false` while volumes are attached.
+2. Flux Kustomizations and three cronjobs paused, everything with a volume scaled to 0, waited until all volumes were `detached`.
+3. Longhorn had stopped retrying (it tries again only every hour), so the setting was touched to make it retry at once:
+   `kubectl -n longhorn-system annotate --overwrite settings.longhorn.io taint-toleration homelab/resync=$(date +%s)`
+4. Databases, apps and Flux started again. On the way Loki's volume was deleted: [incident](2026-12-24-loki-volume-deleted-on-scale-down.md).
+
+The options were:
 1. Tolerations for both taints in the Longhorn Helm values. The Longhorn 1.12 documentation says to stop all workloads and detach all volumes
    first, so this means downtime for every app with a volume, Ruilingen included.
 2. Change both taints from `NoSchedule` to `PreferNoSchedule`. The DaemonSets then want all six nodes and nothing restarts. Downside: ordinary
    pods may land on these nodes when the workers are full.
 
 ## Verification
-After the fix: `numberMisscheduled` is 0 and `desiredNumberScheduled` is 6 for the three Longhorn DaemonSets.
+`numberMisscheduled` is 0 and `desiredNumberScheduled` is 6 for the three Longhorn DaemonSets; the setting shows `applied: true`; all volumes healthy.
 
 ## Next time (quick check + fix)
 ```bash
 kubectl get ds -A -o custom-columns='NS:.metadata.namespace,N:.metadata.name,WANT:.status.desiredNumberScheduled,MISPLACED:.status.numberMisscheduled'
 ```
-Anything above 0 under MISPLACED will not return after a delete. **Until this is fixed: do not upgrade Longhorn (also not through a
-Renovate PR) and do not delete Longhorn pods on cp-01 or gpu-01.**
+Anything above 0 under MISPLACED will not return after a delete.
 
 ## Prevention / follow-ups
-- Tolerations for Longhorn: proposed, owner's yes needed.
+- Tolerations for Longhorn: done.
 - Alert on `kube_daemonset_status_number_misscheduled > 0`: proposed.
 - Check DaemonSets before adding a taint to a node: noted in the add-a-node runbook (done).
 

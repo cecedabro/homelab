@@ -113,6 +113,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | qBittorrent restarted at 16:14, no traffic for new torrents | [changes-2026-12.md](changes-2026-12.md#2026-12-23-24) |
 | 2026-12-24 | Renovate settings repaired after the folder move | [changes-2026-12.md](changes-2026-12.md#2026-12-24-3) |
 | 2026-12-24 | Jellyfin 10.11.8 -> 10.11.11, security fixes | [changes-2026-12.md](changes-2026-12.md#2026-12-24-5) |
+| 2026-12-24 | Bazarr 1.6.2 -> 1.6.3, security fixes | [changes-2026-12.md](changes-2026-12.md#2026-12-24-6) |
 
 ## [incident]
 

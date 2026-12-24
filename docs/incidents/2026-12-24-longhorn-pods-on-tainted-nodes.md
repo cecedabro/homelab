@@ -1,7 +1,7 @@
 # Longhorn on cp-01 and gpu-01 would not come back after an upgrade
 
 - **Date noticed:** 2026-12-24
-- **Status:** Open (nothing is broken now; the fix needs the owner's yes)
+- **Status:** Open (nothing is broken now; waits for a planned maintenance moment)
 - **Affected:** every volume with a copy on `k3s-cp-01` or `k3s-gpu-01` (36 of 40), and Jellyfin
 - **Noticed by:** Claude, while comparing the docs with the cluster
 
@@ -27,11 +27,11 @@ A reboot does not trigger it: the pods date from June 2026 and survived the full
 The nodes were tainted while the Longhorn pods were already running. `NoSchedule` only stops *new* pods.
 
 ## Fix
-Not done. Options:
+Not done. Cédric decided on 2026-12-24 to keep the taints as they are (not option 2), so option 1 remains. Options:
 1. Tolerations for both taints in the Longhorn Helm values. The Longhorn 1.12 documentation says to stop all workloads and detach all volumes
    first, so this means downtime for every app with a volume, Ruilingen included.
 2. Change both taints from `NoSchedule` to `PreferNoSchedule`. The DaemonSets then want all six nodes and nothing restarts. Downside: ordinary
-   pods may land on these nodes when the workers are full. Can also be the bridge until option 1.
+   pods may land on these nodes when the workers are full.
 
 ## Verification
 After the fix: `numberMisscheduled` is 0 and `desiredNumberScheduled` is 6 for the three Longhorn DaemonSets.

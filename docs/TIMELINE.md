@@ -10,6 +10,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-24 | change [app-change] | Renovate settings repaired after the folder move | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-3) |
 | 2026-12-24 | change [monitoring] | Scopeo public page probed | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-4) |
 | 2026-12-24 | change [app-change] | Jellyfin 10.11.8 -> 10.11.11, security fixes | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-5) |
+| 2026-12-24 | change [app-change] | Bazarr 1.6.2 -> 1.6.3, security fixes | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-6) |
 | 2026-12-24 | incident | Renovate never opened an update PR | [incidents/2026-12-24-renovate-never-ran.md](incidents/2026-12-24-renovate-never-ran.md) |
 | 2026-12-24 | incident | Longhorn on cp-01 and gpu-01 would not come back after an upgrade | [incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md](incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md) |
 | 2026-12-24 | incident | Ruilingen: the hourly database dumps are not in the nightly backup | [incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md](incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md) |

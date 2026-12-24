@@ -1,0 +1,142 @@
+# What the assistant may change, after the owner presses Approve. Code: local-ai-agent, assistant/hands/.
+# Two doors: 8080 for the agent (ask), 8081 for the terminal app (approve). The second also needs the key in Secret hands-approve
+# (made by hand, not in git: see README.md).
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: hands, namespace: assistant}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole # bound per namespace below, never cluster-wide
+metadata: {name: assistant-hands-restart}
+rules:
+  - {apiGroups: [""], resources: [pods], verbs: [get, list, delete]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: media}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: homepage}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: searxng}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: monitoring}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: nextcloud}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: minecraft}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: woodshed}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: dewdrop}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: weatherstation}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: open-webui}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: assistant-hands-restart, namespace: scopeo}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: assistant-hands-restart}
+subjects: [{kind: ServiceAccount, name: hands, namespace: assistant}]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hands
+  namespace: assistant
+  labels: {recurring-job.longhorn.io/source: enabled, recurring-job.longhorn.io/weekly-trim: enabled} # no backup: the list of past cards
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: hands, namespace: assistant}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: hands}}
+  template:
+    metadata: {labels: {app: hands}}
+    spec:
+      serviceAccountName: hands
+      automountServiceAccountToken: true
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: hands
+          image: ghcr.io/cecedabro/homelab-hands@sha256:df44850bace9867d62d428ce3435118fe6ed7e642b65593c858af28cf810a0f0 # by hand, never by Flux
+          env:
+            - {name: APPROVE_KEY, valueFrom: {secretKeyRef: {name: hands-approve, key: key}}}
+          envFrom:
+            - secretRef: {name: reader-arr}
+            - secretRef: {name: reader-qbittorrent}
+          ports: [{containerPort: 8080}, {containerPort: 8081}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}
+          livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 30, failureThreshold: 5}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {memory: 256Mi}}
+          volumeMounts: [{name: data, mountPath: /data}]
+      volumes: [{name: data, persistentVolumeClaim: {claimName: hands}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: hands, namespace: assistant}
+spec:
+  selector: {app: hands}
+  ports: [{name: ask, port: 8080}, {name: approve, port: 8081}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: hands, namespace: assistant}
+spec:
+  podSelector: {matchLabels: {app: hands}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - {from: [{podSelector: {matchLabels: {app: agent}}}], ports: [{port: 8080}]}
+    - {from: [{podSelector: {matchLabels: {app: terminal}}}], ports: [{port: 8081}]}
+  egress: # no internet: qBittorrent downloads, behind its own VPN
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}}], ports: [{port: 7878}, {port: 8989}, {port: 8080}]}
+    - {to: [{ipBlock: {cidr: 192.168.50.10/32}}], ports: [{port: 6443}]}
+    - {to: [{ipBlock: {cidr: 10.43.0.1/32}}], ports: [{port: 443}]}
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}], ports: [{port: 53, protocol: UDP}, {port: 53}]}

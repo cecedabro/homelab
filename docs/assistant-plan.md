@@ -1,6 +1,6 @@
 # Homelab assistant plan: a terminal and a local AI on your phone
 
-Status: **phase 1 (terminal) and phase 2 (the assistant that looks) are live since 2026-12-23.** Version 4, 2026-12-23. Phase 0 (model test) is done:
+Status: **phase 1 (terminal) and phase 2 (the assistant that looks) are live since 2026-12-23, phase 3 (web search, documentation, changes with a card) since 2026-12-24.** Version 4, 2026-12-23. Phase 0 (model test) is done:
 [assistant-phase0/README.md](assistant-phase0/README.md). Version 3 (five approval layers, Dewdrop copy) is in the git history.
 
 ## 1. Goal
@@ -68,7 +68,8 @@ Clones live in `~/repos` on a volume in the homelab, like the clones on the Mac.
 
 **Looking, no approval:** `cluster_status`, `why_is_down`, `app_logs`, `recent_changes`, `storage_status`, `backup_status`,
 `download_status`, `torrent_details`, `find_movie_releases`, `find_episode_releases`, `find_incident`, `list_files`,
-`search_files`, `read_file`. Built as the "reader" (`assistant/reader/` in `local-ai-agent`), not deployed.
+`search_files`, `read_file`. Built as the "reader" (`assistant/reader/` in `local-ai-agent`), live. Added 2026-12-24: `search_docs`,
+`web_search`, `read_page`.
 
 **Changing, always a card, first set:** `download_release`, `add_torrent`, `remove_torrent`, `replace_stuck_download`, `restart_app`, `edit_file`, `create_file`.
 Later, when missed: `stop_app`, `start_app`, `add_movie`, `add_album`, `run_backup`, `flux_sync`. A short list keeps the model accurate.
@@ -195,6 +196,10 @@ deployed 2026-12-23. Tailscale login and passkey done. Its SSH key is on the nod
 Phase 2: `model.yaml`, `reader*.yaml`, `agent.yaml`, `ai-networkpolicy.yaml` in the same folder and
 `apps/platform/network-policies/assistant-reader.yaml`, live since 2026-12-23 with the owner's yes to: a read-only cluster account (no Secrets), the
 model pinned to the GPU node, access to Radarr, Sonarr, qBittorrent and Prometheus, their keys from OpenBao.
+
+Phase 3, brought forward from phase 4: `web.yaml`, `hands.yaml` and `apps/platform/network-policies/assistant-hands-web.yaml`, live since
+2026-12-24 with the owner's yes to: restarting apps in 11 namespaces, torrent changes with the existing logins, internet for `web`, the
+Secret `hands-approve`, a 16k model context. Not built: `edit_file`, `create_file`.
 
 An approved card counts as the owner's yes from the must-ask list in `AGENTS.md`, for that one action only. That sentence is
 added there when phase 4 starts.

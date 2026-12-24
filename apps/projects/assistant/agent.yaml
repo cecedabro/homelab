@@ -25,8 +25,11 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: agent
-          image: ghcr.io/cecedabro/homelab-agent@sha256:f983b015f965fe909dfd29d5627d031024afbe834e800ffb068b02791a46bb4d # by hand, never by Flux
-          env: [{name: TZ, value: Europe/Amsterdam}]
+          image: ghcr.io/cecedabro/homelab-agent@sha256:8bd6973efc82429f19133cf69815dd5fa4f96ebf8093335e8e08f0beac9405cd # by hand, never by Flux
+          env:
+            - {name: TZ, value: Europe/Amsterdam}
+            - {name: WEB_URL, value: "http://web:8080"}
+            - {name: HANDS_URL, value: "http://hands:8080"} # asks only; approving is on 8081, for the terminal app
           ports: [{containerPort: 8080}]
           readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}
           livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 30, failureThreshold: 5}

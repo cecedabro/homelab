@@ -52,7 +52,7 @@ spec:
             - |
               export LD_LIBRARY_PATH=/app
               /app/llama-server --list-devices 2>&1 | grep -i 'vulkan.*nvidia' || { echo "no GPU found"; exit 1; }
-              exec /app/llama-server -m /models/model.gguf -ngl 99 -c 8192 -np 1 --jinja -fa on -ctk q8_0 -ctv q8_0 --host 0.0.0.0 --port 8080
+              exec /app/llama-server -m /models/model.gguf -ngl 99 -c 16384 -cram 512 -np 1 --jinja -fa on -ctk q8_0 -ctv q8_0 --host 0.0.0.0 --port 8080
           env:
             - {name: NVIDIA_VISIBLE_DEVICES, value: all}
             - {name: NVIDIA_DRIVER_CAPABILITIES, value: "graphics,compute,utility"}

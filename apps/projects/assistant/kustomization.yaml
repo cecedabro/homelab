@@ -9,3 +9,5 @@ resources:
   - model.yaml
   - reader.yaml
   - agent.yaml
+  - web.yaml
+  - hands.yaml

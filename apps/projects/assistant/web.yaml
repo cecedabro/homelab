@@ -1,0 +1,42 @@
+# The assistant's way to the internet: searches through our own SearXNG and reads public pages. The reader's image in another
+# role: no keys, no cluster account, no repos. So a web page can never get hold of one.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web, namespace: assistant}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: web
+          image: ghcr.io/cecedabro/homelab-reader@sha256:755465c00c5d44535dff624867e2330cb0d71e6c8febf43764c376ead69d9627 # by hand, the same as in reader.yaml
+          env: [{name: ROLE, value: web}]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}
+          livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 30, failureThreshold: 5}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {memory: 384Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web, namespace: assistant}
+spec:
+  selector: {app: web}
+  ports: [{port: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: web, namespace: assistant}
+spec:
+  podSelector: {matchLabels: {app: web}}
+  policyTypes: [Ingress, Egress]
+  ingress: [{from: [{podSelector: {matchLabels: {app: agent}}}], ports: [{port: 8080}]}]
+  egress: # the internet over HTTPS, SearXNG, and nothing else at home
+    - {to: [{ipBlock: {cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]}}], ports: [{port: 443}]}
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: searxng}}}], ports: [{port: 8080}]}
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}], ports: [{port: 53, protocol: UDP}, {port: 53}]}

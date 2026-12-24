@@ -78,6 +78,7 @@ resources:
   - platform/network-policies/navidrome.yaml
   - platform/network-policies/scopeo-seerr.yaml
   - platform/network-policies/assistant-reader.yaml
+  - platform/network-policies/assistant-hands-web.yaml
   - platform/network-policies/monitoring.yaml
   - platform/network-policies/nextcloud.yaml
   - platform/network-policies/portainer.yaml

@@ -217,7 +217,6 @@ extraScrapeConfigs: |
       - targets:
           - https://ruilingen.app/
           - https://test.ruilingen.app/
-          - https://dewdrop.cedricschippers.dev/
           - https://jellyfin.cedricschippers.dev/
           - https://hva-portfolio.cedricschippers.dev/
         labels: {kind: public}
@@ -225,13 +224,15 @@ extraScrapeConfigs: |
       - {source_labels: [__address__], target_label: __param_target}
       - {source_labels: [__param_target], target_label: instance}
       - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
-  # Scopeo answers 404 on / on purpose (invite-only): own module, job label rewritten to probe-public
+  # Scopeo and Dewdrop answer 404 on / to visitors without an invite, on purpose: own module, job label rewritten to probe-public
   - job_name: probe-public-scopeo
     metrics_path: /probe
     params: {module: [http_up_404]}
     scrape_interval: 30s
     static_configs:
-      - targets: [https://scopeo.cedricschippers.dev/]
+      - targets:
+          - https://scopeo.cedricschippers.dev/
+          - https://dewdrop.cedricschippers.dev/
         labels: {kind: public}
     relabel_configs:
       - {source_labels: [__address__], target_label: __param_target}
@@ -477,6 +478,14 @@ serverFiles:
             labels: {severity: warning}
             annotations:
               summary: "Backup {{ $labels.cronjob }} had no success for {{ $value | humanizeDuration }}. Check its latest Job and pod logs."
+          - alert: DaemonSetMisscheduled
+            # pods running on nodes the DaemonSet no longer targets (taint added later): they will not come back after a delete
+            # known exceptions on gpu-01 until fixed: docs/open-followups.md
+            expr: kube_daemonset_status_number_misscheduled{daemonset!~"metallb-speaker|metallb-frr-k8s"} > 0
+            for: 1h
+            labels: {severity: warning}
+            annotations:
+              summary: "DaemonSet {{ $labels.namespace }}/{{ $labels.daemonset }} has {{ $value }} pod(s) on nodes it does not tolerate: they will not return if deleted (docs/incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)."
           - alert: RuilingenDbDumpStale
             # hourly pg_dump of the production database
             expr: time() - max(kube_cronjob_status_last_successful_time{cronjob="ruilingen-db-dump",namespace="ruilingen"}) > 10800

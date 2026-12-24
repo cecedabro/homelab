@@ -1,7 +1,7 @@
 # Renovate never opened an update PR
 
 - **Date noticed:** 2026-12-24
-- **Status:** Open (settings repaired and tested; the owner switches the app out of Silent mode)
+- **Status:** Mitigated (dashboard works; Fixed after the first PR)
 - **Affected:** version updates of everything outside Flux image automation
 - **Noticed by:** Claude, while looking for security updates
 
@@ -21,7 +21,7 @@ No warning about new versions. Jellyfin (public) stayed on 10.11.8 of April; k3s
   images. k3s and GitHub Actions were not looked up, because that needs a GitHub token, which the hosted app has.
 
 ## Cause
-Very likely Silent mode, not yet confirmed in the Mend portal: when the app is installed for "All repositories", it only looks
+Silent mode: the dashboard issue appeared within minutes after the owner switched it off. When the app is installed for "All repositories", it only looks
 and makes no PRs and no issues ([Renovate docs](https://docs.renovatebot.com/mend-hosted/hosted-apps-config/)). That fits everything above.
 
 ## Fix
@@ -29,10 +29,12 @@ and makes no PRs and no issues ([Renovate docs](https://docs.renovatebot.com/men
 - All own images (`ghcr.io/cecedabro/`) are left to Flux or to hand updates; Longhorn is blocked until
   [its incident](2026-12-24-longhorn-pods-on-tainted-nodes.md) is fixed.
 - Ruilingen and the torrent/VPN pod got their own groups that wait for a tick on the dashboard, so they never ride along in a PR for other apps.
-- To do by the owner: sign in on https://developer.mend.io with GitHub, open `cecedabro/homelab`, Settings, and change Silent to Interactive.
+- The owner, on https://developer.mend.io (`cecedabro/homelab`, Settings): Silent mode off, and Automated PRs on
+  (reported by the owner; the first dashboard, made around that moment, still lists every update as waiting for a tick).
+- k3s patch releases get their own PR (`separateMinorPatch`): the first dashboard only offered 1.37, not the patches of 1.35.
 
 ## Verification
-A "Dependency Dashboard" issue appears in the repo.
+The "Dependency Dashboard" issue (cecedabro/homelab#2) was opened by Renovate on 2026-12-24. Not seen yet: a first PR (schedule: Saturdays, so 2026-12-26).
 
 ## Next time (quick check + fix)
 No dashboard issue, or no update in it for two weeks: Renovate is not running. Check Silent/Interactive in the Mend portal, then the paths in `renovate.json`.

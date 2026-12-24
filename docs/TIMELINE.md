@@ -15,6 +15,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-24 | change [secret] | Secret `hands-approve` in `assistant`, made by hand with kubectl from random data, not in git or OpenBao | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-8) |
 | 2026-12-24 | change [incident] | Terminal: the web app listens on its own local address, new image, and it shows the assistant's cards | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-9) |
 | 2026-12-24 | change [app-change] | Renovate: updates for Ruilingen and for the torrent/VPN pod in separate groups that need a tick on the dash... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-10) |
+| 2026-12-24 | change [app-change] | Renovate switched on (Silent mode off, by the owner) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-11) |
 | 2026-12-24 | incident | Homelab terminal: the web app gets its own local address | [incidents/2026-12-24-terminal-local-address.md](incidents/2026-12-24-terminal-local-address.md) |
 | 2026-12-24 | incident | Renovate never opened an update PR | [incidents/2026-12-24-renovate-never-ran.md](incidents/2026-12-24-renovate-never-ran.md) |
 | 2026-12-24 | incident | Longhorn on cp-01 and gpu-01 would not come back after an upgrade | [incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md](incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md) |

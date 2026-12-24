@@ -12,7 +12,7 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 - **`media/media-shared`** (100 Gi) seems unused. Deleting it frees reserved space on three nodes.
 - **Ruilingen's old SQLite volume** `ruilingen-data`: planned to delete about 2027-01-03.
 - **Heartbeat from outside**: the `Watchdog` alert needs a healthchecks.io address, so that someone notices when everything is down.
-- **Renovate** has never opened a PR: check that its GitHub App is installed ([incident](incidents/2026-12-24-renovate-never-ran.md)).
+- **Renovate**: dashboard works since 2026-12-24; check that PRs come on Saturday 2026-12-26 ([incident](incidents/2026-12-24-renovate-never-ran.md)).
 
 ## Open projects
 - **HA control plane**: needs 3 etcd servers (2 is worse than 1); convert cp-01 from SQLite to embedded etcd first.

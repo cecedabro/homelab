@@ -26,7 +26,7 @@ alertmanager:
     size: 2Gi
   # Notifications go to the ntfy app (public ntfy.sh, built-in "alertmanager" template).
   # The topic works like a password, so the URLs live in the Secret alertmanager-ntfy
-  # (keys: url, url-critical; created by hand, not in git) and are read via url_file.
+  # (keys: url, url-critical; synced by ExternalSecret alertmanager-ntfy from OpenBao monitoring/ntfy, not in git) and are read via url_file.
   extraSecretMounts:
     - name: ntfy
       mountPath: /etc/alertmanager-secrets
@@ -225,6 +225,19 @@ extraScrapeConfigs: |
       - {source_labels: [__address__], target_label: __param_target}
       - {source_labels: [__param_target], target_label: instance}
       - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
+  # Scopeo answers 404 on / on purpose (invite-only): own module, job label rewritten to probe-public
+  - job_name: probe-public-scopeo
+    metrics_path: /probe
+    params: {module: [http_up_404]}
+    scrape_interval: 30s
+    static_configs:
+      - targets: [https://scopeo.cedricschippers.dev/]
+        labels: {kind: public}
+    relabel_configs:
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [__param_target], target_label: instance}
+      - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
+      - {target_label: job, replacement: probe-public}
   - job_name: probe-internal
     metrics_path: /probe
     params: {module: [http_up]}

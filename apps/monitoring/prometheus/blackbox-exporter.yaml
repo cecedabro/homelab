@@ -20,6 +20,16 @@ data:
           valid_status_codes: [200, 204, 301, 302, 303, 307, 308, 401, 403]
           preferred_ip_protocol: ip4
           ip_protocol_fallback: false
+      # same, for sites that answer 404 on / on purpose (Scopeo): 404 counts as up, 5xx and timeouts do not
+      http_up_404:
+        prober: http
+        timeout: 10s
+        http:
+          method: GET
+          follow_redirects: false
+          valid_status_codes: [200, 204, 301, 302, 303, 307, 308, 401, 403, 404]
+          preferred_ip_protocol: ip4
+          ip_protocol_fallback: false
       # DNS answers an A query for a well-known name
       dns_a:
         prober: dns

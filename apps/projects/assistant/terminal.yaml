@@ -53,7 +53,7 @@ spec:
                   - {key: kubernetes.io/hostname, operator: NotIn, values: [k3s-gpu-01, k3s-cp-01]}
       containers:
         - name: shell
-          image: ghcr.io/cecedabro/homelab-terminal@sha256:b45dd33389c447b5b350735ae714028b4e6186b39bdf08fcbd867ce89837773c # by hand, never by Flux: it has full rights
+          image: ghcr.io/cecedabro/homelab-terminal@sha256:412cc2da79af740f4a4a57f7173e6c48192f8f311f09dc0733aa1e21535117ea # by hand, never by Flux: it has full rights
           env:
             - {name: AGENT_URL, value: "http://agent.assistant.svc.cluster.local:8080"} # the assistant tab
             - {name: HANDS_URL, value: "http://hands.assistant.svc.cluster.local:8081"} # its cards

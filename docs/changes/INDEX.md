@@ -118,6 +118,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-24 | Renovate: updates for Ruilingen and for the torrent/VPN pod in separate groups that need a tick on the dash... | [changes-2026-12.md](changes-2026-12.md#2026-12-24-10) |
 | 2026-12-24 | Renovate switched on (Silent mode off, by the owner) | [changes-2026-12.md](changes-2026-12.md#2026-12-24-11) |
 | 2026-12-24 | Scopeo 0.9.0 -> 0.10.0 (2026-12-24, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-24-21) |
+| 2026-12-24 | Assistant and terminal | [changes-2026-12.md](changes-2026-12.md#2026-12-24-22) |
 
 ## [incident]
 

@@ -61,6 +61,7 @@ and `~/.local/bin/{ai,tailnet-nc}` are on the `home` volume, made by hand. The t
 
 See or remove devices: `terminal-passkey list`, `terminal-passkey remove <number>`. Lost phone: remove it there and in Tailscale.
 ## Known gotchas and incidents
+The clones in `~/repos` (homelab, local-ai-agent) do not update by themselves: `git pull` in the terminal. The AI and the files tab read them.
 The model needs about 3 minutes to load after a restart, and its first answer after that takes about a minute.
 The app's address `127.0.0.2` is there for a reason: [incident](../../../docs/incidents/2026-12-24-terminal-local-address.md).
 Tailscale logged out (key expired): `kubectl -n assistant logs terminal-0 -c tailscale | grep login.tailscale.com | tail -1` gives the link.

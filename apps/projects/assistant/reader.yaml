@@ -54,7 +54,7 @@ spec:
             - {labelSelector: {matchLabels: {app: terminal}}, topologyKey: kubernetes.io/hostname}
       containers:
         - name: reader
-          image: ghcr.io/cecedabro/homelab-reader@sha256:755465c00c5d44535dff624867e2330cb0d71e6c8febf43764c376ead69d9627 # by hand, never by Flux
+          image: ghcr.io/cecedabro/homelab-reader@sha256:8fa40eb83a51d43b36ab7377ee84b644a481b5d24a6040b7a941f8258121917d # by hand, never by Flux
           envFrom:
             - secretRef: {name: reader-arr, optional: true}
             - secretRef: {name: reader-qbittorrent, optional: true}

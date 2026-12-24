@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-24 | [Homelab terminal: the web app gets its own local address](2026-12-24-terminal-local-address.md) | assistant | Fixed |
 | 2026-12-24 | [Renovate never opened an update PR](2026-12-24-renovate-never-ran.md) | platform | Open |
 | 2026-12-24 | [Longhorn on cp-01 and gpu-01 would not come back after an upgrade](2026-12-24-longhorn-pods-on-tainted-nodes.md) | storage | Open |
 | 2026-12-24 | [Ruilingen: the hourly database dumps are not in the nightly backup](2026-12-24-ruilingen-dumps-not-in-nightly-backup.md) | storage | Mitigated |

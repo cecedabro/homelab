@@ -21,8 +21,10 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-24 | change [incident] | Loki: log volume deleted by scaling to 0, restored from the nightly backup | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-14) |
 | 2026-12-24 | change [node] | k3s 1.35.5 to 1.35.12 on all six nodes, one at a time, with Traefik 3.6 to 3.8 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-15) |
 | 2026-12-24 | change [monitoring] | Dewdrop probe moved to the 404-accepting module | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-16) |
+| 2026-12-24 | change [monitoring] | Alert `PrometheusDiskFilling` looks at a full day and only fires below 25% free, it was a false alarm | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-17) |
 | 2026-12-24 | incident | Homelab terminal: the web app gets its own local address | [incidents/2026-12-24-terminal-local-address.md](incidents/2026-12-24-terminal-local-address.md) |
 | 2026-12-24 | incident | Renovate never opened an update PR | [incidents/2026-12-24-renovate-never-ran.md](incidents/2026-12-24-renovate-never-ran.md) |
+| 2026-12-24 | incident | Alert "Prometheus volume is predicted to fill" while it is not filling | [incidents/2026-12-24-prometheus-disk-false-alarm.md](incidents/2026-12-24-prometheus-disk-false-alarm.md) |
 | 2026-12-24 | incident | Loki's log volume was deleted when Loki was scaled to 0 | [incidents/2026-12-24-loki-volume-deleted-on-scale-down.md](incidents/2026-12-24-loki-volume-deleted-on-scale-down.md) |
 | 2026-12-24 | incident | Longhorn on cp-01 and gpu-01 would not come back after an upgrade | [incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md](incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md) |
 | 2026-12-24 | incident | Ruilingen: the hourly database dumps are not in the nightly backup | [incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md](incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md) |

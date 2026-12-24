@@ -511,11 +511,15 @@ serverFiles:
             annotations:
               summary: "{{ $labels.instance }} rebooted in the last 15 minutes (power cut or crash if you did not do it)."
           - alert: PrometheusDiskFilling
-            expr: predict_linear(kubelet_volume_stats_available_bytes{namespace="monitoring",persistentvolumeclaim="prometheus-server"}[6h], 4 * 86400) < 0
+            # a full day, not 6h: block compaction makes the usage go up and down every few hours. `max by` joins the series when the pod
+            # changes node. Below 25% free only: retentionSize drops old data before that (docs/incidents/2026-12-24-prometheus-disk-false-alarm.md)
+            expr: |
+              predict_linear((max by (namespace, persistentvolumeclaim) (kubelet_volume_stats_available_bytes{namespace="monitoring",persistentvolumeclaim="prometheus-server"}))[1d:10m], 4 * 86400) < 0
+              and max by (namespace, persistentvolumeclaim) (kubelet_volume_stats_available_bytes{namespace="monitoring",persistentvolumeclaim="prometheus-server"} / kubelet_volume_stats_capacity_bytes) < 0.25
             for: 1h
             labels: {severity: warning}
             annotations:
-              summary: "Prometheus volume is predicted to fill within 4 days. Lower retention or grow the volume (apps/prometheus/values.yaml)."
+              summary: "Prometheus volume has under 25% free and is predicted to fill within 4 days. Lower retention or grow the volume (apps/monitoring/prometheus/values.yaml)."
           - alert: AlertmanagerNotifyFailing
             expr: rate(alertmanager_notifications_failed_total[10m]) > 0
             for: 10m

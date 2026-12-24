@@ -8,7 +8,8 @@
 
 | What | Where | Check |
 |---|---|---|
-| Longhorn volumes (daily 02:00, 7 kept) | NAS `longhorn-backups/` | Longhorn UI → Backup |
+| Longhorn volumes (daily 02:00, 7 kept; [what is left out](../architecture/storage.md)) | NAS `longhorn-backups/` | Longhorn UI → Backup |
+| Ruilingen database dumps (hourly, 72 + 14 daily kept) | volume `ruilingen-db-dumps`, only inside the cluster | [restore a dump](restore-a-postgres-dump.md) |
 | k3s datastore (daily 01:30, 14 kept, encrypted) | NAS `k3s-backups/` | `kubectl -n kube-system get jobs` |
 
 **Restore a Longhorn volume**: Longhorn UI → Backup → pick the backup → Restore (to a new

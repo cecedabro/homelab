@@ -1,6 +1,7 @@
 # Music stack plan (Lidarr + Navidrome + Soulseek)
 
-Status: PLAN ONLY (written 2026-12-21). Nothing in the cluster has changed. Owner: media session.
+Status (2026-12-24): **phase 1 (Lidarr, Navidrome) is live since 2026-12-21**, and Woodshed uses both. Phase 2 (Soulseek) is not started and waits
+for Cédric's decision. The text below is the plan as written on 2026-12-21. Owner: music-stack session.
 Each phase needs Cédric's OK before it starts, and a row in `docs/changes/changes-YYYY-MM.md` when it does.
 
 ## Goal

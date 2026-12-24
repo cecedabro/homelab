@@ -1,7 +1,7 @@
 # dewdrop
 
 ## Purpose and URL
-Chat front end for the local AI agent (`chat/` of the local-ai-agent repo). Exposure: see `app.yaml` (no ingress file in this folder).
+Chat front end for the local AI agent (`chat/` of the local-ai-agent repo). https://dewdrop.cedricschippers.dev, public through the Cloudflare tunnel (route made by hand).
 
 ## Owner area
 agents (local AI agent peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
@@ -16,16 +16,16 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomizat
 2 Gi Longhorn volume (default backup group).
 
 ## Secrets (OpenBao paths)
-Env from Secrets created by hand (see change log rows tagged dewdrop, not in git).
+None. Secret `dewdrop` (`GATEWAY_KEY`, `ADMIN_PASSWORD`) is made by hand, not in git.
 
 ## Network policy
-`networkpolicy.yaml` in this folder.
+`networkpolicy.yaml` in this folder. Its node list lacks worker-03 and worker-04 ([open-followups](../../../docs/open-followups.md)).
 
 ## How to restart
 `kubectl -n dewdrop delete pod -l app=dewdrop` (plain manifest managed by Flux; not `rollout restart`)
 
 ## Dependencies
-local-ai-agent devbox, searxng, agent-status.
+agent-status (the only way to the model on the PC), searxng (web search). The PC must be on for answers.
 
 ## Known gotchas and incidents
 Repo `cecedabro/local-ai-agent`. Passkey env `RP_ID`/`ORIGIN`. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).

@@ -1,29 +1,42 @@
-# Homelab terminal (assistant phase 1)
+# Homelab assistant: terminal and local AI
 
-Deployed 2026-12-23 with the owner's yes to full cluster rights. Plan: [docs/assistant-plan.md](../../../docs/assistant-plan.md).
+Terminal (phase 1) and the AI that looks but cannot change (phase 2), both live since 2026-12-23 with the owner's yes. Plan: [docs/assistant-plan.md](../../../docs/assistant-plan.md).
 
 ## Purpose and URL
 A shell with full rights in a web page, for the owner's phone. `https://homelab-terminal.<tailnet>.ts.net`, over Tailscale only,
-then a passkey. Code and security model: `assistant/terminal/README.md` in `cecedabro/local-ai-agent`.
+then a passkey. The AI is a tab in the same page. Code and security model: `assistant/terminal/README.md` in `cecedabro/local-ai-agent`.
+
+| Part | File | Rights |
+|---|---|---|
+| `terminal` (shell + Tailscale) | `terminal.yaml`, `rbac.yaml` | cluster-admin |
+| `reader` (look tools) | `reader.yaml`, `reader-rbac.yaml` | read status, and logs of chosen namespaces; no Secrets |
+| `agent` (the assistant) | `agent.yaml` | none: no keys, no cluster account |
+| `model` (Qwen3.5 9B, llama.cpp) | `model.yaml` | none |
+
+Why split: the AI reads logs and titles that others can write, so the part that thinks holds nothing worth stealing.
 ## Owner area
 Local AI assistant session. Full rights on the cluster: every change here needs the owner's yes.
 ## Deployment
-Plain manifests in this folder. The image is pinned by digest and changed by hand. `OnDelete`: a new version starts only when
-the pod is deleted.
+Plain manifests in this folder. Images are pinned by digest and changed by hand, never by Flux. The terminal is `OnDelete`: a new
+version starts only when the pod is deleted.
 ## Namespace and node pinning
-`assistant`. Not pinned; prefers not to run on `k3s-gpu-01` and `k3s-cp-01`.
+`assistant`. The terminal is not pinned (prefers not `k3s-gpu-01` and `k3s-cp-01`); the reader runs on the terminal's node, because it
+reads the same `repos` volume; the model is pinned to `k3s-gpu-01` and shares the card with Jellyfin.
 ## Storage and backup group
-Longhorn: `home` 10 Gi (settings and keys), `repos` 10 Gi (clones), `ts-state` 1 Gi. Not backed up on purpose: home holds
-keys, and work belongs on GitHub.
+Longhorn: `home` 10 Gi (settings and keys), `repos` 10 Gi (clones), `ts-state` 1 Gi, `agent` 1 Gi (chats),
+`model` 8 Gi (a download). Not backed up on purpose: home holds keys, and work belongs on GitHub.
 ## Secrets (OpenBao paths)
-None. Made by the owner inside the app: the Tailscale login (link in the `tailscale` container's log), passkeys
+Reader: `scopeo/keys` (Radarr, Sonarr) and `assistant/qbittorrent`. Terminal: none. Made by the owner inside the app: the Tailscale login (link in the `tailscale` container's log), passkeys
 (`terminal-passkey add`), the GitHub login (`gh auth login`), and an SSH key whose public half goes on the nodes.
 ## Network policy
-Nothing may connect to the pod. Outgoing is open.
+Terminal: nothing in the cluster may connect to it, outgoing is open. Reader, agent and model: `ai-networkpolicy.yaml`, only what each
+needs; `apps/platform/network-policies/assistant-reader.yaml` lets the reader into Radarr, Sonarr, qBittorrent and Prometheus.
 ## How to restart
 `kubectl -n assistant delete pod terminal-0`. Ends what is running in the shell; files stay.
+The others: `kubectl -n assistant delete pod -l app=reader` (or `agent`, `model`). Free the GPU quickly: `replicas: 0` in `model.yaml`.
 ## Dependencies
-Longhorn, Tailscale, internet. Not OpenBao, Traefik, the GPU node or any AI model.
+Terminal: Longhorn, Tailscale, internet; not OpenBao, Traefik, the GPU node or the model, so it still works when those do not.
+AI: the GPU node, and the apps it looks at.
 ## The nodes
 `ssh k3s-cp-01` and so on (user `cedric`; names in `~/.ssh/config` on the `home` volume). Not yet on `k3s-worker-04`: it refuses the
 Mac's key too, so its key has to be added with the password (`ssh-copy-id k3s-worker-04`).
@@ -45,4 +58,4 @@ Tailscale logged out (key expired): `kubectl -n assistant logs terminal-0 -c tai
 Lost every passkey: make a new code from the Mac, see above. Cluster down:
 use an SSH app straight to a node.
 ## How to verify it works
-Pod 2/2 ready; the page opens with Tailscale on and does not without; `kubectl get nodes` works in it.
+`terminal-0` 2/2 and the other three 1/1 ready; the page opens with Tailscale on and does not without; `kubectl get nodes` works in it.

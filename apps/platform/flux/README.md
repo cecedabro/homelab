@@ -1,7 +1,7 @@
 # flux
 
 ## Purpose and URL
-HelmRepositories, HelmReleases and Flux image automation (ImageRepository/ImagePolicy/ImageUpdateAutomation) for apps built in their own repos.
+HelmRepositories, HelmReleases and Flux image automation (ImageRepository/ImagePolicy/ImageUpdateAutomation) for apps built in their own repos: which app follows what is in [gitops.md](../../../docs/architecture/gitops.md).
 
 ## Owner area
 main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).

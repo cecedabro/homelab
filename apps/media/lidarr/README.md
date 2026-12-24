@@ -2,7 +2,7 @@
 
 Part of the music stack, see `docs/music-stack-plan.md`. Lidarr keeps the wanted list, asks Prowlarr's indexers,
 sends torrents to qBittorrent (category `music-lidarr`) and imports finished albums into `/media/music`
-(hardlink, same NFS filesystem as `/media/downloads`). Navidrome plays that folder.
+(hardlink, same NFS filesystem as `/media/downloads`). Navidrome plays that folder. Woodshed also adds music here (`apps/platform/network-policies/navidrome.yaml`).
 
 - Address: **https://lidarr.home.cedricschippers.dev** (home network or Tailscale). Plain manifests in `deployment.yaml`.
 - Config: 2 Gi Longhorn volume `lidarr-config` (nightly backup). Runs as UID 1000, mounts the NAS at `/media`.

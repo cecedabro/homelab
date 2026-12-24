@@ -13,7 +13,7 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `deploymen
 `media`.
 
 ## Storage and backup group
-1 Gi config volume `qBittorrent-config`; NAS `/media` for downloads (hardlink imports).
+1 Gi config volume `qbittorrent-config`; NAS `/media` for downloads (hardlink imports).
 
 ## Secrets (OpenBao paths)
 OpenBao `media/gluetun-mullvad` (WireGuard key and address).

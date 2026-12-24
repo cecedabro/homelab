@@ -1,7 +1,7 @@
 # cloudflare
 
 ## Purpose and URL
-cloudflared tunnel connectors: the only way in from the internet (jellyfin, portfolio, ruilingen).
+cloudflared tunnel connectors: the only way in from the internet (all public names: [network.md](../../../docs/architecture/network.md)). It dials out, so no port is open at home.
 
 ## Owner area
 main infrastructure (owner approval for any change). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).

@@ -10,10 +10,10 @@ docs linked below; load only the one you need.
 
 | Node | IP | Role |
 |---|---|---|
-| k3s-cp-01 | .10 | control plane (SQLite datastore), NFS server `/mnt/media-storage` |
+| k3s-cp-01 | .10 | control plane (SQLite datastore), NFS server `/mnt/media-storage`, Longhorn, control-plane taint |
 | k3s-worker-01 / 02 | .11 / .12 | workloads, Longhorn (HP EliteDesk 800 G2) |
-| k3s-gpu-01 | .13 | Jellyfin transcoding, taint `dedicated=gpu`, Longhorn |
-| k3s-worker-03 / 04 | .14 / .22 | workloads (mini PCs, joined 2026-12-20) |
+| k3s-gpu-01 | .13 | Jellyfin, the assistant's model, taint `dedicated=gpu`, Longhorn |
+| k3s-worker-03 / 04 | .14 / .22 | workloads, Longhorn (mini PCs, joined 2026-12-20) |
 
 ## Where things are
 | Need | File |
@@ -24,16 +24,17 @@ docs linked below; load only the one you need.
 | Task runbooks (unseal, restart, add app/node, restore) | [docs/operations.md](docs/operations.md) |
 | Past bugs and fixes | [docs/incidents/README.md](docs/incidents/README.md) |
 | History of cluster changes with undo steps | `docs/changes/` (index: `docs/changes/INDEX.md`, by date: `docs/TIMELINE.md`) |
-| One app | `apps/<group>/<name>/README.md` (groups: platform, media, monitoring, projects; map of old paths: `docs/path-map.md`) (template `apps/README-TEMPLATE.md`) |
+| One app | `apps/<group>/<name>/README.md` (groups: platform, media, monitoring, projects, ruilingen; map of old paths: `docs/path-map.md`) (template `apps/README-TEMPLATE.md`) |
 | Runbooks, decisions, open follow-ups | `docs/runbooks/`, `docs/decisions/`, `docs/open-followups.md` |
 | Monthly docs check | `docs/runbooks/docs-health.md` |
 
 ## Areas and owners
 Sessions share one checkout. Stay in your area; ask the main infrastructure chat for anything shared.
 Main infrastructure chat (cluster, Flux, storage, network, secrets, docs structure); media-stack (`apps/media/` Jellyfin,
-Sonarr, Radarr, Prowlarr, Readarr, Bazarr, Seerr, qBittorrent); music-stack (Lidarr, Navidrome); monitoring
-(Prometheus, Grafana, Alertmanager, Homepage alerts, `docs/monitoring-plan.md`); hardware (nodes, disks, NAS);
+Sonarr, Radarr, Prowlarr, Readarr, Bazarr, Seerr, qBittorrent, and Scopeo in `apps/projects/scopeo`); music-stack (Lidarr, Navidrome); monitoring
+(Prometheus, Grafana, Alertmanager, Loki, Homepage alerts, `docs/monitoring-plan.md`); hardware (nodes, disks, NAS);
 Ruilingen peer (own repo `cecedabro/ruilingen-portaal`, `apps/ruilingen/`; owner approval needed, see rules);
+homelab-assistant (`apps/projects/assistant`: the terminal has full cluster rights, so owner approval for every change);
 weatherstation and local AI agent peers (own repos; `apps/projects/weatherstation`, `apps/projects/ai-agent`, `apps/projects/dewdrop`,
 `apps/projects/woodshed`, `apps/projects/scrum-agent`, `apps/projects/searxng`).
 

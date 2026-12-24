@@ -28,7 +28,7 @@ Pod restart means unseal again: [runbook](../../../docs/runbooks/after-power-cut
 Longhorn.
 
 ## Known gotchas and incidents
-Excluded from the descheduler. Alert `OpenBaoSealed`. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
+Excluded from the descheduler, because a restart means unsealing by hand. Alert `OpenBaoSealed`. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 Homepage dot green; `bao status` shows Sealed false.

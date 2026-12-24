@@ -2,7 +2,7 @@
 
 ## Purpose and URL
 Invite-only request portal for family on top of Seerr, with download progress: https://scopeo.cedricschippers.dev
-(public through the Cloudflare tunnel, no Access policy; without a device cookie everyone sees a blank page).
+(public through the Cloudflare tunnel, no Access policy; without a device cookie everyone sees a "this page is private" page).
 Code: repo `cecedabro/scopeo`.
 
 ## Owner area
@@ -25,8 +25,8 @@ Postgres 1 Gi on Longhorn (users, invites, devices, audit log). Losing it only m
 deleting titles. Optional: without it those buttons are hidden. After a change: restart the pod.
 
 ## Network policy
-In from cloudflared and node probes only; out to DNS, its database, Seerr, Radarr and Sonarr only (`networkpolicy.yaml`,
-plus `apps/platform/network-policies/scopeo-seerr.yaml` in `media`).
+In from cloudflared and node probes only; out to DNS, its database, Seerr, Radarr and Sonarr only (`networkpolicy.yaml`, whose node list lacks
+worker-03/04, plus `apps/platform/network-policies/scopeo-seerr.yaml` in `media`).
 
 ## How to restart
 `kubectl -n scopeo delete pod -l app.kubernetes.io/name=scopeo`
@@ -40,5 +40,5 @@ Rate limits trust `CF-Connecting-IP`, so only cloudflared may reach the pod. Adm
 (also `invite-list`, `device-list`, `device-revoke`, `user-disable`, `stats`, `audit`).
 
 ## How to verify it works
-Pod ready; the public address shows a blank page; an invite link leads to the sign-in page; after sign-in
+Pod ready; the public address shows the "private" page (HTTP 404 is normal); an invite link leads to the sign-in page; after sign-in
 Discover shows posters.

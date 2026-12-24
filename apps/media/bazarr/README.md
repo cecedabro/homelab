@@ -1,6 +1,6 @@
 # Bazarr
 
-Downloads subtitles (English) for every movie and episode that Radarr/Sonarr manage and saves them as
+Downloads subtitles (English, plus Dutch for films) for every movie and episode that Radarr/Sonarr manage and saves them as
 `.srt` next to the video file, so Jellyfin finds them. New items get subtitles automatically; the existing
 library is filled in over a few days (free subtitle-site download limits).
 
@@ -35,7 +35,7 @@ kubectl -n media exec deploy/sonarr -- sh -c "sed -n 's:.*<ApiKey>\(.*\)</ApiKey
 
 ## Operations
 - Health: `kubectl -n media get pods -l app=bazarr`.
-- Restart: `kubectl -n media rollout restart deploy/bazarr`.
+- Restart: `kubectl -n media delete pod -l app=bazarr` (plain manifest under Flux; not `rollout restart`).
 - Updates: Renovate proposes image bumps (the tag and digest are pinned in `deployment.yaml`).
 - Undo: remove `bazarr/deployment.yaml` from `apps/kustomization.yaml`, the ingress host and the Homepage tile;
   `kubectl -n media delete deploy,svc bazarr` and `kubectl -n media delete pvc bazarr-config` if the data

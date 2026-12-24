@@ -1,28 +1,36 @@
 # prometheus
 
 ## Purpose and URL
-Metrics and alert rules, Alertmanager to ntfy; GPU exporter DaemonSet on k3s-gpu-01.
+Everything that collects: Prometheus (metrics, 39 alert rules), Alertmanager (to ntfy), Loki and Alloy (logs), and the exporters.
+https://prometheus.home.cedricschippers.dev and https://alertmanager.home.cedricschippers.dev (basic auth). Which alert covers what:
+[maintenance-and-monitoring.md](../../../docs/architecture/maintenance-and-monitoring.md).
 
 ## Owner area
 monitoring. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret-ntfy.yaml`, `gpu-exporter.yaml`.
+Three Helm releases via Flux (`apps/platform/flux/helmreleases.yaml`): `prometheus` (`values.yaml`), `loki` (`loki-values.yaml`), `alloy`
+(`alloy-values.yaml`, rights in `alloy-rbac.yaml`). Plain manifests listed in `apps/kustomization.yaml`: `blackbox-exporter.yaml` (sites, DNS,
+internet), `exportarr.yaml` (arr apps), `gpu-exporter.yaml`, `jellyfin-exporter.yaml`, `smart-exporter.yaml` (disks), `externalsecret-ntfy.yaml`.
 
 ## Namespace and node pinning
-`monitoring`; GPU exporter pinned to `k3s-gpu-01`.
+`monitoring`. GPU exporter on `k3s-gpu-01`; Loki on worker-03 or 04 (keeps it off worker-02); Alloy, node-exporter and smart-exporter
+on every node. smart-exporter is privileged, because it reads the disks directly (owner approved).
 
 ## Storage and backup group
-Prometheus volume in group `metrics` (trimmed, not backed up); Alertmanager on `local-path`.
+Prometheus 10 Gi (drops the oldest data at 8 GB) and Loki 10 Gi (14 days) on Longhorn; Alertmanager 2 Gi on `local-path` (no backup).
+Loki and Prometheus are both in the nightly backup. For Prometheus that was not the plan: its volume is in group `metrics` *and* `default`
+([open-followups](../../../docs/open-followups.md)).
 
 ## Secrets (OpenBao paths)
-OpenBao `monitoring/ntfy` -> `alertmanager-ntfy`.
+`monitoring/ntfy` -> `alertmanager-ntfy`; `monitoring/exportarr` -> `exportarr-keys`.
 
 ## Network policy
 `apps/platform/network-policies/monitoring.yaml`.
 
 ## How to restart
-`kubectl -n monitoring rollout restart deploy/prometheus-server` (Helm release managed by Flux)
+Helm: `kubectl -n monitoring rollout restart deploy/prometheus-server`. Loki: `kubectl -n monitoring delete pod loki-0`. The plain exporters:
+delete the pod.
 
 ## Dependencies
 node-exporter, kube-state-metrics, Longhorn metrics.

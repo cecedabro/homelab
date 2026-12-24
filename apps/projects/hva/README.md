@@ -13,7 +13,7 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Only `exte
 `hva` (and `portfolio`).
 
 ## Storage and backup group
-Portfolio Postgres lives in the portfolio repo's deployment.
+Postgres 15 (`hva/portfolio-db`), deployed from the portfolio repo, not by Flux.
 
 ## Secrets (OpenBao paths)
 OpenBao `hva/portfolio-db-secret`.
@@ -31,4 +31,4 @@ Cloudflare tunnel for the public site.
 Public site: changes to exposure need the owner's yes. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
-https://cedricschippers.dev answers.
+https://cedricschippers.dev and https://hva-portfolio.cedricschippers.dev answer.

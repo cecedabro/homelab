@@ -1,6 +1,6 @@
 # Scopeo: invite-only request portal (plan)
 
-Status: PLAN ONLY (written 2026-12-21 by the media session). **Repo created 2026-12-21: https://github.com/cecedabro/scopeo (public); its `docs/plan.md` is now the working copy, this file is the snapshot at creation.** Nothing is built or deployed.
+Status (2026-12-24): **live since 2026-12-22** at https://scopeo.cedricschippers.dev; how it runs now: `apps/projects/scopeo/README.md`. Below is the plan as written on 2026-12-21 by the media session. **Repo created 2026-12-21: https://github.com/cecedabro/scopeo (public); its `docs/plan.md` is now the working copy, this file is the snapshot at creation.**
 Name: Scopeo (Greek *skopeo*, "to look"; not the container tool `skopeo`, mind the spelling when searching).
 Owner: Cédric. A fresh session should be able to build v1 from this file alone. Read "Rules for the builder" first.
 

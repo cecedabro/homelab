@@ -1,6 +1,6 @@
 # Monitoring plan: a complete picture of the cluster
 
-Status (2026-12-21): **Phase 1 done**, phases 2 to 7 approved by the owner and run one by one with a check after each. Alerts share the existing ntfy topic; a failed public-site probe is critical (phone buzz); logging wanted (keep it off worker-02); no SNMP/UPS/smart plug known. Every step is a cluster change: log it in
+Status (2026-12-24): **phases 1 to 7 are built**; open are the outside heartbeat (dead-man switch) and the smaller points named per phase. What runs now: [architecture/maintenance-and-monitoring.md](architecture/maintenance-and-monitoring.md). Agreed at the start: Alerts share the existing ntfy topic; a failed public-site probe is critical (phone buzz); logging wanted (keep it off worker-02); no SNMP/UPS/smart plug known. Every step is a cluster change: log it in
 `docs/changes/changes-2026-12.md` with undo steps when done. Hand-made secrets are not in git; say so in the log.
 
 ## Goal

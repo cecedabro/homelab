@@ -25,7 +25,7 @@ OpenBao `nextcloud/nextcloud-admin`.
 `kubectl -n nextcloud rollout restart deploy/nextcloud` (Helm release managed by Flux)
 
 ## Dependencies
-NAS, Postgres/SQLite per values.
+NAS. The database is SQLite, on the config volume.
 
 ## Known gotchas and incidents
 Admin password changes also need a reset inside the app (commands in `externalsecret.yaml`). Trusts the pod network as proxy. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).

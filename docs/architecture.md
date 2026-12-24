@@ -12,26 +12,36 @@ undo them) see [changes/](changes/README.md).
         ┌──────────────┴───────────────┐
         │ Cloudflare                   │   public:  jellyfin.cedricschippers.dev
         │  - Tunnel (k3s-homelab)      │            cedricschippers.dev
-        │  - DNS for cedricschippers.dev│           hva-portfolio.cedricschippers.dev
+        │  - DNS                       │            hva-portfolio, scopeo, dewdrop, scrum
+        │                              │            ruilingen.app, test.ruilingen.app
         └──────────────┬───────────────┘   (outbound tunnel, no open ports at home)
                        │ cloudflared x2 (namespace cloudflare)
  Home LAN 192.168.50.0/24 ── ASUS RT-AX82U ── 8-port gigabit switch
    │
-   ├─ k3s-cp-01      .10  Dell Latitude 3420   control plane + SQLite datastore + NFS server
+   ├─ k3s-cp-01      .10  Dell Latitude 3420   control plane + SQLite datastore + NFS server + Longhorn
    │                       └─ USB 4-bay drive caddy, ext4, /mnt/media-storage (3.6 TB)
    ├─ k3s-worker-01  .11  HP EliteDesk 800 G2  general workloads + Longhorn
    ├─ k3s-worker-02  .12  HP EliteDesk 800 G2  general workloads + Longhorn
-   ├─ k3s-gpu-01     .13  HP Z400 + GTX 1070   Jellyfin (taint dedicated=gpu) + Longhorn
-   ├─ k3s-worker-03  .14  mini PC              general workloads (joined 2026-12-20)
-   └─ k3s-worker-04  .22  mini PC              general workloads (joined 2026-12-20)
+   ├─ k3s-gpu-01     .13  HP Z400 + GTX 1070   Jellyfin, assistant model (taint dedicated=gpu) + Longhorn
+   ├─ k3s-worker-03  .14  mini PC              general workloads + Longhorn (joined 2026-12-20)
+   └─ k3s-worker-04  .22  mini PC              general workloads + Longhorn (joined 2026-12-20)
 
  Internal names:  https://<app>.home.cedricschippers.dev  ──►  Traefik 192.168.50.100
- Remote (you):    Tailscale on the nodes (subnet routing)
+ Remote (you):    Tailscale on the nodes (subnet routing); homelab terminal (its own Tailscale device)
  Minecraft:       phone ─► mom's Fritz!Box ─► Pi 2 relay ─(Tailscale)─► NodePort  (see apps/projects/minecraft)
 ```
 
 All nodes run Ubuntu 24.04 and k3s v1.35. `k3s-gpu-01` is tainted `dedicated=gpu`: only pods that tolerate it
-(Jellyfin, the GPU exporter) schedule there. The old `k3s-uwv-01/02` nodes no longer exist.
+(Jellyfin, the assistant's model, the GPU exporter) schedule there. `k3s-cp-01` has the control-plane taint. The old `k3s-uwv-01/02` nodes no longer exist.
+
+## Why it is built this way
+- **Git decides** (Flux): every change is visible, can be undone, and most of a rebuild comes from this repo.
+- **Nothing at home is open to the internet**: the tunnel dials out, and everything private needs the LAN or Tailscale.
+- **Data survives a broken node** (three copies), **a mistake** (nightly backups) **and a lost house** (B2). Media files are the exception.
+- **Secrets stay out of git**, because the repo is public.
+- **One namespace per app, closed by default**, so one app's problem stays there.
+
+The choices with their downsides: [decisions/](decisions/README.md).
 
 ## Layers (one file each)
 | Layer | File |

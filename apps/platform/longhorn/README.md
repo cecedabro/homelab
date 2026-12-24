@@ -13,7 +13,7 @@ Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, 
 `longhorn-system`.
 
 ## Storage and backup group
-3 replicas, backups to `nfs://192.168.50.10:/mnt/media-storage/longhorn-backups`.
+3 replicas over six nodes, backups to `nfs://192.168.50.10:/mnt/media-storage/longhorn-backups`. What is left out: [storage.md](../../../docs/architecture/storage.md).
 
 ## Secrets (OpenBao paths)
 Basic-auth login for the UI via OpenBao `monitoring/dashboard-login`.
@@ -28,7 +28,7 @@ Do not restart Longhorn components without the owner.
 open-iscsi on nodes, NAS.
 
 ## Known gotchas and incidents
-Deleting volumes or backups needs the owner's yes. Repeated pod deletes disturb attach/detach. multipath must blacklist `sd*` on every node. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
+**Do not upgrade the chart yet**: Longhorn's pods on cp-01 and gpu-01 would not come back ([incident](../../../docs/incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)). Volumes that are detached at 02:00 are not backed up ([incident](../../../docs/incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)). Deleting volumes or backups needs the owner's yes. Repeated pod deletes disturb attach/detach. multipath must blacklist `sd*` on every node. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 Longhorn UI: volumes healthy, last backup recent.

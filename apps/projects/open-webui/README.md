@@ -6,7 +6,7 @@ itself runs on the cluster and keeps working (history, settings) when the PC is 
 
 - Chart `open-webui/open-webui` 17.0.0, deployed by Flux (`apps/platform/flux/helmreleases.yaml`), values in
   `values.yaml`. It is a **StatefulSet**: the pod is `open-webui-0`.
-- Pinned to `k3s-worker-01`, the only node with Tailscale (it carries the traffic to the PC).
+- Pinned to `k3s-worker-01`, which has Tailscale and carries the traffic to the PC (`k3s-cp-01` has it too, but takes no ordinary apps).
 - Bundled Ollama, Pipelines and Redis are switched off. Data (SQLite DB, uploads) is on a 5 Gi
   Longhorn volume, included in the nightly backup.
 - Address: **https://chat.home.cedricschippers.dev** (Traefik + the wildcard certificate, like the

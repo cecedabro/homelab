@@ -1,6 +1,6 @@
 # Homelab assistant plan: a terminal and a local AI on your phone
 
-Status: **phase 1 (terminal) is live and in use; phase 2 (the assistant that looks) is built and waits for the owner's yes.** Version 4, 2026-12-23. Phase 0 (model test) is done:
+Status: **phase 1 (terminal) and phase 2 (the assistant that looks) are live since 2026-12-23.** Version 4, 2026-12-23. Phase 0 (model test) is done:
 [assistant-phase0/README.md](assistant-phase0/README.md). Version 3 (five approval layers, Dewdrop copy) is in the git history.
 
 ## 1. Goal
@@ -193,7 +193,7 @@ Phase 1 so far: code in `cecedabro/local-ai-agent` (`assistant/terminal/`), mani
 deployed 2026-12-23. Tailscale login and passkey done. Its SSH key is on the nodes except `k3s-worker-04`. Still open: GitHub login.
 
 Phase 2: `model.yaml`, `reader*.yaml`, `agent.yaml`, `ai-networkpolicy.yaml` in the same folder and
-`apps/platform/network-policies/assistant-reader.yaml`, not applied. Needs the owner's yes: a read-only cluster account (no Secrets), the
+`apps/platform/network-policies/assistant-reader.yaml`, live since 2026-12-23 with the owner's yes to: a read-only cluster account (no Secrets), the
 model pinned to the GPU node, access to Radarr, Sonarr, qBittorrent and Prometheus, their keys from OpenBao.
 
 An approved card counts as the owner's yes from the must-ask list in `AGENTS.md`, for that one action only. That sentence is

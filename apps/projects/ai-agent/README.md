@@ -8,6 +8,8 @@ again afterwards. PC scripts, the devbox image and the loop harness live in
 | Object | What |
 |---|---|
 | namespace `ai-agent` (Pod Security *restricted*) | StatefulSet `devbox` (1 pod, 30 Gi Longhorn home, not in the nightly backup), ConfigMap `devbox-config`, ExternalSecret `devbox`, NetworkPolicy `devbox` |
+| same namespace: agent-status | `status.yaml`: status page, job queue and the only door to the model on the PC (https://agent-status.home.cedricschippers.dev). 1 Gi volume; Secret `agent-status` is made by hand. Its NetworkPolicy lacks worker-03/04 |
+| same namespace: devbox-rollout | `devbox-rollout.yaml`: every 5 minutes, starts a new devbox image only when the agent is idle |
 | namespace `ai-waker` (Pod Security *privileged*) | Deployment `waker` (hostNetwork on k3s-worker-01, listens on 192.168.50.11:9009 only), ExternalSecret `waker` |
 
 Why the waker has its own namespace: magic packets are LAN broadcasts and pod networks don't carry
@@ -56,9 +58,9 @@ curl -s -H "Authorization: Bearer $LLAMA_API_KEY" "$LLAMA_BASE_URL/models"
 ```
 
 ## Operations
-- **New devbox image:** CI builds one per push to main in local-ai-agent (tag = commit sha, only after
-  lint + self-test pass). Bump the tag in `devbox.yaml` by hand, never while a loop is running: the
-  pod restarts and the tmux session is gone (the loop resumes from `PLAN.md`, but the run stops).
+- **New devbox image:** Flux writes each new release (`X.Y.Z`) into `devbox.yaml`; `devbox-rollout` restarts the pod only
+  when the agent is idle. Do not delete the pod while a loop is running: the tmux session is gone (the loop
+  resumes from `PLAN.md`, but the run stops).
 - **waker.py changed:** `kubectl -n ai-waker rollout restart deploy/waker` (ConfigMap has no hash suffix).
 - **Home volume:** not backed up on purpose (work is in git). To include it, remove the two
   `recurring-job` labels from the Longhorn volume.

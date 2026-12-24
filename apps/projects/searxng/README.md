@@ -1,7 +1,7 @@
 # searxng
 
 ## Purpose and URL
-Meta search engine used by dewdrop.
+Private search engine, so that Dewdrop can search the web. Cluster-internal: no URL.
 
 ## Owner area
 agents (peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
@@ -16,16 +16,16 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomizat
 None.
 
 ## Secrets (OpenBao paths)
-None.
+None. Secret `searxng` (`SEARXNG_SECRET`) is made by hand, not in git.
 
 ## Network policy
-Own node list, not updated for worker-03/04 yet.
+In `searxng.yaml`: only Dewdrop may connect; out only to DNS and public web addresses. The node list lacks worker-03/04 ([open-followups](../../../docs/open-followups.md)).
 
 ## How to restart
 `kubectl -n searxng delete pod -l app=searxng` (plain manifest managed by Flux; not `rollout restart`)
 
 ## Dependencies
-dewdrop.
+Internet. Used by dewdrop.
 
 ## Known gotchas and incidents
 Image pinned by tag. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).

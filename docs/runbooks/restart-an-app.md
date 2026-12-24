@@ -10,10 +10,10 @@
 kubectl -n media rollout restart deploy/jellyfin
 kubectl -n media rollout status deploy/jellyfin
 ```
-For **cloudflared, FlareSolverr and qBittorrent** (plain manifests applied by Flux) use
-`kubectl -n <ns> delete pod -l app=<name>` instead: Flux strips the `rollout restart`
-annotation on its next sync, which would restart the pod a second time. (cloudflared has 2
-replicas: delete one pod, wait until it's back, then the other.)
+For **plain manifests applied by Flux** (cloudflared, FlareSolverr, qBittorrent, Bazarr, Lidarr, Navidrome, and the own projects) use
+`kubectl -n <ns> delete pod -l app=<name>` instead (Scopeo, weatherstation and Woodshed: `-l app.kubernetes.io/name=<name>`): Flux strips the `rollout restart`
+annotation on its next sync, which would restart the pod a second time. (cloudflared and
+Ruilingen have 2 replicas: delete one pod, wait until it's back, then the other. Ruilingen needs the owner's yes.)
 
 Every app with a Longhorn volume uses the `Recreate` strategy, so the old pod releases the
 volume before the new one starts. **Don't** `kubectl delete pod` repeatedly: it restarts the

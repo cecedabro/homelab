@@ -1,5 +1,8 @@
 # Move / full shutdown runbook (2026-12-11)
 
+**Snapshot, not a current runbook**: there were four nodes then, now six. After a power cut use
+[runbooks/after-power-cut.md](../runbooks/after-power-cut.md).
+
 State saved before shutting the cluster down for a physical move.
 
 - `replicas-before-move-2026-12-11.txt`: namespace, kind, name, replicas of every Deployment and StatefulSet.

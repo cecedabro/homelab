@@ -7,7 +7,7 @@ PV/PVC `nfs-media` mounting the NAS `192.168.50.10:/mnt/media-storage` into `med
 main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
-Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `pv-pvc.yaml` is applied once by hand (immutable fields).
+`pv-pvc.yaml` is applied once by hand (immutable fields).
 
 ## Namespace and node pinning
 `media`.

@@ -4,12 +4,32 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
 
 ## Cluster: k3s
 
-- Single server (`k3s-cp-01`) with the embedded **SQLite** datastore (not etcd). Workers keep
-  running their pods if the server is down, but nothing can be changed or rescheduled.
-- k3s' built-in **ServiceLB is disabled** (`/etc/rancher/k3s/config.yaml` on cp-01:
-  `disable: [servicelb]`), MetalLB hands out LoadBalancer IPs instead.
-- k3s' built-in **NetworkPolicy controller** enforces the policies in `apps/platform/network-policies`.
+- Six nodes, k3s v1.35.5, Ubuntu 24.04. One server (`k3s-cp-01`) with the embedded **SQLite** datastore (not etcd).
+  Workers keep running their pods if the server is down, but nothing can be changed or rescheduled.
+- k3s' built-in **ServiceLB is disabled** (`/etc/rancher/k3s/config.yaml` on cp-01: `disable: [servicelb]`), MetalLB
+  hands out LoadBalancer IPs instead ([why](../decisions/0003-metallb-instead-of-servicelb.md)).
+- k3s' built-in **NetworkPolicy controller** enforces the policies in `apps/platform/network-policies` and in the app folders.
 - The datastore is backed up nightly, encrypted, to the NAS (`apps/platform/k3s-backup`).
+
+## What runs where, and why
+
+| Node | Pod network | Taint | Runs |
+|---|---|---|---|
+| `k3s-cp-01` | 10.42.0.0/24 | `node-role.kubernetes.io/control-plane:NoSchedule` | control plane, NFS server, the two backup jobs (they read the NAS disks directly), Longhorn replicas |
+| `k3s-worker-01` | 10.42.1.0/24 | none | general; pinned here: Minecraft, Open WebUI and the waker (all by manifest), Alertmanager and Portainer (their `local-path` disk is here) |
+| `k3s-worker-02` | 10.42.2.0/24 | none | general |
+| `k3s-worker-03` | 10.42.3.0/24 | none | general; Loki may run here or on worker-04 |
+| `k3s-worker-04` | 10.42.6.0/24 | none | general; Loki may run here or on worker-03 |
+| `k3s-gpu-01` | 10.42.4.0/24 | `dedicated=gpu:NoSchedule` | Jellyfin, the assistant's model, the GPU exporter, Longhorn replicas |
+
+- **The taints** keep ordinary apps away from the control plane and the GPU node. Only pods that tolerate them land there.
+- **Longhorn on the tainted nodes is a leftover**: its pods there were running before the taints and would not come back after an
+  upgrade. Do not upgrade Longhorn before this is fixed ([incident](../incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)).
+- **One GPU, shared**: Jellyfin requests the only `nvidia.com/gpu`. The assistant's model and the GPU exporter use the
+  `nvidia` runtime class *without* requesting it, so all three share the card. A test showed that a 4K transcode stays
+  faster than playback next to the model ([results](../assistant-phase0/README.md)).
+- **Open WebUI** needs Tailscale on its node to reach the PC, which is why it is pinned.
+- **Loki** is pinned to the two newest workers to keep its load off worker-02.
 
 ## HA control plane (plan, not done)
 
@@ -17,17 +37,17 @@ An extra weak node can serve as a control plane, but **2 control planes is worse
 HA needs embedded **etcd** with quorum, which requires an odd number of servers (3 tolerates
 losing 1; 2 tolerates losing 0 and doubles the ways it can break). Path:
 1. Convert cp-01 from SQLite to embedded etcd (`--cluster-init`, one restart of k3s).
-2. Join the spare node and one more machine as servers (3 total). The spare node can stay
-   tainted `NoSchedule` so it only runs the control plane.
+2. Join two more machines as servers (3 total). They can stay tainted `NoSchedule` so they only run the control plane.
 3. Switch the datastore backups to `k3s etcd-snapshot` with `--etcd-snapshot-dir` on the NAS.
 4. Put a fixed address in front of the API (kube-vip or a DNS name) so kubeconfigs don't
    point at a single node.
 
 ## Known weak spots and the plan for them
-1. **k3s-cp-01 is a single point of failure** for the control plane and the datastore. The NAS
-   data survives a dead laptop (separate drive caddy), but backups on the NAS don't survive a
-   dead NAS. Plan: off-site copy to Backblaze B2, and HA control plane (see below).
-2. **The NAS has no redundancy** (LVM linear over 4 drives; data sits mostly on the first one). Backups are off-site in B2; media is not. Converting to RAID 5/10 is a planned project.
-4. **Minecraft is not under Flux**, and `prune` is still off.
-
-
+1. **k3s-cp-01 is a single point of failure** for the control plane, the datastore and the NAS. The NAS data survives a
+   dead laptop (separate drive caddy), and the backups are also off-site in B2. Plan: the HA control plane above.
+2. **The NAS has no redundancy** (LVM linear over 4 drives; data sits mostly on the first one). Backups are off-site in
+   B2; media is not. Replacing it is an open project ([open-followups.md](../open-followups.md)).
+3. **Two Minecraft servers are not under Flux**, and Flux `prune` is still off
+   ([why](../decisions/0004-flux-prune-false.md)).
+4. **Longhorn replicas are uneven**: most sit on the four older nodes, because automatic rebalancing is off and existing
+   volumes do not move by themselves. Losing worker-03 or 04 costs little; the older nodes carry the space.

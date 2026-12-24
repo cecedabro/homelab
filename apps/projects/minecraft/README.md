@@ -1,13 +1,13 @@
 # minecraft
 
 ## Purpose and URL
-Two Bedrock servers (survival .104, creative .113) plus a second survival world, weekly restart. Internet access through a Raspberry Pi relay, see `minecraft-bedrock-relay.md`.
+Three Bedrock servers: survival (192.168.50.104), creative (.113) and survival 2 (.115). Weekly restart, Monday 06:00 UTC. Internet access through a Raspberry Pi relay, see `minecraft-bedrock-relay.md`.
 
 ## Owner area
 main infrastructure (hobby app). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
-Two Helm releases installed by hand (`values.yaml`, `values-creative.yaml`), not under Flux; plain manifests `service-nethernet.yaml`, `survival2.yaml`, `cronjob-restart.yaml` via Flux.
+Survival and creative: Helm releases installed by hand (`values.yaml`, `values-creative.yaml`), not under Flux. Survival 2 is a plain manifest under Flux, so that its probes can be set in git. Via Flux: `service-nethernet.yaml`, `survival2.yaml`, `cronjob-restart.yaml` via Flux.
 
 ## Namespace and node pinning
 `minecraft`; pinned to `k3s-worker-01`.
@@ -22,7 +22,7 @@ None.
 None.
 
 ## How to restart
-`kubectl -n minecraft delete pod -l app=<release>`.
+`kubectl -n minecraft delete pod -l app=<name>`, with name `minecraft-bedrock-minecraft-bedrock`, `minecraft-creative-minecraft-bedrock` or `minecraft-survival2`.
 
 ## Dependencies
 Pi relay, Fritz!Box port forwards, Tailscale.

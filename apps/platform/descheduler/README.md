@@ -1,7 +1,7 @@
 # descheduler
 
 ## Purpose and URL
-Nightly (04:00) rebalance of pods across the worker nodes.
+Nightly (04:00) rebalance of pods across the workers. Why: Kubernetes never moves a running pod by itself, so after a reboot or a new node the load stays uneven.
 
 ## Owner area
 main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
@@ -22,13 +22,13 @@ None.
 None.
 
 ## How to restart
-`kubectl -n kube-system rollout restart deploy/descheduler` (Helm release managed by Flux)
+Nothing to restart: it is a CronJob. Run now: `kubectl -n kube-system create job --from=cronjob/descheduler descheduler-manual`
 
 ## Dependencies
 None.
 
 ## Known gotchas and incidents
-System namespaces and openbao are excluded on purpose. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
+Excluded on purpose: `kube-system`, `longhorn-system`, `metallb-system`, `openbao` (a restart means unsealing by hand) and `ruilingen`. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 `kubectl -n kube-system get cronjob descheduler`.

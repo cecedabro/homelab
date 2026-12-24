@@ -1,6 +1,6 @@
 # Repo restructure plan: make the repo easy for agents (and you) to work in
 
-Status: see "Status per phase" at the end of this file (written 2026-12-21). Nothing in this plan moves a file that Flux
+Status: **finished 2026-12-22**, see "Status per phase" at the end of this file (written 2026-12-21). Nothing in this plan moves a file that Flux
 applies until its own step says so, and no step changes the running cluster.
 
 ## Goal

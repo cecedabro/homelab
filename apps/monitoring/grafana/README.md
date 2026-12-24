@@ -7,7 +7,7 @@ Dashboards, https://grafana.home.cedricschippers.dev. Dashboards live in git (`d
 monitoring. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
-Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret.yaml`, `dashboard-overview.yaml`.
+Helm release via Flux: `HelmRelease` in `apps/platform/flux/helmreleases.yaml`, values in `values.yaml` here. Plus `externalsecret.yaml`. In `dashboards/`: cluster overview, GPU, hardware, apps and uptime, logs; `values.yaml` also loads dashboards from grafana.com.
 
 ## Namespace and node pinning
 `monitoring`.
@@ -25,7 +25,7 @@ OpenBao `monitoring/grafana` -> `grafana-admin`.
 `kubectl -n monitoring rollout restart deploy/grafana` (Helm release managed by Flux)
 
 ## Dependencies
-Prometheus datasource.
+Data sources Prometheus and Loki.
 
 ## Known gotchas and incidents
 Plan in `docs/monitoring-plan.md`. Admin password changes also need a reset inside the app. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).

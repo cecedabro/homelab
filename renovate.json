@@ -67,6 +67,22 @@
       "enabled": false
     },
     {
+      "description": "Ruilingen has other users: never in one PR with other apps, and only after a tick on the dashboard",
+      "matchFileNames": [
+        "apps/ruilingen/**"
+      ],
+      "groupName": "ruilingen",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Torrent client and its VPN: only after a tick on the dashboard",
+      "matchFileNames": [
+        "apps/media/qbittorrent/**"
+      ],
+      "groupName": "qbittorrent and vpn",
+      "dependencyDashboardApproval": true
+    },
+    {
       "description": "Own images are bumped by Flux image automation or by hand, not Renovate",
       "matchPackageNames": [
         "ghcr.io/cecedabro/**"

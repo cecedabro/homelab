@@ -10,4 +10,4 @@ if ! ls "$raw"/host-*.txt >/dev/null 2>&1 || [ -n "$(find "$raw" -name 'host-*.t
   exit 1
 fi
 python3 "$here/build.py" "$raw" "$here/../../atlas/index.html"
-echo "Open it with: open atlas/index.html"
+"$here/publish.sh"

@@ -32,10 +32,10 @@ The routes are set by hand in the Cloudflare dashboard, not in git. Changing one
 All `https://<name>.home.cedricschippers.dev`, except Homepage, which is `home.cedricschippers.dev`:
 
 - Media: `jellyfin`, `seerr`, `sonarr`, `radarr`, `prowlarr`, `readarr`, `bazarr`, `qbittorrent`, `lidarr`, `navidrome`
-- Platform: `grafana`, `prometheus`*, `alertmanager`*, `longhorn`*, `openbao`, `portainer`
+- Platform: `grafana`, `prometheus`*, `alertmanager`*, `longhorn`*, `atlas`*, `openbao`, `portainer`
 - Apps: `nextcloud`, `chat` (Open WebUI), `agent-status`, `weatherstation`, `guitar` (Woodshed)
 
-\* behind basic auth (Secret `dashboard-login` in `monitoring` / `longhorn-system`), because these have no login of their own.
+\* behind basic auth (Secret `dashboard-login` in `monitoring` / `longhorn-system`; `atlas` uses the same login), because these have no login of their own.
 
 The **homelab terminal** has none of these: it is its own device in Tailscale, so it also works when Traefik or the LAN names do not.
 

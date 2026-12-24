@@ -20,6 +20,11 @@ config:
 
   services:
     - Cluster Management:
+        - Atlas:
+            href: https://atlas.home.cedricschippers.dev
+            description: "Map of the whole homelab: what connects to what, and what if it breaks (same login as Prometheus)"
+            icon: mdi-map-outline
+            siteMonitor: http://atlas.atlas.svc.cluster.local/healthz
         - Terminal:
             href: "{{HOMEPAGE_VAR_TERMINAL_URL}}"
             description: Full-rights shell (Tailscale and Face ID only; no status dot, nothing may connect to it)

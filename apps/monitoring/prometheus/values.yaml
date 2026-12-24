@@ -247,6 +247,7 @@ extraScrapeConfigs: |
     static_configs:
       - targets:
           - https://home.cedricschippers.dev/
+          - https://atlas.home.cedricschippers.dev/
           - https://jellyfin.home.cedricschippers.dev/
           - https://sonarr.home.cedricschippers.dev/
           - https://radarr.home.cedricschippers.dev/

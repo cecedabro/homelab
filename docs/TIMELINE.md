@@ -31,6 +31,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-24 | change [app-change] | Scopeo 0.10.0 -> 0.11.0 (2026-12-24, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-24) |
 | 2026-12-24 | change [app-change] | Assistant: new images for `reader`, `web` and `hands` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-25) |
 | 2026-12-24 | change [app-change] | Scopeo 0.11.0 -> 0.11.1 (2026-12-24, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-26) |
+| 2026-12-24 | change [app-new] | Homelab atlas on Homepage (2026-12-24, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-27) |
 | 2026-12-24 | incident | Scopeo: "Problem, looking into it" on every new download | [incidents/2026-12-24-scopeo-problem-while-connecting.md](incidents/2026-12-24-scopeo-problem-while-connecting.md) |
 | 2026-12-24 | incident | Assistant: "Radarr refused this" when switching to a better torrent | [incidents/2026-12-24-assistant-duplicate-torrent.md](incidents/2026-12-24-assistant-duplicate-torrent.md) |
 | 2026-12-24 | incident | Homelab terminal: the web app gets its own local address | [incidents/2026-12-24-terminal-local-address.md](incidents/2026-12-24-terminal-local-address.md) |

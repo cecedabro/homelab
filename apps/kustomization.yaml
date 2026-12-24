@@ -73,6 +73,7 @@ resources:
   - platform/network-policies/cloudflare.yaml
   - platform/network-policies/homepage.yaml
   - platform/homepage/pwa/pwa-configmap.yaml
+  - platform/atlas
   - platform/network-policies/hva.yaml
   - platform/network-policies/media.yaml
   - platform/network-policies/navidrome.yaml

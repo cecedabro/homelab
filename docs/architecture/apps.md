@@ -58,6 +58,7 @@ Plan and next phases: [assistant-plan.md](../assistant-plan.md).
 | `system-upgrade` | system-upgrade-controller | k3s upgrades, only on nodes labelled for it |
 | `kube-system` | Traefik, CoreDNS (k3s), descheduler, backup jobs, NVIDIA device plugin | the device plugin was installed by hand, not by Flux |
 | `homepage` | Homepage (`home`) | start page with a status dot per app |
+| `atlas` | Homelab atlas | map of everything, built by [scripts/atlas](../../scripts/atlas/README.md); the page itself is not in git |
 | `portainer` | Portainer | web view of the cluster. Has cluster-admin: guard its password |
 | `nextcloud` | Nextcloud | files; SQLite database, admin login from OpenBao |
 

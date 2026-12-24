@@ -1,0 +1,129 @@
+# Serves the homelab atlas (scripts/atlas) at https://atlas.home.cedricschippers.dev, home network and Tailscale
+# only, behind the same basic-auth login as Prometheus and Longhorn.
+# The page is NOT in git (public repo, full map of the homelab): scripts/atlas/publish.sh puts it in ConfigMap
+# `atlas-page`. Undo: remove `- platform/atlas` from apps/kustomization.yaml and `kubectl delete ns atlas`.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: {name: dashboard-basic-auth}
+spec:
+  refreshInterval: 24h
+  secretStoreRef: {kind: ClusterSecretStore, name: openbao}
+  target:
+    name: dashboard-basic-auth
+    creationPolicy: Owner
+    template:
+      engineVersion: v2
+      data:
+        users: '{{ htpasswd .username .password "bcrypt" }}'
+  dataFrom: [{extract: {key: monitoring/dashboard-login}}]
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata: {name: basic-auth}
+spec:
+  basicAuth: {secret: dashboard-basic-auth, removeHeader: true}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: atlas
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.middlewares: atlas-basic-auth@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: atlas.home.cedricschippers.dev
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: atlas, port: {number: 80}}}}]}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: atlas-nginx}
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      root /page;
+      # the page is stored compressed; gunzip is for the odd client that cannot read that
+      gzip_static always;
+      gunzip on;
+      add_header Cache-Control "no-cache" always;
+      add_header X-Robots-Tag "noindex" always;
+      location = / { try_files /index.html =404; }
+      location = /index.html { }
+      location = /healthz { access_log off; default_type text/plain; return 200 "ok\n"; }
+      location / { return 404; }
+    }
+---
+apiVersion: v1
+kind: Service
+metadata: {name: atlas}
+spec:
+  selector: {app: atlas}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: atlas}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: atlas}
+  template:
+    metadata:
+      labels: {app: atlas}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: nginx
+          image: nginxinc/nginx-unprivileged:1.30.6-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 30
+            failureThreshold: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 16Mi}
+            limits: {memory: 64Mi}
+          volumeMounts:
+            - {name: conf, mountPath: /etc/nginx/conf.d, readOnly: true}
+            - {name: page, mountPath: /page, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: conf
+          configMap: {name: atlas-nginx}
+        - name: page
+          configMap: {name: atlas-page, optional: true}
+        - name: tmp
+          emptyDir: {}
+---
+# In: only Traefik, Homepage (status dot) and monitoring. Out: nothing.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: atlas}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: traefik}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: homepage}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}
+      ports:
+        - {protocol: TCP, port: 8080}

@@ -1,5 +1,8 @@
 image:
   repository: docker.io/jellyfin/jellyfin
+  # Security fixes, 2026-12-24. Chart 3.2.0 brings 10.11.8. Remove this line when the chart moves on, or it holds Jellyfin back.
+  # Going back to 10.11.8 also needs the config volume from before the update (database migrations), see the change log.
+  tag: "10.11.11"
 
 service:
   type: LoadBalancer

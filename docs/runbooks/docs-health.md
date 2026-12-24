@@ -12,7 +12,8 @@
    (secrets.md), `kubectl get cronjob -A` (maintenance-and-monitoring.md), `kubectl get helmrelease,imagepolicy -A` (gitops.md), and
    `lastBackupAt` of every Longhorn volume (storage.md).
 6. Move finished plans to `docs/plans/done/`; keep the status line of each plan current.
-7. Check the Claude memory folder for facts that only live there and copy useful ones into `docs/open-followups.md`.
+7. Renovate runs: its "Dependency Dashboard" issue is recent, and the paths in `renovate.json` still exist.
+8. Check the Claude memory folder for facts that only live there and copy useful ones into `docs/open-followups.md`.
 
 ## Verify
 `scripts/check.sh` is green; the date in README.md ("Last checked") is updated.

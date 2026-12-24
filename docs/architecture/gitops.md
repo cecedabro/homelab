@@ -26,7 +26,8 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
   `homelab/k3s-upgrade=allowed` (see [../runbooks/upgrade-k3s-and-os.md](../runbooks/upgrade-k3s-and-os.md)).
 - **Renovate** (`renovate.json`) watches HelmRelease chart versions, the Flux install manifest
   and container images in manifests/values, and opens PRs on Saturdays. Major versions wait for
-  approval on the Dependency Dashboard issue; Minecraft is excluded.
+  approval on the Dependency Dashboard issue; Minecraft, own images and (for now) Longhorn are excluded. **It has not opened any PR so
+  far** ([incident](../incidents/2026-12-24-renovate-never-ran.md)), so look for updates by hand until it does.
 
 ## Image automation: apps that update themselves
 

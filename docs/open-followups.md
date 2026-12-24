@@ -11,6 +11,7 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 - **`media/media-shared`** (100 Gi) seems unused. Deleting it frees reserved space on three nodes.
 - **Ruilingen's old SQLite volume** `ruilingen-data`: planned to delete about 2027-01-03.
 - **Heartbeat from outside**: the `Watchdog` alert needs a healthchecks.io address, so that someone notices when everything is down.
+- **Renovate** has never opened a PR: check that its GitHub App is installed ([incident](incidents/2026-12-24-renovate-never-ran.md)).
 
 ## Open projects
 - **HA control plane**: needs 3 etcd servers (2 is worse than 1); convert cp-01 from SQLite to embedded etcd first.
@@ -23,7 +24,6 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
   with only the older nodes. The apps work now, also on the new nodes; add `10.42.3.0/32`, `.3.1/32`, `.6.0/32` and `.6.1/32` to be safe.
 - **Hand-made secrets** not yet in OpenBao: list in [architecture/secrets.md](architecture/secrets.md). Moving them is a possible cleanup (owner
   creates the paths).
-- **Open WebUI**: `ENABLE_SIGNUP` is still `"true"`; set it to `"false"` once the admin account exists.
 - **qBittorrent** sometimes stops moving data for new torrents, cause unknown ([incident](incidents/2026-12-09-qbittorrent-no-traffic.md)). An alert on
   low traffic is proposed.
 - **Minecraft networking**: NetherNet works over the LAN and through the Pi relay; survival and creative are outside Flux and

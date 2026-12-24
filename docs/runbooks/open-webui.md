@@ -11,7 +11,7 @@
 - First start takes ~1-2 minutes (downloads a small embedding model); the chart has no readiness
   probe, so Traefik answers 502 until the app listens.
 - It is a StatefulSet: restart with `kubectl -n open-webui delete pod open-webui-0`.
-- Signup is open until the admin account exists, then flip `ENABLE_SIGNUP` to `"false"` in
+- Signup is closed (checked 2026-12-24), although the values file still says `"true"`. To make that explicit, set `ENABLE_SIGNUP` to `"false"` in
   `apps/projects/open-webui/values.yaml`. `WEBUI_SECRET_KEY` lives in the hand-made Secret `open-webui-secret`.
 
 ## Verify

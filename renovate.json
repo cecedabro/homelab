@@ -16,7 +16,7 @@
   "flux": {
     "managerFilePatterns": [
       "/^clusters/.+\\.ya?ml$/",
-      "/^apps/flux/.+\\.ya?ml$/"
+      "/^apps/platform/flux/.+\\.ya?ml$/"
     ]
   },
   "kubernetes": {
@@ -43,7 +43,7 @@
     {
       "description": "Minecraft is on a hand-patched stopgap (NetherNet); no updates until it is redesigned",
       "matchFileNames": [
-        "apps/minecraft/**"
+        "apps/projects/minecraft/**"
       ],
       "enabled": false
     },
@@ -59,9 +59,17 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Own apps are bumped by Flux image automation, not Renovate",
+      "description": "No Longhorn upgrades until its pods tolerate the node taints: docs/incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md",
       "matchPackageNames": [
-        "ghcr.io/cecedabro/ruilingen-portaal"
+        "longhorn",
+        "longhornio/**"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Own images are bumped by Flux image automation or by hand, not Renovate",
+      "matchPackageNames": [
+        "ghcr.io/cecedabro/**"
       ],
       "enabled": false
     },
@@ -89,7 +97,7 @@
       "customType": "regex",
       "description": "k3s version in the system-upgrade-controller plans",
       "managerFilePatterns": [
-        "/^apps/system-upgrade/plans\\.yaml$/"
+        "/^apps/platform/system-upgrade/plans\\.yaml$/"
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>[^\\s]+)\\n\\s*version: (?<currentValue>\\S+)"

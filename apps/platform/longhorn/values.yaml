@@ -7,7 +7,17 @@ service:
     # The former LoadBalancer IP 192.168.50.104 was removed so the login can't be bypassed.
     type: ClusterIP
 
+# cp-01 and gpu-01 are tainted (owner's choice, they stay so). Without these tolerations Kubernetes would not recreate the
+# Longhorn pods there: docs/incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md
+longhornManager:
+  tolerations:
+    - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+    - {key: dedicated, operator: Equal, value: gpu, effect: NoSchedule}
+
 defaultSettings:
+  # The same for the parts Longhorn makes itself (CSI plugin, engine image, instance managers).
+  # Changing this only takes effect while ALL volumes are detached.
+  taintToleration: "node-role.kubernetes.io/control-plane:NoSchedule; dedicated=gpu:NoSchedule"
   # Scheduling counts each volume's full size, not what it uses. At 100% the nodes were "full"
   # (30 GiB devbox volume: no node fitted a replica) while the disks were ~25% used. 150% leaves
   # room; storageMinimalAvailablePercentage (25) still stops new replicas on disks that are

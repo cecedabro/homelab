@@ -36,6 +36,8 @@ Alerts: `BackupJobFailed`, `OffsiteBackupStale` (no success for 2 days).
 Cost: ~$7/TB/month, first 10 GB free; ~30 GB of backups is about $0.15/month. Backblaze account caps
 (Caps & Alerts): storage $0.10/day (~440 GB), download $0.50/day (~50 GB), alerts by mail at 75%/100%.
 Hitting the storage cap makes uploads fail with `403 storage_cap_exceeded`: raise the cap.
+Old versions: the bucket has no rule that removes them (checked 2026-12-25), so every changed or deleted file stays there: 214 GB of old versions next to
+34 GB of current files. A deleted backup is therefore not gone from B2. A lifecycle rule would delete them; that needs the owner's yes.
 Run it now:
 ```bash
 kubectl -n kube-system create job --from=cronjob/offsite-backup offsite-backup-manual

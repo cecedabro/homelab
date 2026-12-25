@@ -19,7 +19,7 @@ Postgres 5 Gi on Longhorn (default backup group).
 `scrum-agent/app` and `scrum-agent/db`; reuses `ai-agent/devbox` (model key) and `ai-agent/waker` (wake the PC).
 
 ## Network policy
-`networkpolicy.yaml` in this folder. Its node list lacks worker-03 and worker-04 ([open-followups](../../../docs/open-followups.md)).
+`networkpolicy.yaml` in this folder.
 
 ## How to restart
 `kubectl -n scrum-agent delete pod -l app=scrum-agent` (plain manifest managed by Flux; not `rollout restart`)

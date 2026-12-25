@@ -19,7 +19,7 @@ Media 20 Gi and Postgres 5 Gi on Longhorn, both in the nightly backup.
 `woodshed/music` -> `woodshed-music` (Navidrome login, Lidarr key; optional). `woodshed-app` and `woodshed-db` are made by hand, not in git or OpenBao.
 
 ## Network policy
-`networkpolicy.yaml` in this folder. Its node list lacks worker-03 and worker-04 ([open-followups](../../../docs/open-followups.md)).
+`networkpolicy.yaml` in this folder.
 
 ## How to restart
 `kubectl -n woodshed delete pod -l app.kubernetes.io/name=woodshed` (plain manifest managed by Flux; not `rollout restart`)

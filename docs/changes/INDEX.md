@@ -130,6 +130,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-25 | Dewdrop encrypts everything people write | [changes-2026-12.md](changes-2026-12.md#2026-12-25-12) |
 | 2026-12-25 | Fixed versions instead of `latest` | [changes-2026-12.md](changes-2026-12.md#2026-12-25-17) |
 | 2026-12-25 | searxng: search words no longer reach the logs: both copies load a small `sitecustomize.py` that cuts every... | [changes-2026-12.md](changes-2026-12.md#2026-12-25-19) |
+| 2026-12-25 | Model switch on the PC (installed 2026-12-24, updated 2026-12-25, Cédric asked | [changes-2026-12.md](changes-2026-12.md#2026-12-25-20) |
 
 ## [incident]
 
@@ -300,3 +301,4 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | Repo restructure phase 5, group 4 | [changes-2026-12.md](changes-2026-12.md#2026-12-21-15) |
 | 2026-12-22 | Repo restructure, last group | [changes-2026-12.md](changes-2026-12.md#2026-12-22-3) |
 | 2026-12-24 | Documentation compared with the running cluster and updated | [changes-2026-12.md](changes-2026-12.md#2026-12-24-1) |
+| 2026-12-25 | Docs corrected | [changes-2026-12.md](changes-2026-12.md#2026-12-25-21) |

@@ -8,7 +8,7 @@ again afterwards. PC scripts, the devbox image and the loop harness live in
 | Object | What |
 |---|---|
 | namespace `ai-agent` (Pod Security *restricted*) | StatefulSet `devbox` (1 pod, 30 Gi Longhorn home, not in the nightly backup), ConfigMap `devbox-config`, ExternalSecret `devbox`, NetworkPolicy `devbox` |
-| same namespace: agent-status | `status.yaml`: status page, job queue and the only door to the model on the PC (https://agent-status.home.cedricschippers.dev). 1 Gi volume; Secret `agent-status` is made by hand. Its NetworkPolicy lacks worker-03/04 |
+| same namespace: agent-status | `status.yaml`: status page, job queue and the only door to the model on the PC (https://agent-status.home.cedricschippers.dev). 1 Gi volume; Secret `agent-status` is made by hand. |
 | same namespace: devbox-rollout | `devbox-rollout.yaml`: every 5 minutes, starts a new devbox image only when the agent is idle |
 | namespace `ai-waker` (Pod Security *privileged*) | Deployment `waker` (hostNetwork on k3s-worker-01, listens on 192.168.50.11:9009 only), ExternalSecret `waker` |
 

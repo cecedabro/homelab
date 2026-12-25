@@ -1,6 +1,6 @@
 # dewdrop: chat front end for the local model (github.com/cecedabro/local-ai-agent, chat/). Public at
-# dewdrop.cedricschippers.dev through the Cloudflare tunnel, behind Cloudflare Access (made by hand in the
-# dashboard). Talks to the model only through the agent-status gateway (own key, interactive lane).
+# dewdrop.cedricschippers.dev through the Cloudflare tunnel (route made by hand). No Cloudflare Access: Dewdrop has its own
+# gate (invited devices only) and login. Talks to the model only through the agent-status gateway (own key, interactive lane).
 # Secret `dewdrop` (GATEWAY_KEY, ADMIN_PASSWORD) is created by hand with kubectl.
 apiVersion: v1
 kind: PersistentVolumeClaim

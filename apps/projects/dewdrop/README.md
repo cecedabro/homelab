@@ -18,16 +18,17 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomizat
 ## Secrets (OpenBao paths)
 `secret/dewdrop/app` (`VAULT_KEY`) through `externalsecret.yaml`: the master key of the encrypted chats. **Lost = every chat lost**;
 Cédric has a copy in his password manager. Never change it: with another key Dewdrop refuses to start.
+Who switched on the passkey lock needs their passkey or recovery code too: without it nobody can open those chats, also not with this key.
 Secret `dewdrop` (`GATEWAY_KEY`, `ADMIN_PASSWORD`) is made by hand, not in git.
 
 ## Network policy
-`networkpolicy.yaml` in this folder. Its node list lacks worker-03 and worker-04 ([open-followups](../../../docs/open-followups.md)).
+`networkpolicy.yaml` in this folder. Uncensored may only use the web through the [VPN gateway](../../platform/vpn-gateway/README.md); Dewdrop's own code keeps the profiles apart.
 
 ## How to restart
 `kubectl -n dewdrop delete pod -l app=dewdrop` (plain manifest managed by Flux; not `rollout restart`)
 
 ## Dependencies
-agent-status (the only way to the model on the PC), searxng (web search). The PC must be on for answers.
+agent-status (the only way to the model on the PC), `searxng-home` (web search of General and Clear Source), `searxng` and the VPN gateway (Uncensored). The PC must be on for answers.
 
 ## Known gotchas and incidents
 Repo `cecedabro/local-ai-agent`. Passkey env `RP_ID`/`ORIGIN`. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).

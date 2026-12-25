@@ -1,7 +1,7 @@
 # Dewdrop cannot open Wikipedia or the PubMed website (403)
 
 - **Date noticed:** 2026-12-25
-- **Status:** Open
+- **Status:** Open (PubMed solved, Wikipedia not)
 - **Affected:** Dewdrop's page reader, all profiles. The PubMed search service works
 - **Noticed by:** Claude, while testing the VPN gateway
 
@@ -20,7 +20,8 @@ Dewdrop cannot read these pages. Search results and their short texts still come
 These sites refuse the Python client itself, not the address. Hypothesis: they recognise how it sets up the connection. Not proven.
 
 ## Fix
-None yet. Passed on to the Dewdrop chat: use Wikipedia's own API in the way its robot policy asks, and the PubMed service for articles. Not by posing as
+PubMed: articles now come from the PubMed service instead of the website (local-ai-agent, branch `dewdrop-privacy`; live once merged).
+Wikipedia: open. Its robot policy asks for a contact address, and the owner chooses which one. Then: use Wikipedia's own API in the way its robot policy asks, Not by posing as
 a browser.
 
 ## Verification
@@ -30,6 +31,6 @@ Open.
 - Compare one program on two ways, not two programs: run the same httpx request in the Dewdrop pod with and without the proxy.
 
 ## Prevention / follow-ups
-- proposed: a readable message in Dewdrop when a site refuses it.
+- A readable message in Dewdrop when a site refuses it: in the same change.
 
 ## Recurrences

@@ -19,7 +19,7 @@ Photos 1 Gi (`weatherstation-media`) and Postgres 5 Gi on Longhorn, both in the 
 None. Secrets `weatherstation-app` and `weatherstation-db` are made by hand, not in git or OpenBao.
 
 ## Network policy
-`networkpolicy.yaml` in this folder. Its node list lacks worker-03 and worker-04 ([open-followups](../../../docs/open-followups.md)).
+`networkpolicy.yaml` in this folder.
 
 ## How to restart
 `kubectl -n weatherstation delete pod -l app.kubernetes.io/name=weatherstation` (plain manifest managed by Flux; not `rollout restart`)

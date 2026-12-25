@@ -28,7 +28,7 @@ n/a
 Every namespace. New node: add its `10.42.N.0/32` and `.1/32` ([runbook](../../../docs/runbooks/add-a-node.md)).
 
 ## Known gotchas and incidents
-Some apps keep their own policy in their folder (ai-agent, assistant, dewdrop, scopeo, scrum-agent, searxng, woodshed, weatherstation, openbao); seven of those lack worker-03/04, see [network.md](../../../docs/architecture/network.md). Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
+Some apps keep their own policy in their folder (ai-agent, assistant, dewdrop, scopeo, scrum-agent, searxng, woodshed, weatherstation, openbao); see [network.md](../../../docs/architecture/network.md). Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
 Apps still reach each other; Homepage dots green.

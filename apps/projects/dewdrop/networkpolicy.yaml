@@ -1,4 +1,4 @@
-# Ingress: Cloudflare tunnel (public, behind Access), Traefik/Homepage/monitoring, LAN/Tailscale, same namespace.
+# Ingress: Cloudflare tunnel (public; Dewdrop has its own gate and login), Traefik/Homepage/monitoring, LAN/Tailscale, same namespace.
 # Egress: default deny. DNS, agent-status:8080 (the gateway), SearXNG, and the VPN gateway (web pages, PubMed;
 # the app also refuses private addresses itself), and public HTTP(S). Uncensored uses only the gateway and `searxng`, the other
 # profiles go out directly and use `searxng-home`. This rule cannot tell them apart: Dewdrop's own code keeps them separate. Undo: delete this file's objects.

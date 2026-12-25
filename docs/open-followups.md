@@ -5,6 +5,8 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 ## Needs a decision from the owner
 - **Prometheus is backed up although that was not the plan**: its volume is in the groups `metrics` and `default`. It costs space on the NAS
   and in B2. Either take it out of `default`, or accept it.
+- **Old versions in B2** are kept for ever (214 GB on 2026-12-25), including readable Dewdrop backups from before its encryption (the backup itself is
+  encrypted). Proposed: a bucket rule that deletes old versions after 30 days. Can't be undone, and means a deleted backup can be fetched for 30 days only.
 - **Ruilingen's old SQLite volume** `ruilingen-data`: planned to delete about 2027-01-03.
 - **Heartbeat from outside**: the `Watchdog` alert needs a healthchecks.io address, so that someone notices when everything is down.
 - **Renovate**: dashboard works since 2026-12-24; check that PRs come on Saturday 2026-12-26 ([incident](incidents/2026-12-24-renovate-never-ran.md)).

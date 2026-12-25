@@ -1,18 +1,19 @@
 # Ingress: Cloudflare tunnel (public; Dewdrop has its own gate and login), Traefik/Homepage/monitoring, LAN/Tailscale, same namespace.
 # Egress: default deny. DNS, agent-status:8080 (the gateway), SearXNG, and the VPN gateway (web pages, PubMed;
-# the app also refuses private addresses itself), and public HTTP(S). Uncensored uses only the gateway and `searxng`, the other
-# profiles go out directly and use `searxng-home`. This rule cannot tell them apart: Dewdrop's own code keeps them separate. Undo: delete this file's objects.
+# the app also refuses private addresses itself), the two browser pods, and public HTTP(S). Uncensored uses only the gateway and `searxng`, the other
+# profiles go out directly and use `searxng-home`. This rule cannot tell them apart: Dewdrop's own code keeps them separate.
+# The browser pods (browser.yaml) open strangers' pages, so they get far less: reached only by Dewdrop, and out only to public websites
+# (browser-home) or only to the VPN gateway (browser-vpn). Undo: delete this file's objects.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: default-ingress
   namespace: dewdrop
 spec:
-  podSelector: {}
+  podSelector: {matchLabels: {app: dewdrop}}
   policyTypes: [Ingress]
   ingress:
     - from:
-        - podSelector: {}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
           podSelector: {matchLabels: {app.kubernetes.io/name: traefik}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: homepage}}
@@ -44,7 +45,7 @@ metadata:
   name: default-egress
   namespace: dewdrop
 spec:
-  podSelector: {}
+  podSelector: {matchLabels: {app: dewdrop}}
   policyTypes: [Egress]
   egress:
     - to:
@@ -64,6 +65,10 @@ spec:
       ports:
         - {protocol: TCP, port: 8080}
     - to:
+        - podSelector: {matchExpressions: [{key: app, operator: In, values: [browser-home, browser-vpn]}]}
+      ports:
+        - {protocol: TCP, port: 8080}
+    - to:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}
           podSelector: {matchLabels: {app: vpn-gateway}}
       ports:
@@ -75,3 +80,57 @@ spec:
       ports:
         - {protocol: TCP, port: 443}
         - {protocol: TCP, port: 80}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: browser-home
+  namespace: dewdrop
+spec:
+  podSelector: {matchLabels: {app: browser-home}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: dewdrop}}
+      ports:
+        - {protocol: TCP, port: 8080}
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+      ports:
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 80}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: browser-vpn
+  namespace: dewdrop
+spec:
+  podSelector: {matchLabels: {app: browser-vpn}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: dewdrop}}
+      ports:
+        - {protocol: TCP, port: 8080}
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}
+          podSelector: {matchLabels: {app: vpn-gateway}}
+      ports:
+        - {protocol: TCP, port: 8888}

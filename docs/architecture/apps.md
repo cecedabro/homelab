@@ -27,6 +27,7 @@ deployed, and why it is there. Details, restart commands and gotchas are in each
 | `assistant` | homelab terminal, reader, agent, web, hands, model, and the film helper of Scopeo | manifests, images pinned by digest | a shell on the phone, and a local AI that looks by itself and changes something only after a button. See below |
 | `ai-agent`, `ai-waker` | devbox, agent-status, waker | manifests; devbox and agent-status follow releases | coding agent. The model runs on the owner's PC; the waker switches the PC on (Wake-on-LAN needs the host network, so it has its own namespace) |
 | `dewdrop` | chat page, https://dewdrop.cedricschippers.dev | manifests, follows releases | chat with the model on the PC, through agent-status |
+| `browser-home`, `browser-vpn` (in `dewdrop`) | Chromium for Dewdrop | manifests, follow releases | websites for Dewdrop's model, with the person's own logins; one pod out from home, one through the VPN |
 | `searxng` | search engine | manifests, version set by hand | web search for Dewdrop and the assistant, not reachable from anywhere else. Two copies: `searxng` goes out through the VPN (Uncensored, the assistant), `searxng-home` from home (Dewdrop's other profiles) |
 | `open-webui` | Open WebUI (`chat`) | Helm, on `k3s-worker-01` | chat with Ollama on the PC over Tailscale; answers only while the PC is on |
 | `scrum-agent` | Scrum bot: web, worker, tick job | manifests + Postgres, follows releases | for the school team; public at scrum.cedricschippers.dev behind a login |

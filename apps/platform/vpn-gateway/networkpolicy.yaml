@@ -17,7 +17,7 @@ spec:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: searxng}}
           podSelector: {matchLabels: {app: searxng}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: dewdrop}}
-          podSelector: {matchLabels: {app: dewdrop}}
+          podSelector: {matchExpressions: [{key: app, operator: In, values: [dewdrop, browser-vpn]}]}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}
           podSelector: {matchLabels: {app: web}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}} # the check behind VpnGatewayDown

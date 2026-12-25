@@ -1,0 +1,161 @@
+# Dewdrop's browser (github.com/cecedabro/local-ai-agent, browser/): Chromium that Dewdrop's model uses and a person can take over.
+# Two pods, one per way out: `browser-home` for General, `browser-vpn` for Uncensored (only through Mullvad). They store nothing: the logins
+# are kept encrypted by Dewdrop. Chromium's own sandbox can't run here, so the pod is the wall: no rights, no token, a user namespace of its
+# own (hostUsers: false), nothing writable but /tmp in memory, and the network rules in networkpolicy.yaml.
+#
+# The key between Dewdrop and the two pods is made by the cluster itself, once. Nobody has to know or keep it: delete the secret
+# `dewdrop-browser` and restart the three pods for a new one.
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata: {name: browser-key}
+spec:
+  length: 48
+  symbols: 0
+  noUpper: false
+  allowRepeat: true
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: {name: dewdrop-browser}
+spec:
+  refreshInterval: "0" # once
+  target:
+    name: dewdrop-browser
+    creationPolicy: Owner
+    template:
+      data:
+        BROWSER_KEY: '{{ .password }}'
+  dataFrom:
+    - sourceRef:
+        generatorRef: {apiVersion: generators.external-secrets.io/v1alpha1, kind: Password, name: browser-key}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: browser-home}
+spec:
+  selector: {app: browser-home}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: browser-vpn}
+spec:
+  selector: {app: browser-vpn}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: browser-home}
+spec:
+  replicas: 1
+  strategy: {type: Recreate} # open browsers live in one pod
+  selector:
+    matchLabels: {app: browser-home}
+  template:
+    metadata:
+      labels: {app: browser-home}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      hostUsers: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        seccompProfile: {type: RuntimeDefault}
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: NotIn, values: [k3s-gpu-01]}
+      containers:
+        - name: browser
+          image: ghcr.io/cecedabro/local-ai-agent-browser:0.1.0 # {"$imagepolicy": "flux-system:dewdrop-browser"}
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: BROWSER_KEY, valueFrom: {secretKeyRef: {name: dewdrop-browser, key: BROWSER_KEY}}}
+            - {name: MAX_BROWSERS, value: "2"}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 256Mi}
+            limits: {cpu: "2", memory: 2Gi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 512Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: browser-vpn}
+spec:
+  replicas: 1
+  strategy: {type: Recreate} # open browsers live in one pod
+  selector:
+    matchLabels: {app: browser-vpn}
+  template:
+    metadata:
+      labels: {app: browser-vpn}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      hostUsers: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        seccompProfile: {type: RuntimeDefault}
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: NotIn, values: [k3s-gpu-01]}
+      containers:
+        - name: browser
+          image: ghcr.io/cecedabro/local-ai-agent-browser:0.1.0 # {"$imagepolicy": "flux-system:dewdrop-browser"}
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: BROWSER_KEY, valueFrom: {secretKeyRef: {name: dewdrop-browser, key: BROWSER_KEY}}}
+            - {name: MAX_BROWSERS, value: "2"}
+            - {name: VPN_PROXY_URL, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"} # the only way out; without it this pod would be a second "home"
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 256Mi}
+            limits: {cpu: "2", memory: 2Gi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 512Mi}

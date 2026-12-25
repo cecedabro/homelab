@@ -37,7 +37,7 @@ Configured in `apps/platform/flux/image-automation.yaml`.
 
 | App | Follows |
 |---|---|
-| ruilingen, dewdrop, woodshed, agent-status, agent-devbox | release tags `X.Y.Z` |
+| ruilingen, dewdrop, dewdrop-browser, woodshed, agent-status, agent-devbox | release tags `X.Y.Z` |
 | scrum-agent, weatherstation | release tags `vX.Y.Z` |
 | ruilingen-test | every build of the `dev` branch (`dev-<time>-<commit>`) |
 

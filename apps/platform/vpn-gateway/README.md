@@ -4,7 +4,7 @@
 A way out through Mullvad for chosen apps, so that websites see Mullvad's address and not the home address. An HTTP proxy, cluster-internal
 only: `http://vpn-gateway.vpn-gateway.svc.cluster.local:8888`. Live since 2026-12-25.
 
-Used by: Prowlarr, FlareSolverr, Bazarr, SearXNG, Dewdrop, the assistant's web reader. Not for torrents: qBittorrent has its own VPN next to it.
+Used by: Prowlarr, FlareSolverr, Bazarr, SearXNG, Dewdrop and its browser for Uncensored, the assistant's web reader. Not for torrents: qBittorrent has its own VPN next to it.
 
 ## Owner area
 platform (protected: owner's yes for any change). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
@@ -28,11 +28,12 @@ safety: gluetun's proxy can reach pods on its own node, tested on 2026-12-25, an
 
 ## Which app sets the proxy where
 Dewdrop uses it only for its Uncensored profile and can also go out directly; its own code keeps the two apart (`chat/coder/webroute.py`).
-The other five have no other way out: their network policy allows DNS, what they need inside the cluster, and this gateway.
+The others have no other way out: their network policy allows DNS, what they need inside the cluster, and this gateway.
 
 | App | Proxy | Policy |
 |---|---|---|
 | SearXNG | `outgoing.proxies` in `settings.yml`, `HTTPS_PROXY` for the lists it fetches at start | its own folder |
+| Dewdrop's browser for Uncensored (`browser-vpn`) | `VPN_PROXY_URL` | Dewdrop's folder; no other way out |
 | Dewdrop, Uncensored only | `VPN_PROXY_URL`, and `VPN_SEARXNG_URL` for searching | its own folder, public web also allowed |
 | The assistant's `web` | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | its own folder |
 | FlareSolverr | `PROXY_URL`; `https_proxy` for the test browser at start | `network-policies/media-vpn-only.yaml` |

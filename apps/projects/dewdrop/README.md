@@ -7,7 +7,10 @@ Chat front end for the local AI agent (`chat/` of the local-ai-agent repo). http
 agents (local AI agent peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
-Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomization folder: `app.yaml`, `externalsecret.yaml`, `namespace.yaml`, `networkpolicy.yaml`. Image follows Flux image automation (marker comment in `app.yaml`).
+Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomization folder: `app.yaml`, `browser.yaml`, `externalsecret.yaml`, `namespace.yaml`, `networkpolicy.yaml`. Images follow Flux image automation (marker comments in `app.yaml` and `browser.yaml`).
+
+`browser.yaml`: two pods with Chromium that Dewdrop's model uses and a person can take over: `browser-home` for General (out from home) and
+`browser-vpn` for Uncensored (only through Mullvad). Who has the right: `python -m coder.cli user-rights NAME --add browser` in the pod.
 
 ## Namespace and node pinning
 `dewdrop` (restricted Pod Security).
@@ -19,13 +22,16 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomizat
 `secret/dewdrop/app` (`VAULT_KEY`) through `externalsecret.yaml`: the master key of the encrypted chats. **Lost = every chat lost**;
 Cédric has a copy in his password manager. Never change it: with another key Dewdrop refuses to start.
 Who switched on the passkey lock needs their passkey or recovery code too: without it nobody can open those chats, also not with this key.
+Secret `dewdrop-browser` (`BROWSER_KEY`, between Dewdrop and its browsers) is made by the cluster itself, once; nobody has to keep it.
+For a new one: delete the secret, wait until it is back, restart the three pods.
 Secret `dewdrop` (`GATEWAY_KEY`, `ADMIN_PASSWORD`) is made by hand, not in git.
 
 ## Network policy
 `networkpolicy.yaml` in this folder. Uncensored may only use the web through the [VPN gateway](../../platform/vpn-gateway/README.md); Dewdrop's own code keeps the profiles apart.
+The browser pods are reached only by Dewdrop. `browser-home` reaches only public websites, `browser-vpn` only the VPN gateway; neither reaches the home network.
 
 ## How to restart
-`kubectl -n dewdrop delete pod -l app=dewdrop` (plain manifest managed by Flux; not `rollout restart`)
+`kubectl -n dewdrop delete pod -l app=dewdrop` (browsers: `app=browser-home`, `app=browser-vpn`; open browsers close, logins that were saved stay) (plain manifest managed by Flux; not `rollout restart`)
 
 ## Dependencies
 agent-status (the only way to the model on the PC), `searxng-home` (web search of General and Clear Source), `searxng` and the VPN gateway (Uncensored). The PC must be on for answers.

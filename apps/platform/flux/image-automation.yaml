@@ -149,6 +149,24 @@ spec:
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
+metadata: {name: dewdrop-browser, namespace: flux-system}
+spec:
+  image: ghcr.io/cecedabro/local-ai-agent-browser
+  interval: 1m
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata: {name: dewdrop-browser, namespace: flux-system}
+spec:
+  imageRepositoryRef: {name: dewdrop-browser}
+  filterTags:
+    pattern: '^(?P<ver>[0-9]+\.[0-9]+\.[0-9]+)$'
+    extract: '$ver'
+  policy:
+    semver: {range: ">=0.1.0"}
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
 metadata: {name: weatherstation, namespace: flux-system}
 spec:
   image: ghcr.io/cecedabro/weatherstation   # package must be public (or add secretRef + pull secret)

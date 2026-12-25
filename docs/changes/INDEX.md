@@ -129,6 +129,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-25 | Scopeo: film helper on, for administrators only | [changes-2026-12.md](changes-2026-12.md#2026-12-25-9) |
 | 2026-12-25 | Dewdrop encrypts everything people write | [changes-2026-12.md](changes-2026-12.md#2026-12-25-12) |
 | 2026-12-25 | Fixed versions instead of `latest` | [changes-2026-12.md](changes-2026-12.md#2026-12-25-17) |
+| 2026-12-25 | searxng: search words no longer reach the logs: both copies load a small `sitecustomize.py` that cuts every... | [changes-2026-12.md](changes-2026-12.md#2026-12-25-19) |
 
 ## [incident]
 

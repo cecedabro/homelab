@@ -1,0 +1,52 @@
+# Prowlarr, FlareSolverr and Bazarr may only talk to the media apps, DNS and the VPN gateway. They have no direct way to
+# the internet, so the home address never shows at torrent and subtitle sites. qBittorrent has its own VPN and is not touched here.
+# Undo: kubectl -n media delete networkpolicy vpn-only-prowlarr vpn-only-flaresolverr-bazarr, and take the proxy out of the
+# apps (apps/platform/vpn-gateway/README.md).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vpn-only-prowlarr
+  namespace: media
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: prowlarr}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # each other, Sonarr, Radarr and the rest of this namespace
+    - podSelector: {}
+  - to:
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}
+      podSelector: {matchLabels: {app: vpn-gateway}}
+    ports:
+    - {protocol: TCP, port: 8888}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vpn-only-flaresolverr-bazarr
+  namespace: media
+spec:
+  podSelector:
+    matchExpressions:
+    - {key: app, operator: In, values: [flaresolverr, bazarr]}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # each other, Sonarr, Radarr and the rest of this namespace
+    - podSelector: {}
+  - to:
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}
+      podSelector: {matchLabels: {app: vpn-gateway}}
+    ports:
+    - {protocol: TCP, port: 8888}

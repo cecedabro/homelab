@@ -27,6 +27,8 @@ spec:
               value: info
             - name: TZ
               value: Europe/Amsterdam
+            - name: PROXY_URL   # through Mullvad, the same address as Prowlarr (apps/platform/vpn-gateway)
+              value: http://vpn-gateway.vpn-gateway.svc.cluster.local:8888
           ports:
             - containerPort: 8191
 ---

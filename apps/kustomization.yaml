@@ -77,6 +77,7 @@ resources:
   - platform/vpn-gateway
   - platform/network-policies/hva.yaml
   - platform/network-policies/media.yaml
+  - platform/network-policies/media-vpn-only.yaml
   - platform/network-policies/navidrome.yaml
   - platform/network-policies/scopeo-seerr.yaml
   - platform/network-policies/assistant-reader.yaml

@@ -61,6 +61,6 @@ for Minecraft).
 
 - Shared ones in `apps/platform/network-policies/`; `ai-agent`, `assistant`, `dewdrop`, `scopeo`, `scrum-agent`, `searxng`,
   `weatherstation`, `woodshed` and `openbao` keep theirs in their own folder.
-- None in `minecraft`, `longhorn-system`, `metallb-system`, `cert-manager`, `external-secrets`, `system-upgrade` and `ai-waker`.
+- No rules for incoming traffic in `minecraft`, `longhorn-system`, `metallb-system`, `cert-manager`, `external-secrets`, `system-upgrade` and `ai-waker`.
 - Policies list the node addresses (`10.42.N.0` and `.1`) for health checks and forwarded traffic, for all six nodes
   since 2026-12-25. A new node must be added to each of them.

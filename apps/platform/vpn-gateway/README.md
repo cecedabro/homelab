@@ -50,8 +50,9 @@ Mullvad, OpenBao (at the first sync). Alert `VpnGatewayDown`: Mullvad's own test
 
 ## Known gotchas and incidents
 - VPN down: the apps get a timeout, not the home address. In a test the health check still said "healthy" more than a minute later, so do not use it as the only sign.
-- Some sites refuse VPN addresses. Seen on 2026-12-25: 1337x (its Cloudflare check is solved from home, never through the VPN), Wikipedia and the
-  PubMed website for page readers. The PubMed search service works.
+- Some sites refuse VPN addresses. Seen on 2026-12-25: 1337x (its Cloudflare check is solved from home, never through the VPN).
+  Wikipedia and the PubMed website refuse Dewdrop on both ways, so that is not the VPN
+  ([incident](../../../docs/incidents/2026-12-25-dewdrop-wikipedia-403.md)).
 - The web reader looks a site name up itself first, to refuse home addresses. That lookup still leaves from home; the visit does not. Dewdrop's Uncensored does no lookup.
 - An app that ignores its proxy hangs or fails, it does not leak ([FlareSolverr](../../../docs/incidents/2026-12-25-flaresolverr-two-minute-start.md)).
 - Earlier cases: [docs/incidents](../../../docs/incidents/README.md).

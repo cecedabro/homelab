@@ -6,6 +6,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | Date | Kind | Summary | Link |
 |---|---|---|---|
 | 2026-12-26 | change [incident] | Assistant: web search works again: the web part asks SearXNG by its full name, so the question no longer go... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-1) |
+| 2026-12-26 | change [network] | AI PC: fixed DNS servers for Ubuntu in WSL | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-2) |
 | 2026-12-26 | incident | Assistant: every web search failed after the VPN gateway | [incidents/2026-12-26-assistant-web-search-through-vpn.md](incidents/2026-12-26-assistant-web-search-through-vpn.md) |
 | 2026-12-25 | change [app-change] | Atlas opens with Face ID (2026-12-25, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-1) |
 | 2026-12-25 | change [monitoring] | New alert `LonghornVolumeNoRecentBackup` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-2) |

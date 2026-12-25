@@ -17,6 +17,7 @@ spec:
           image: ghcr.io/cecedabro/homelab-reader@sha256:897df49ec0e6bc9315a975d7424c0c7cda7c7269ecc40b3f9e53a8f71b1994f1 # by hand, the same as in reader.yaml
           env:
             - {name: ROLE, value: web}
+            - {name: SEARXNG_URL, value: "http://searxng.searxng.svc.cluster.local:8080"} # the full name, or NO_PROXY below does not match
             # web pages through Mullvad (apps/platform/vpn-gateway); names inside the cluster directly
             - {name: HTTPS_PROXY, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
             - {name: HTTP_PROXY, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}

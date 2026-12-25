@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-26 | [Assistant: every web search failed after the VPN gateway](2026-12-26-assistant-web-search-through-vpn.md) | assistant | Fixed |
 | 2026-12-25 | [Flux could not build any app: a ConfigMap used .png files](2026-12-25-flux-build-failed-png.md) | platform | Fixed |
 | 2026-12-25 | [Dewdrop cannot open Wikipedia or the PubMed website (403)](2026-12-25-dewdrop-wikipedia-403.md) | dewdrop | Open |
 | 2026-12-25 | [FlareSolverr took two minutes to start behind the VPN gateway](2026-12-25-flaresolverr-two-minute-start.md) | media | Fixed |

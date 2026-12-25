@@ -142,6 +142,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Radarr: imported the finished film "Ebenezer Scrooge: A Christmas Carol Horror" by hand | [changes-2026-12.md](changes-2026-12.md#2026-12-23-3) |
 | 2026-12-24 | Terminal: the web app listens on its own local address, new image, and it shows the assistant's cards | [changes-2026-12.md](changes-2026-12.md#2026-12-24-9) |
 | 2026-12-24 | Loki: log volume deleted by scaling to 0, restored from the nightly backup | [changes-2026-12.md](changes-2026-12.md#2026-12-24-14) |
+| 2026-12-26 | Assistant: web search works again: the web part asks SearXNG by its full name, so the question no longer go... | [changes-2026-12.md](changes-2026-12.md#2026-12-26-1) |
 
 ## [node]
 

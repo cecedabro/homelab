@@ -6,6 +6,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | Date | Kind | Summary | Link |
 |---|---|---|---|
 | 2026-12-25 | change [app-change] | Atlas opens with Face ID (2026-12-25, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-1) |
+| 2026-12-25 | incident | Flux could not build any app: a ConfigMap used .png files | [incidents/2026-12-25-flux-build-failed-png.md](incidents/2026-12-25-flux-build-failed-png.md) |
 | 2026-12-25 | incident | A DNS server on k3s-worker-01 does not exist (1.1.1.111) | [incidents/2026-12-25-worker-01-dns-typo.md](incidents/2026-12-25-worker-01-dns-typo.md) |
 | 2026-12-24 | change [docs] | Documentation compared with the running cluster and updated | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-1) |
 | 2026-12-24 | change [backup] | Longhorn also backs up volumes that no pod uses at that moment, so Ruilingen's hourly dumps get into the ni... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-24-2) |

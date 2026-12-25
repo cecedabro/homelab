@@ -46,6 +46,12 @@ for f in sorted(glob.glob('apps/**/*.y*ml', recursive=True)):
 for f in sorted(unlisted - allow): err(f'{f}: manifest not listed in apps/kustomization.yaml (list it, or add it to scripts/unlisted-manifests.txt with a reason)')
 for f in sorted(allow - unlisted): err(f'scripts/unlisted-manifests.txt: {f} is no longer unlisted or missing; remove the line')
 
+# 2b. Flux leaves image and archive files out of its copy of the repo. A generator that needs one breaks the build of ALL apps
+for f in sorted(x for x in listed if x.endswith('kustomization.yaml')):
+    for g in (yaml.safe_load(open(f)) or {}).get('configMapGenerator', []) or []:
+        for x in g.get('files', []) or []:
+            if re.search(r'\.(jpe?g|gif|png|wmv|flv|zip|tar\.gz)$', x.split('=')[-1]): err(f'{f}: Flux ignores {x}; store it without that extension')
+
 # 3. YAML parses everywhere
 for f in sorted(glob.glob('**/*.y*ml', recursive=True)):
     if f.startswith(('.git/', 'clusters/homelab/flux-system/gotk-components')): continue

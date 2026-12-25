@@ -1,10 +1,10 @@
 # Way out through Mullvad for chosen apps: an HTTP proxy at http://vpn-gateway.vpn-gateway.svc.cluster.local:8888.
-# Separate from qBittorrent's own VPN, with its own Mullvad device. NOT STARTED YET (replicas 0): see README.md.
+# Separate from qBittorrent's own VPN, with its own Mullvad device. See README.md.
 apiVersion: apps/v1
 kind: Deployment
 metadata: {name: vpn-gateway}
 spec:
-  replicas: 0 # 1 once the key is in OpenBao and externalsecret.yaml is listed in kustomization.yaml
+  replicas: 1
   strategy: {type: Recreate} # one Mullvad device: never two pods with the same key
   selector:
     matchLabels: {app: vpn-gateway}

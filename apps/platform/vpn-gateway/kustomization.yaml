@@ -5,4 +5,4 @@ resources:
   - namespace.yaml
   - gateway.yaml
   - networkpolicy.yaml
-  # - externalsecret.yaml   # switch on together with replicas: 1, after the key is in OpenBao
+  - externalsecret.yaml

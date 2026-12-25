@@ -5,7 +5,7 @@ Serves the homelab atlas, the interactive map of everything, at https://atlas.ho
 and Tailscale only), behind Face ID or a password. The page is built by [scripts/atlas](../../../scripts/atlas/README.md).
 
 ## Owner area
-main infrastructure. Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
+Monitoring session (since 2026-12-25; [plan for the live version](../../../docs/atlas-live-plan.md)). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
 Plain manifests, listed in `apps/kustomization.yaml`: one small Python server

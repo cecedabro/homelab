@@ -7,6 +7,7 @@
 | [incidents/README.md](incidents/README.md) | one file per bug or outage, with a "Next time" section |
 | [changes/README.md](changes/README.md) | change log with undo steps, one file per month; [INDEX.md](changes/INDEX.md) by category, [TIMELINE.md](TIMELINE.md) by date |
 | [monitoring-plan.md](monitoring-plan.md) | monitoring plan (phases built, a few open points; monitoring session) |
+| [atlas-live-plan.md](atlas-live-plan.md) | draft: the atlas as live 2D and 3D dashboard with one-way data (monitoring session) |
 | [assistant-plan.md](assistant-plan.md) | homelab terminal and local AI (phases 1 and 2 live); [model test](assistant-phase0/README.md) |
 | [music-stack-plan.md](music-stack-plan.md) | Lidarr/Navidrome plan (phase 1 live, Soulseek not started; music-stack session) |
 | [scopeo-plan.md](scopeo-plan.md) | Scopeo: the original plan (live since 2026-12-22; see `apps/projects/scopeo/README.md`) |

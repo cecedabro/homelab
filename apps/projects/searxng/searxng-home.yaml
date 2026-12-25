@@ -19,6 +19,20 @@ data:
       image_proxy: false
     ui:
       static_use_hash: true
+  # Loaded by Python at start (PYTHONPATH below): searches must not end up in the logs, which are kept in Loki. When a search engine
+  # refuses, SearXNG logs its whole address, search words included; everything after the "?" is cut here.
+  sitecustomize.py: |
+    import logging
+    import re
+
+    _format = logging.Formatter.format
+
+
+    def _without_query(self, record):
+        return re.sub(r"\?[^\s'\"<>)]*", "?...", _format(self, record))
+
+
+    logging.Formatter.format = _without_query
 ---
 apiVersion: v1
 kind: Service
@@ -54,6 +68,7 @@ spec:
             - {name: http, containerPort: 8080}
           env:
             - {name: SEARXNG_SETTINGS_PATH, value: /config/settings.yml}
+            - {name: PYTHONPATH, value: /config} # sitecustomize.py
             - {name: SEARXNG_BASE_URL, value: "http://searxng-home.searxng.svc.cluster.local:8080/"}
             - {name: SEARXNG_SECRET, valueFrom: {secretKeyRef: {name: searxng, key: SEARXNG_SECRET}}}
           readinessProbe:

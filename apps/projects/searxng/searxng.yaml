@@ -23,6 +23,20 @@ data:
         all://: [http://vpn-gateway.vpn-gateway.svc.cluster.local:8888]
     ui:
       static_use_hash: true
+  # Loaded by Python at start (PYTHONPATH below): searches must not end up in the logs, which are kept in Loki. When a search engine
+  # refuses, SearXNG logs its whole address, search words included; everything after the "?" is cut here.
+  sitecustomize.py: |
+    import logging
+    import re
+
+    _format = logging.Formatter.format
+
+
+    def _without_query(self, record):
+        return re.sub(r"\?[^\s'\"<>)]*", "?...", _format(self, record))
+
+
+    logging.Formatter.format = _without_query
 ---
 apiVersion: v1
 kind: Service
@@ -58,6 +72,7 @@ spec:
             - {name: http, containerPort: 8080}
           env:
             - {name: SEARXNG_SETTINGS_PATH, value: /config/settings.yml}
+            - {name: PYTHONPATH, value: /config} # sitecustomize.py
             # the lists it fetches at start do not follow outgoing.proxies
             - {name: HTTPS_PROXY, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
             - {name: SEARXNG_BASE_URL, value: "http://searxng.searxng.svc.cluster.local:8080/"}

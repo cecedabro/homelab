@@ -25,9 +25,12 @@ Postgres 1 Gi on Longhorn (users, invites, devices, audit log). Losing it only m
 `POSTGRES_PASSWORD` later does not change it inside an existing database.
 `secret/scopeo/keys`: `RADARR_API_KEY`, `SONARR_API_KEY`, `SEERR_API_KEY`, by hand, only for cancelling requests and
 deleting titles. Optional: without it those buttons are hidden. After a change: restart the pod.
+Secret `scopeo-helper` (`HELPER_ASK_KEY`, `HELPER_SWITCH_KEY`, `HELPER_LOOKUP_KEY`): random, made by hand with kubectl, not in git or
+OpenBao, for the film helper (administrators only). The same values are in namespace `assistant`. Lost: make new ones in both places. The helper
+also needs its two addresses in `app.yaml`; without all of it the button is not there.
 
 ## Network policy
-In from cloudflared and node probes only; out to DNS, its database, Seerr, Radarr and Sonarr only (`networkpolicy.yaml`, whose node list lacks
+In from cloudflared and node probes, and on port 8001 from `scopeo-talk` in `assistant`; out also to `scopeo-talk` and `scopeo-copies` there; out to DNS, its database, Seerr, Radarr and Sonarr only (`networkpolicy.yaml`, whose node list lacks
 worker-03/04; the daily job may also reach the internet over HTTPS, `cinema.yaml`), plus `apps/platform/network-policies/scopeo-seerr.yaml` in `media`.
 
 ## How to restart

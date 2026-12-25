@@ -10,6 +10,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-25 | change [network] | VPN gateway prepared, not started | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-3) |
 | 2026-12-25 | change [network] | VPN gateway live (2026-12-25, Cédric asked and made the key in OpenBao) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-4) |
 | 2026-12-25 | change [network] | Second search engine `searxng-home` that searches from the home address | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-5) |
+| 2026-12-25 | change [app-change] | Scopeo 0.11.1 -> 0.12.0 with the film helper, still off, plus port 8001 and network rules to and from `scop... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-6) |
 | 2026-12-25 | incident | Flux could not build any app: a ConfigMap used .png files | [incidents/2026-12-25-flux-build-failed-png.md](incidents/2026-12-25-flux-build-failed-png.md) |
 | 2026-12-25 | incident | FlareSolverr took two minutes to start behind the VPN gateway | [incidents/2026-12-25-flaresolverr-two-minute-start.md](incidents/2026-12-25-flaresolverr-two-minute-start.md) |
 | 2026-12-25 | incident | A DNS server on k3s-worker-01 does not exist (1.1.1.111) | [incidents/2026-12-25-worker-01-dns-typo.md](incidents/2026-12-25-worker-01-dns-typo.md) |

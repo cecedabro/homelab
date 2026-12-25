@@ -124,6 +124,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-24 | Assistant: new images for `reader`, `web` and `hands` | [changes-2026-12.md](changes-2026-12.md#2026-12-24-25) |
 | 2026-12-24 | Scopeo 0.11.0 -> 0.11.1 (2026-12-24, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-24-26) |
 | 2026-12-25 | Atlas opens with Face ID (2026-12-25, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-25-1) |
+| 2026-12-25 | Scopeo 0.11.1 -> 0.12.0 with the film helper, still off, plus port 8001 and network rules to and from `scop... | [changes-2026-12.md](changes-2026-12.md#2026-12-25-6) |
 
 ## [incident]
 

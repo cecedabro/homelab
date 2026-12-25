@@ -9,6 +9,9 @@ spec:
     - name: http
       port: 80
       targetPort: http
+    - name: lookup   # for the film helper's service in namespace assistant, with a key; not behind the tunnel
+      port: 8001
+      targetPort: lookup
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -43,15 +46,20 @@ spec:
                     values: [k3s-gpu-01]
       containers:
         - name: app
-          image: ghcr.io/cecedabro/scopeo:0.11.1
+          image: ghcr.io/cecedabro/scopeo:0.12.0
           ports:
             - name: http
               containerPort: 8000
+            - name: lookup
+              containerPort: 8001
           envFrom:
             - secretRef:
                 name: scopeo-app
             - secretRef:
                 name: scopeo-keys
+                optional: true
+            - secretRef:   # the film helper; made by hand, see README
+                name: scopeo-helper
                 optional: true
           env:
             - name: BASE_URL

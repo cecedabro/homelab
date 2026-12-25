@@ -27,6 +27,12 @@ spec:
         - ipBlock: {cidr: 10.42.7.1/32}
       ports:
         - {protocol: TCP, port: 8000}
+    # the film helper's look-ups
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}
+          podSelector: {matchLabels: {app: scopeo-talk}}
+      ports:
+        - {protocol: TCP, port: 8001}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -75,3 +81,23 @@ spec:
           podSelector: {matchLabels: {app.kubernetes.io/name: sonarr}}
       ports:
         - {protocol: TCP, port: 8989}
+---
+# Only the app itself, not the daily job: asking the film helper, and its switch door.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: helper-egress
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}
+          podSelector: {matchLabels: {app: scopeo-talk}}
+      ports:
+        - {protocol: TCP, port: 8080}
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}
+          podSelector: {matchLabels: {app: scopeo-copies}}
+      ports:
+        - {protocol: TCP, port: 8081}

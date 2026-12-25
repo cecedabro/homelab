@@ -20,7 +20,7 @@ Dewdrop cannot read these pages. Search results and their short texts still come
 These sites refuse the Python client itself, not the address. Hypothesis: they recognise how it sets up the connection. Not proven.
 
 ## Fix
-PubMed: articles now come from the PubMed service instead of the website (local-ai-agent, branch `dewdrop-privacy`; live once merged).
+PubMed: articles now come from the PubMed service instead of the website (local-ai-agent, PR 96, live since 2026-12-25 in 0.1.44).
 Wikipedia: open. Its robot policy asks for a contact address, and the owner chooses which one. Then: use Wikipedia's own API in the way its robot policy asks, not by posing as
 a browser.
 

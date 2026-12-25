@@ -271,6 +271,16 @@ extraScrapeConfigs: |
       - {source_labels: [__param_target], target_label: instance}
       - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
   # Internet and DNS health: can the cluster resolve names (CoreDNS, then the upstream resolvers) and reach the internet?
+  - job_name: probe-vpn-gateway
+    metrics_path: /probe
+    params: {module: [vpn_gateway]}
+    scrape_interval: 60s
+    static_configs:
+      - targets: ["https://am.i.mullvad.net/connected"]
+    relabel_configs:
+      - {source_labels: [__address__], target_label: __param_target}
+      - {source_labels: [__param_target], target_label: instance}
+      - {target_label: __address__, replacement: "blackbox-exporter.monitoring.svc.cluster.local:9115"}
   - job_name: probe-dns
     metrics_path: /probe
     params: {module: [dns_a]}
@@ -580,6 +590,13 @@ serverFiles:
             labels: {severity: critical}
             annotations:
               summary: "qBittorrent pod {{ $labels.pod }} has NO tun0 (VPN) interface. Check gluetun now (docs/runbooks/media-stack.md)."
+          - alert: VpnGatewayDown
+            # apps behind the gateway have no other way out, so they are offline, not exposed
+            expr: probe_success{job="probe-vpn-gateway"} == 0
+            for: 10m
+            labels: {severity: warning}
+            annotations:
+              summary: "The VPN gateway does not work for 10m: Prowlarr, SearXNG, Dewdrop's web pages and Bazarr have no internet. See apps/platform/vpn-gateway/README.md."
           - alert: ClusterDnsFailing
             expr: probe_success{job="probe-dns",resolver="coredns"} == 0
             for: 5m

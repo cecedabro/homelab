@@ -1,4 +1,4 @@
-# In: only the apps on this list. Out: only WireGuard to the internet. So even if gluetun's own firewall fails, nothing
+# In: only the apps on this list, and the uptime check. Out: only WireGuard to the internet. So even if gluetun's own firewall fails, nothing
 # can leave from the home address, and nobody can use the proxy to reach other pods or the home network.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -20,6 +20,8 @@ spec:
           podSelector: {matchLabels: {app: dewdrop}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}
           podSelector: {matchLabels: {app: web}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}} # the check behind VpnGatewayDown
+          podSelector: {matchLabels: {app: blackbox-exporter}}
       ports:
         - {protocol: TCP, port: 8888}
   egress:

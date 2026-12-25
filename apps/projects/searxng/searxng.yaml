@@ -17,6 +17,10 @@ data:
       port: 8080
       limiter: false
       image_proxy: false
+    # Everything leaves through Mullvad (apps/platform/vpn-gateway). The NetworkPolicy below allows no other way out.
+    outgoing:
+      proxies:
+        all://: [http://vpn-gateway.vpn-gateway.svc.cluster.local:8888]
     ui:
       static_use_hash: true
 ---
@@ -81,8 +85,8 @@ spec:
         - name: cache
           emptyDir: {}
 ---
-# Ingress: only the dewdrop namespace (+ kubelet/node addresses for probes). Egress: DNS and public HTTP(S)
-# for the search engines (no FQDN filtering in kube-router, so all public 80/443).
+# Ingress: only the dewdrop namespace (+ kubelet/node addresses for probes). Egress: DNS and the VPN
+# gateway only, so a search can never leave from the home address.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata: {name: searxng}
@@ -115,9 +119,7 @@ spec:
         - {protocol: UDP, port: 53}
         - {protocol: TCP, port: 53}
     - to:
-        - ipBlock:
-            cidr: 0.0.0.0/0
-            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}
+          podSelector: {matchLabels: {app: vpn-gateway}}
       ports:
-        - {protocol: TCP, port: 443}
-        - {protocol: TCP, port: 80}
+        - {protocol: TCP, port: 8888}

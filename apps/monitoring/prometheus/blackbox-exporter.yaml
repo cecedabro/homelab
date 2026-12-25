@@ -30,6 +30,16 @@ data:
           valid_status_codes: [200, 204, 301, 302, 303, 307, 308, 401, 403, 404]
           preferred_ip_protocol: ip4
           ip_protocol_fallback: false
+      # through the VPN gateway: Mullvad itself confirms that the request came from its network
+      vpn_gateway:
+        prober: http
+        timeout: 10s
+        http:
+          method: GET
+          proxy_url: http://vpn-gateway.vpn-gateway.svc.cluster.local:8888
+          skip_resolve_phase_with_proxy: true
+          valid_status_codes: [200]
+          fail_if_body_not_matches_regexp: ["You are connected to Mullvad"]
       # DNS answers an A query for a well-known name
       dns_a:
         prober: dns

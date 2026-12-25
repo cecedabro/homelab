@@ -18,7 +18,7 @@ def items(n):
 def git(*a): return subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True, check=True).stdout.strip()
 SHA = git('rev-parse', 'HEAD'); FILES = set(git('ls-files').splitlines())
 # line numbers are only right when the files are the committed ones
-DIRTY = [l[3:] for l in git('status', '--porcelain', 'apps', 'docs', 'clusters', 'README.md').splitlines()]
+DIRTY = [l[2:].strip() for l in git('status', '--porcelain', 'apps', 'docs', 'clusters', 'README.md').splitlines()]
 COLLECTED = open(f'{RAW}/collected-at.txt').read().strip()
 def mask(s):
     s = re.sub(r'\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b(?!/)', '(Tailscale address)', str(s))
@@ -33,7 +33,8 @@ def src(kind, ref, line=None):
     return _si[k]
 def live(kind, ns, name, field=''): return src('live', f"kubectl get {kind} {name}" + (f" -n {ns}" if ns else '') + (f"  →  {field}" if field else ''))
 def metric(q): return src('metric', q)
-def ssh(node, cmd): return src('ssh', f'{node}: {cmd}')
+HOSTDAY = dict(l.split('\t') for l in open(f'{RAW}/host-dates.tsv').read().splitlines()) if os.path.exists(f'{RAW}/host-dates.tsv') else {}
+def ssh(node, cmd): return src('ssh', f'{node}: {cmd}' + (f'  (read on {HOSTDAY[node]})' if node in HOSTDAY else ''))
 def rule(t): return src('rule', t)
 _txt = {}
 def text(f):
@@ -134,5 +135,6 @@ PLATFORM = {'kube-system','flux-system','openbao','external-secrets','cert-manag
 nss = items('namespaces'); NSL = {n['metadata']['name']: lab(n) for n in nss}
 exec(open(HERE + '/extract.py').read())
 exec(open(HERE + '/curate.py').read())
+exec(open(HERE + '/flow.py').read())
 exec(open(HERE + '/gaps.py').read())
 exec(open(HERE + '/render.py').read())

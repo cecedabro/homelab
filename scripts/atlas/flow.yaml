@@ -1,0 +1,141 @@
+# The traffic view: how apps are grouped, which way out they use, who can see what, and the routes.
+# Grouping is a choice made for the page. Everything else needs a cite ("file :: exact quote"), a live check, or `general: true`.
+groups:
+  - {id: media, name: "Films, series and music", icon: film, ns: [media, scopeo]}
+  - {id: ruilingen, name: Ruilingen, icon: people, ns: [ruilingen, ruilingen-test]}
+  - {id: ai, name: AI and assistant, icon: spark, ns: [assistant, ai-agent, ai-waker, dewdrop, searxng, open-webui]}
+  - {id: projects, name: Own projects, icon: tools, ns: [weatherstation, woodshed, scrum-agent, portfolio, hva]}
+  - {id: games, name: Minecraft, icon: game, ns: [minecraft]}
+  - {id: files, name: Files and pages, icon: folder, ns: [nextcloud, homepage, portainer, atlas]}
+  - {id: watch, name: Monitoring, icon: chart, ns: [monitoring], platform: true}
+  - {id: updates, name: Updates, icon: sync, ns: [flux-system, system-upgrade], platform: true}
+  - {id: keys, name: Secrets and certificates, icon: key, ns: [openbao, external-secrets, cert-manager], platform: true}
+  - {id: disks, name: Storage and backups, icon: disk, ns: [longhorn-system], platform: true}
+  - {id: core, name: Cluster and network, icon: cube, ns: [kube-system, metallb-system, cloudflare], platform: true}
+
+# which way a destination is reached. Everything not listed here leaves from the home address
+ways:
+  - {id: home, name: Your home address, icon: house, sub: "the normal way out"}
+  - {id: mullvad, name: Mullvad VPN, icon: shield, sub: "only torrents", to: [ext/mullvad, ext/peers]}
+  - {id: tunnel, name: Cloudflare Tunnel, icon: cloud, sub: "answers to visitors", to: [ext/cf-tunnel]}
+  - {id: tailscale, name: Tailscale, icon: link, sub: "your own devices", to: [ext/tailscale]}
+
+sees:   # who can see what, per way out. {dns} and {vpn} are filled in from live checks
+  home:
+    - {who: The site itself, t: "Your home's public address, and what the app asks for.", general: true}
+    - {who: Your internet provider, t: "Which address you contact, when, and how much. With https not the content, but often still the name of the site.", general: true}
+    - {who: dns}
+  mullvad:
+    - {who: Trackers and peers, t: "{vpn}", live: vpn}
+    - {who: Your internet provider, t: "One encrypted connection to Mullvad, and how much goes through. Not that it is torrents.", cite: "apps/media/qbittorrent/deployment.yaml :: value: \"wireguard\""}
+    - {who: Mullvad, t: "That the traffic comes from your home address.", general: true}
+    - {who: DNS, t: "Lookups go encrypted through the VPN, so your provider does not see them.", live: vpndns}
+  tunnel:
+    - {who: Visitors, t: "Cloudflare's address. Not your home address.", live: publicdns}
+    - {who: Cloudflare, t: "Everything on the public sites, because it opens the https traffic before passing it on.", general: true}
+    - {who: Your internet provider, t: "An encrypted connection to Cloudflare that your cluster opened itself. No port is open at home.", cite: "docs/architecture/network.md :: the only way in from the internet; cloudflared dials out, so no port is open at home"}
+  tailscale:
+    - {who: The outside world, t: "Encrypted traffic between your own devices.", general: true}
+    - {who: Tailscale, t: "Which of your devices connect and when. Not what they say.", general: true}
+
+lookup:   # what anyone can find without touching the house
+  - {t: "The public names, and that they are behind Cloudflare.", live: publicdns}
+  - {t: "That the names under home.cedricschippers.dev point to a private address at home. It is no use from outside.", live: homedns}
+  - {t: "That there is a certificate for *.home.cedricschippers.dev. Every certificate is listed publicly. The separate app names are not in it.", cite: "apps/platform/traefik/home-certificate.yaml :: - \"*.home.cedricschippers.dev\"", general: true}
+  - {t: "Every manifest and doc of the homelab, because the repo is public. Secret values are not in it.", cite: "docs/architecture.md :: **Secrets stay out of git**, because the repo is public"}
+
+routes:   # steps are connections in the atlas; the build stops when one does not exist
+  - id: public-site
+    name: Someone opens Ruilingen
+    icon: people
+    steps:
+      - {from: ext/visitors, to: pub/ruilingen.app, t: "They type the name. It leads to Cloudflare."}
+      - {from: pub/ruilingen.app, to: ext/cf-tunnel, t: "Cloudflare answers, and looks for a way into your house."}
+      - {from: ext/cf-tunnel, to: Deployment/cloudflare/cloudflared, t: "It uses the connection that your cluster opened itself.", way: tunnel}
+      - {from: Deployment/cloudflare/cloudflared, to: Deployment/ruilingen/ruilingen, t: "Inside, the tunnel hands the request to the app."}
+      - {from: Deployment/ruilingen/ruilingen, to: StatefulSet/ruilingen/ruilingen-db, t: "The app looks things up in its database, and the answer goes back the same way."}
+  - id: watch-outside
+    name: You watch Jellyfin away from home
+    icon: film
+    steps:
+      - {from: ext/visitors, to: pub/jellyfin.cedricschippers.dev, t: "Your phone or laptop opens the public name."}
+      - {from: pub/jellyfin.cedricschippers.dev, to: ext/cf-tunnel, t: "Cloudflare receives it."}
+      - {from: ext/cf-tunnel, to: Deployment/cloudflare/cloudflared, t: "In through the tunnel. The film goes out this way too.", way: tunnel}
+      - {from: Deployment/cloudflare/cloudflared, to: Deployment/media/jellyfin, t: "Jellyfin checks your login."}
+      - {from: nasdir/movies, to: Deployment/media/jellyfin, t: "It reads the film from the NAS and streams it back."}
+  - id: watch-home
+    name: You open an app at home
+    icon: house
+    steps:
+      - {from: ext/lan, to: ip/192.168.50.100, t: "The name points to one address on your own network. Nothing leaves the house."}
+      - {from: ip/192.168.50.100, to: Deployment/kube-system/traefik, t: "Traefik opens the https and reads which name you asked for."}
+      - {from: Deployment/kube-system/traefik, to: Deployment/media/sonarr, t: "It passes you to the right app. Here, Sonarr."}
+  - id: private-road
+    name: You open a private app on the road
+    icon: phone
+    steps:
+      - {from: ext/phone, to: ext/tailscale, t: "Your phone makes an encrypted connection to your own devices.", way: tailscale}
+      - {from: ext/tailscale, to: node/k3s-cp-01, t: "It comes out on k3s-cp-01, as if you were at home."}
+      - {from: node/k3s-cp-01, to: ip/192.168.50.100, t: "From there it is the same as at home: first Traefik.", cite: "docs/architecture/network.md :: works only at home or over Tailscale"}
+      - {from: ip/192.168.50.100, to: Deployment/kube-system/traefik, t: "Traefik reads the name."}
+      - {from: Deployment/kube-system/traefik, to: Deployment/monitoring/grafana, t: "And passes you to the app. Here, Grafana."}
+  - id: grab
+    name: A new episode is downloaded
+    icon: down
+    steps:
+      - {from: StatefulSet/media/seerr, to: Deployment/media/sonarr, t: "Someone asked for a series. Seerr tells Sonarr."}
+      - {from: Deployment/media/sonarr, to: Deployment/media/prowlarr, t: "Sonarr asks Prowlarr to search."}
+      - {from: Deployment/media/prowlarr, to: ext/indexers, t: "The search goes out from your home address, not through the VPN.", way: home}
+      - {from: Deployment/media/sonarr, to: Deployment/media/qbittorrent, t: "Sonarr picks one and hands it to qBittorrent."}
+      - {from: Deployment/media/qbittorrent, to: ext/mullvad, t: "The download itself goes only through the VPN.", way: mullvad}
+      - {from: ext/mullvad, to: ext/peers, t: "Other computers see Mullvad, not you."}
+      - {from: Deployment/media/qbittorrent, to: nasdir/downloads, t: "The file lands on the NAS."}
+      - {from: Deployment/media/sonarr, to: nasdir/tv, t: "Sonarr gives it a proper name in the series folder."}
+      - {from: Deployment/media/bazarr, to: ext/subtitles, t: "Bazarr looks for subtitles, from your home address.", way: home}
+      - {from: nasdir/tv, to: Deployment/media/jellyfin, t: "Jellyfin finds it. Ready to watch."}
+  - id: chat
+    name: You ask Dewdrop something
+    icon: spark
+    steps:
+      - {from: ext/visitors, to: pub/dewdrop.cedricschippers.dev, t: "You open the public name."}
+      - {from: pub/dewdrop.cedricschippers.dev, to: ext/cf-tunnel, t: "Cloudflare receives it."}
+      - {from: ext/cf-tunnel, to: Deployment/cloudflare/cloudflared, t: "In through the tunnel.", way: tunnel}
+      - {from: Deployment/cloudflare/cloudflared, to: Deployment/dewdrop/dewdrop, t: "Dewdrop checks your login."}
+      - {from: Deployment/dewdrop/dewdrop, to: Deployment/searxng/searxng, t: "If it needs the web, it asks SearXNG."}
+      - {from: Deployment/searxng/searxng, to: ext/search, t: "SearXNG asks the search engines, from your home address.", way: home}
+      - {from: Deployment/dewdrop/dewdrop, to: Deployment/ai-agent/agent-status, t: "The question goes to the gateway of the AI."}
+      - {from: Deployment/ai-agent/agent-status, to: ext/pc, t: "The model runs on your own PC, so the question does not go to an AI company."}
+  - id: deploy
+    name: A change goes live
+    icon: sync
+    steps:
+      - {from: Deployment/flux-system/source-controller, to: ext/github, t: "Flux looks at the repo every minute.", way: home}
+      - {from: Deployment/flux-system/source-controller, to: Deployment/flux-system/kustomize-controller, t: "It hands over what changed."}
+      - {from: Deployment/flux-system/kustomize-controller, to: k3s/api, t: "The change is given to Kubernetes, which starts the new version."}
+  - id: alert
+    name: Something breaks and you get an alert
+    icon: bell
+    steps:
+      - {from: Deployment/monitoring/prometheus-server, to: StatefulSet/monitoring/prometheus-alertmanager, t: "Prometheus sees that something is wrong."}
+      - {from: StatefulSet/monitoring/prometheus-alertmanager, to: ext/ntfy, t: "The text of the alert goes to ntfy, from your home address. Whoever knows the topic can read it.", way: home}
+      - {from: ext/ntfy, to: ext/phone, t: "Your phone shows it."}
+  - id: backup
+    name: The nightly backup
+    icon: disk
+    steps:
+      - {from: CronJob/longhorn-system/daily-backup, to: nasdir/longhorn-backups, t: "At night the volumes are copied to the NAS."}
+      - {from: nasdir/longhorn-backups, to: CronJob/kube-system/offsite-backup, t: "Later a job picks up the copies and encrypts them."}
+      - {from: CronJob/kube-system/offsite-backup, to: ext/b2, t: "They go to Backblaze. It sees how much, but cannot read it.", way: home}
+  - id: cert
+    name: The https certificate is renewed
+    icon: key
+    steps:
+      - {from: Deployment/cert-manager/cert-manager, to: ext/letsencrypt, t: "cert-manager asks for a new certificate.", way: home}
+      - {from: Deployment/cert-manager/cert-manager, to: ext/cf-dns, t: "It proves that the name is yours with a short-lived DNS record.", way: home}
+  - id: minecraft
+    name: A friend plays Minecraft
+    icon: game
+    steps:
+      - {from: ext/pi, to: ext/tailscale, t: "Players connect to a small computer at another house, which passes them on.", way: tailscale}
+      - {from: ext/pi, to: ip/192.168.50.104, t: "They arrive at the server's own address."}
+      - {from: ip/192.168.50.104, to: Deployment/minecraft/minecraft-bedrock-minecraft-bedrock, t: "And are in the game."}

@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-25 | [A DNS server on k3s-worker-01 does not exist (1.1.1.111)](2026-12-25-worker-01-dns-typo.md) | network | Open |
 | 2026-12-24 | [Scopeo: "Problem, looking into it" on every new download](2026-12-24-scopeo-problem-while-connecting.md) | scopeo | Fixed |
 | 2026-12-24 | [Assistant: "Radarr refused this" when switching to a better torrent](2026-12-24-assistant-duplicate-torrent.md) | assistant | Fixed |
 | 2026-12-24 | [Homelab terminal: the web app gets its own local address](2026-12-24-terminal-local-address.md) | assistant | Fixed |

@@ -1,5 +1,5 @@
 # Serves the homelab atlas (scripts/atlas) at https://atlas.home.cedricschippers.dev, home network and Tailscale
-# only, behind the same basic-auth login as Prometheus and Longhorn.
+# only. app/server.py is the front door: Face ID (a passkey), or the same login as Prometheus and Longhorn.
 # The page is NOT in git (public repo, full map of the homelab): scripts/atlas/publish.sh puts it in ConfigMap
 # `atlas-page`. Undo: remove `- platform/atlas` from apps/kustomization.yaml and `kubectl delete ns atlas`.
 apiVersion: external-secrets.io/v1
@@ -17,43 +17,26 @@ spec:
         users: '{{ htpasswd .username .password "bcrypt" }}'
   dataFrom: [{extract: {key: monitoring/dashboard-login}}]
 ---
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata: {name: basic-auth}
-spec:
-  basicAuth: {secret: dashboard-basic-auth, removeHeader: true}
----
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: atlas
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
-    traefik.ingress.kubernetes.io/router.middlewares: atlas-basic-auth@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:
     - host: atlas.home.cedricschippers.dev
       http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: atlas, port: {number: 80}}}}]}
 ---
+# passkeys (public keys only) and sessions (hashed). Lost it? Sign in with the password and turn Face ID on again.
 apiVersion: v1
-kind: ConfigMap
-metadata: {name: atlas-nginx}
-data:
-  default.conf: |
-    server {
-      listen 8080;
-      root /page;
-      # the page is stored compressed; gunzip is for the odd client that cannot read that
-      gzip_static always;
-      gunzip on;
-      add_header Cache-Control "no-cache" always;
-      add_header X-Robots-Tag "noindex" always;
-      location = / { rewrite ^ /index.html last; }   # not try_files: only index.html.gz exists
-      location = /index.html { }
-      location = /healthz { access_log off; default_type text/plain; return 200 "ok\n"; }
-      location / { return 404; }
-    }
+kind: PersistentVolumeClaim
+metadata: {name: atlas-data}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources: {requests: {storage: 1Gi}}
 ---
 apiVersion: v1
 kind: Service
@@ -68,6 +51,7 @@ kind: Deployment
 metadata: {name: atlas}
 spec:
   replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 0, maxUnavailable: 1}}   # old pod first: one SQLite file on one volume
   selector:
     matchLabels: {app: atlas}
   template:
@@ -78,12 +62,19 @@ spec:
       enableServiceLinks: false
       securityContext:
         runAsNonRoot: true
-        runAsUser: 101
-        runAsGroup: 101
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
         seccompProfile: {type: RuntimeDefault}
       containers:
-        - name: nginx
-          image: nginxinc/nginx-unprivileged:1.30.6-alpine-slim@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6
+        - name: door
+          # Dewdrop's own public image, only for its Python libraries (fastapi, uvicorn, webauthn). The code is in app/
+          image: ghcr.io/cecedabro/local-ai-agent-chat:0.1.33@sha256:8415b73a38fd0f82c17543c406636a9a6cdbcbce02714280a20a94ec39711dfa
+          command: [python, -W, ignore, -m, uvicorn, "server:app", --app-dir, /app, --host, 0.0.0.0, --port, "8080", --no-access-log, --no-server-header]
+          workingDir: /app
+          env:
+            - {name: ORIGIN, value: "https://atlas.home.cedricschippers.dev"}
+            - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
           ports:
             - {name: http, containerPort: 8080}
           readinessProbe:
@@ -98,17 +89,23 @@ spec:
             readOnlyRootFilesystem: true
             capabilities: {drop: [ALL]}
           resources:
-            requests: {cpu: 5m, memory: 16Mi}
-            limits: {memory: 64Mi}
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {memory: 192Mi}
           volumeMounts:
-            - {name: conf, mountPath: /etc/nginx/conf.d, readOnly: true}
+            - {name: app, mountPath: /app, readOnly: true}
             - {name: page, mountPath: /page, readOnly: true}
+            - {name: login, mountPath: /login, readOnly: true}
+            - {name: data, mountPath: /data}
             - {name: tmp, mountPath: /tmp}
       volumes:
-        - name: conf
-          configMap: {name: atlas-nginx}
+        - name: app
+          configMap: {name: atlas-app}
         - name: page
           configMap: {name: atlas-page, optional: true}
+        - name: login
+          secret: {secretName: dashboard-basic-auth}
+        - name: data
+          persistentVolumeClaim: {claimName: atlas-data}
         - name: tmp
           emptyDir: {}
 ---

@@ -28,15 +28,22 @@ for i in ids:
     if G2N[i]: o['gp'] = sorted(set(G2N[i]))
     out.append(o)
 el = [[IX[e['a']], IX[e['b']], FAM[e['kind']], e['label'], e['src'], {'a': 1, 'b': 2}.get(e['dep'], 0), 1 if e['hard'] else 0, e['kind']] for e in EDGES.values()]
+ix = lambda l, *k: [[IX[v] if j in k else v for j, v in enumerate(x)] for x in l]
+FLOW = dict(at=CONN['at'], read=len(CONN['read']), unread=[x.split('/')[0] + '/' + (POD_WL.get(tuple(x.split('/')), x).split('/')[-1]) for x in CONN['unread']], skipped=len(CONN['skipped']), secs=CONN['seconds'],
+    groups=[dict(id=g['id'], name=g['name'], icon=g['icon'], p=bool(g.get('platform')), m=[IX[i] for i in sorted(SHOW) if NSG[WL[i]['ns']] == g['id']]) for g in FL['groups']],
+    who=[{**w, 'node': IX[w['node']]} for w in WHO], whol=WHOL, doors=[{**d, 'node': IX[d['node']] if d['node'] else None} for d in DOORS], ways=[dict(id=w['id'], name=w['name'], icon=w['icon'], sub=w['sub']) for w in FL['ways']],
+    inl=ix(INL, 1), out=ix(OUTL, 0, 2), calls=ix(CALLS, 0, 1), data=ix(DATA, 0, 1), reach={IX[i]: [v[0], v[1]] for i, v in REACH.items() if i in SHOW}, tot={IX[i]: v for i, v in TOT.items()},
+    sees=SEES, lookup=LOOKUP, routes=[{**x, 'steps': [{**s, 'a': IX[s['a']], 'b': IX[s['b']]} for s in x['steps']]} for x in ROUTES])
 cap = []
 for n in IP:
     d = next(iter((lhn[n]['status'].get('diskStatus') or {}).values())); cap.append(dict(i=IX['node/' + n], mem=mem.get(n), pods=sum(v for (a, b), v in podmem.items() if any(x['metadata']['name'] == b and ns_of(x) == a and x['spec'].get('nodeName') == n for x in PODS)), max=d['storageMaximum'], prom=d['storageScheduled'], free=d['storageAvailable']))
-data = dict(sha=SHA, at=COLLECTED, layers=LAYERS, gloss=CUR['glossary'], nodes=out, edges=el, src=SRC, gaps=GAPS, open=OPEN, ns=nsl, mx=MX, cap=cap, capsrc=[metric('container_memory_working_set_bytes'), live('nodes.longhorn.io', 'longhorn-system', '…', 'status.diskStatus')])
+data = dict(sha=SHA, at=COLLECTED, layers=LAYERS, gloss=CUR['glossary'], nodes=out, edges=el, src=SRC, gaps=GAPS, open=OPEN, ns=nsl, mx=MX, flow=FLOW, cap=cap, capsrc=[metric('container_memory_working_set_bytes'), live('nodes.longhorn.io', 'longhorn-system', '…', 'status.diskStatus')])
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 # last safety net: nothing that looks like a private address, key or token may be in the page
 for pat in (r'(?<![\d.])100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+(?!/)', r'\.ts\.net', r'BEGIN [A-Z ]*PRIVATE', r'gh[pousr]_[A-Za-z0-9]{20}', r'tskey-', r'eyJ[A-Za-z0-9_-]{20}', r'hvs\.', r'ntfy\.sh/\w'):
     m_ = re.search(pat, blob); assert not m_, ('private value in page', pat, blob[max(0, m_.start()-60):m_.end()+20])
-html = open(HERE + '/page.html').read(); assert html.count('/*DATA*/null') == 1
+if os.environ.get('ATLAS_DUMP'): open(os.environ['ATLAS_DUMP'], 'w').write(json.dumps(data))
+html = open(HERE + '/page.html').read().replace('/*FLOWCSS*/', open(HERE + '/flow.css').read()).replace('/*FLOWJS*/', open(HERE + '/flow.js').read()); assert html.count('/*DATA*/null') == 1
 js = html.split('<script>')[1].split('</script>')[0].replace('/*DATA*/null', '{}')
 if shutil.which('node'):   # never write a page with a typo in its script
     c = subprocess.run(['node', '--check', '-'], input=js, text=True, capture_output=True); assert c.returncode == 0, c.stderr[:600]

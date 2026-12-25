@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Atlas"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#e9eef2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0c1219">
 <title>Homelab atlas</title>
 <style>
 :root{color-scheme:light;--bg:#e9eef2;--slab:#f8fafb;--slab2:#ffffff;--ink:#16212b;--ink2:#51606d;--ink3:#6f7f8c;--line:#d2dbe2;--dot:#a3b3c0;--hover:#e3ebf1;
@@ -201,6 +203,7 @@ table{border-collapse:collapse;font-size:14px}
 .slab{grid-template-columns:minmax(0,1fr)}.slab>button{padding:9px 12px 2px}.slab p{display:none}.slab.open p{display:block}.field{padding:7px 12px 11px}.dot{width:13px;height:13px}.grp{gap:5px}
 .lay{grid-template-columns:minmax(0,1fr);gap:14px}.lay menu{position:static;flex-direction:row;overflow-x:auto}.lay menu button{white-space:nowrap}
 .dwrap{grid-template-columns:minmax(0,1fr);gap:26px}.dwrap svg{display:none}.row{grid-template-columns:minmax(0,1fr)}.page h1{font-size:25px}}
+/*FLOWCSS*/
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -225,29 +228,32 @@ const byId=new Map(N.map((n,i)=>[n.id,i])),outE=N.map(()=>[]),inE=N.map(()=>[]);
 E.forEach((e,i)=>{outE[e[0]].push(i);inE[e[1]].push(i)});
 const S={view:'map',sel:null,hover:null,mode:'explore',trace:'direct',fam:[1,1,1,1,1,1],open:new Set(),gaps:false,sim:null,ambient:!calm};
 /* ---------- sources ---------- */
-const SK={live:'Live cluster',git:'Code',doc:'Docs',metric:'Measured',ssh:'Read on the machine',rule:'Worked out'};
+const SK={seen:'Seen live',live:'Live cluster',git:'Code',doc:'Docs',metric:'Measured',ssh:'Read on the machine',rule:'Worked out'};
 function src(i){const [k,r,l]=D.src[i];
  if(k=='git'||k=='doc')return `<a class="src" target="_blank" rel="noopener" href="https://github.com/cecedabro/homelab/blob/${D.sha}/${encodeURI(r)}${r.endsWith('.md')?'?plain=1':''}#L${l}"><em>${SK[k]}</em>${esc(r)}:${l}</a>`;
- if(k=='live')return `<button class="src" data-copy="${esc(r.split('  →  ')[0])}" title="Copy this command"><em>${SK[k]}</em>${esc(r)}</button>`;
+ if(k=='live'||k=='seen')return `<button class="src" data-copy="${esc(r.split('  →  ')[0])}" title="Copy this command"><em>${SK[k]}</em>${esc(r)}</button>`;
  return `<span class="src"><em>${SK[k]}</em>${esc(r)}</span>`}
 const srcs=a=>a.slice(0,3).map(src).join('')+(a.length>3?`<span class="src">and ${a.length-3} more</span>`:'');
 const link=i=>`<button class="to" data-go="${i}">${esc(N[i].n)}</button>`;
 const where=n=>n.ns&&n.ns!=n.n?n.ns:n.s;
 /* ---------- routes ---------- */
-const VIEWS={map:'Map',layers:'Layers',talk:'Who may connect',gaps:'Gaps',sources:'Sources'};
-$('nav').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button data-view="${k}">${v}</button>`).join('');
+const VIEWS={flow:'Traffic',see:'What the internet sees',map:'Everything',layers:'Layers',talk:'Who may connect',gaps:'Gaps',sources:'Sources'},XTRA=['layers','talk','sources'],ACC=location.protocol=='https:';
+/*FLOWJS*/
+$('nav').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button data-view="${k}"${XTRA.includes(k)?' class="xtra"':''}>${ico({flow:'flow',see:'eye',map:'dots',gaps:'warn'}[k])}${k=='see'&&innerWidth<=720?'Who sees it':v}</button>`).join('')+`<button id="more">${ico('menu')}More</button>`;if(ACC)$('#theme').insertAdjacentHTML('afterend','<a class="acc" href="/account">Face ID and lock</a>');
 function go(h){if(location.hash==h)route();else location.hash=h}
 function route(){const h=decodeURIComponent(location.hash.slice(1)),[v,...r]=h.split('/'),a=r.join('/');
  $('#dia').hidden=true;$('#dia').innerHTML='';document.body.style.overflow='';hideTip();
  if(v=='c'&&byId.has(a)){S.sel=byId.get(a);S.mode='explore';S.sim=null;show('map');peek()}
  else if(v=='d'&&byId.has(a)){if(S.view!='map'||!$('#map'))show('map');diagram(byId.get(a))}
  else if(v=='break'){S.mode='break';S.sel=byId.has(a)?byId.get(a):null;S.sim=S.sel==null?null:simulate(S.sel);show('map')}
+ else if(v=='flow'){const[t,...x]=r,w=x.join('/');FS={tab:TAB[t]?t:FS.tab,at:G.has(w)||byId.has(w)&&gOf.has(byId.get(w))?w:null,sel:null,b:null};show('flow')}
  else if(v in VIEWS){if(v=='map'){S.sel=null;S.mode='explore';S.sim=null}show(v,a)}
- else show('map')}
+ else{FS={tab:'in',at:null,sel:null,b:null};show('flow')}}
 function show(v,a){S.view=v;$$('nav button').forEach(b=>b.toggleAttribute('aria-current',false)||(b.dataset.view==v&&b.setAttribute('aria-current','page')));
  $('#cv').style.display=v=='map'?'':'none';
  if(v=='map'){if(!$('#map'))buildMap();refresh()}
- else{els=[];$('#main').innerHTML={layers:pLayers,talk:pTalk,gaps:pGaps,sources:pSources}[v](a);if(v=='talk')wireTalk();scrollTo(0,0)}}
+ else if(v=='flow'){els=[];S.sel=null;pFlow()}
+ else{els=[];S.sel=null;$('#main').innerHTML={see:pSee,layers:pLayers,talk:pTalk,gaps:pGaps,sources:pSources}[v](a);if(v=='talk')wireTalk();if(v=='see')steps();scrollTo(0,0)}}
 // on a phone the panel covers the lower half: bring the chosen dot above it
 function peek(){if(innerWidth<=1000&&S.sel!=null)setTimeout(()=>{const r=els[S.sel]?.getBoundingClientRect();if(r)scrollBy({top:r.top-innerHeight*.3,behavior:calm?'auto':'smooth'})},60)}
 /* ---------- map ---------- */
@@ -313,7 +319,7 @@ const lim=(a,n,f,id)=>a.slice(0,n).map(f).join('')+(a.length>n?`<div hidden id="
 function rels(i){let h='';
  const rel=(ks,out)=>FAM.map((f,fi)=>{const a=ks.filter(k=>E[k][2]==fi);return a.length?lim(a,8,k=>{const e=E[k],o=out?e[1]:e[0];return`<div class="rel" data-hot="${o}"><i class="fam" style="--c:var(--f${fi})" title="${f}"></i><div>${out?`<small>${esc(e[3])||'connected to'}</small>${link(o)}`:`${link(o)}<small>${esc(e[3])||'connected'}</small>`}${srcs(e[4])}</div></div>`},'m'+i+(out?'o':'i')+fi):''}).join('');
  if(inE[i].length)h+=`<h3>Comes in from (${inE[i].length})</h3>`+rel(inE[i],false);if(outE[i].length)h+=`<h3>Goes out to (${outE[i].length})</h3>`+rel(outE[i],true);return h||'<h3>Connections</h3><p class="sub">No connection found in the cluster, the code or the docs.</p>'}
-function facts(n){const g=new Map();n.f.forEach(f=>(g.get(f[0])||g.set(f[0],[]).get(f[0])).push(f));return['About','Facts','Rights','Backup','Where it comes from'].filter(k=>g.has(k)).map(k=>`<h3>${k}</h3><dl>${g.get(k).map(f=>`<div class="fact"><dt>${esc(f[1])}</dt><dd>${esc(f[2])}${src(f[3])}</dd></div>`).join('')}</dl>`).join('')}
+function facts(n){const g=new Map();n.f.forEach(f=>(g.get(f[0])||g.set(f[0],[]).get(f[0])).push(f));return['About','Traffic','Facts','Rights','Backup','Where it comes from'].filter(k=>g.has(k)).map(k=>`<h3>${k}</h3><dl>${g.get(k).map(f=>`<div class="fact"><dt>${esc(f[1])}</dt><dd>${esc(f[2])}${src(f[3])}</dd></div>`).join('')}</dl>`).join('')}
 function ctr(n){if(!n.c||!n.c.length)return'';return`<h3>Containers (${n.c.length})</h3>`+n.c.map(c=>{const r=(o,k)=>o[k]||'none';return`<div class="ctr"><b>${esc(c.name)}</b> <span class="sub">${c.role=='main'?'':c.role}</span><br><code>${esc(c.image)}</code>${src(c.src)}<div class="tags"><span class="tag">memory: asks ${r(c.req,'memory')}, max ${r(c.lim,'memory')}</span><span class="tag">cpu: asks ${r(c.req,'cpu')}</span>${c.ports.map(p=>`<span class="tag">port ${esc(p)}</span>`).join('')}<span class="tag">${c.ready||c.alive?'has a health check':'no health check'}</span>${c.priv?'<span class="tag warn">privileged</span>':''}${c.caps.map(x=>`<span class="tag warn">${esc(x)}</span>`).join('')}${c.nonroot?'<span class="tag">not root</span>':''}${c.ro?'<span class="tag">read-only disk</span>':''}${c.gpu?'<span class="tag">GPU</span>':''}</div>${c.mounts.length?`<div class="tags">${c.mounts.map(m=>`<span class="tag">${esc(m.at)}${m.sub?' ← '+esc(m.sub):''}${m.ro?' (read-only)':''}</span>`).join('')}</div>`:''}${src(c.live)}</div>`}).join('')}
 function may(n){if(n.k!='workload')return'';if(n.open)return`<h3>Who may connect to it</h3><p class="sub">Every pod in the cluster. No firewall rule guards it.</p>`;if(!n.may)return'';return`<h3>Who may connect to it (${n.may.length} apps)</h3><p class="sub" style="margin-bottom:6px">Allowed by the firewall rules. That does not mean they do it.</p>`+lim(n.may,10,i=>`<div>${link(i)} <span class="sub">${esc(N[i].ns)}</span></div>`,'may')}
 function side(){const s=$('#side'),st=$('.stage'),i=S.sel;st.classList.toggle('with',i!=null);s.hidden=i==null;if(i==null){s.dataset.i='';return}
@@ -346,9 +352,9 @@ function wireTalk(){const t=$('.mx');t.onpointerover=e=>{const m=e.target.datase
 let sev=null;const SN={high:'Important',medium:'Worth fixing',low:'Small',info:'Good to know'};
 function pGaps(a){const c=k=>D.gaps.filter(g=>g.sev==k).length;return`<div class="page"><h1>Gaps</h1><p class="lead">Found by comparing what runs, what is in git and what the docs say. Every finding shows its evidence and how it was checked. Nothing here has been changed.</p><div class="seg" style="margin-bottom:16px;flex-wrap:wrap"><button data-sev="" aria-pressed="${!sev}">All ${D.gaps.length}</button>${Object.keys(SN).map(k=>`<button data-sev="${k}" aria-pressed="${sev==k}">${SN[k]} ${c(k)}</button>`).join('')}</div>${D.gaps.map((g,i)=>sev&&g.sev!=sev?'':`<details id="g${i}"${a==i&&a!==''?' open':''}><summary><span class="sev ${g.sev}">${SN[g.sev]}</span>${esc(g.title)}<small>${esc(g.area)}, ${g.items.length}</small></summary><div class="in"><p class="gmeta">${esc(g.why)}</p><p class="gmeta"><b>Next step:</b> ${esc(g.next)}</p>${lim(g.items,12,x=>`<div class="row"><div>${x.i!=null?link(x.i)+`<div class="sub">${esc(where(N[x.i])||'')}</div>`:'<span class="sub">Not a live component</span>'}</div><div>${esc(x.t)}${src(x.src)}</div></div>`,'gi'+i)}<span class="src" style="margin-top:8px"><em>How it was checked</em>${esc(g.how)}</span></div></details>`).join('')}
  <h1 style="font-size:22px;margin-top:34px">Already on your list</h1><p class="lead">Open points that the docs themselves mention.</p>${D.open.map(o=>`<div class="row" style="grid-template-columns:1fr"><div>${esc(o.t)}${src(o.src)}</div></div>`).join('')}</div>`}
-function pSources(){const c={},f=N.reduce((a,n)=>a+n.f.length,0);N.forEach(n=>n.f.forEach(x=>{const k=D.src[x[3]][0];c[k]=(c[k]||0)+1}));const T={live:'Read from the running cluster with the kubectl command shown. Click it to copy.',git:'A manifest or settings file in the repo, with the line.',doc:'A page in the repo’s docs, with the line. The build stops if the quoted text is no longer there.',metric:'A measurement in Prometheus.',ssh:'A read-only command on the machine itself.',rule:'Worked out from other facts. The rule is written next to it.'};
+function pSources(){const c={},f=N.reduce((a,n)=>a+n.f.length,0);N.forEach(n=>n.f.forEach(x=>{const k=D.src[x[3]][0];c[k]=(c[k]||0)+1}));const T={seen:'An open connection inside a running pod, read when the atlas looked. It proves the connection exists. It does not show what was said, or how much.',live:'Read from the running cluster with the kubectl command shown. Click it to copy.',git:'A manifest or settings file in the repo, with the line.',doc:'A page in the repo’s docs, with the line. The build stops if the quoted text is no longer there.',metric:'A measurement in Prometheus.',ssh:'A read-only command on the machine itself.',rule:'Worked out from other facts. The rule is written next to it.'};
  return`<div class="page"><h1>Where everything comes from</h1><p class="lead">This atlas is built by a script. A component, fact or connection without a source is not allowed in: the build stops. Read from the cluster on ${esc(D.at.replace('T',' at ').slice(0,19))} UTC, with commit ${D.sha.slice(0,10)}.</p>${Object.entries(T).map(([k,t])=>`<div class="row"><div><b>${SK[k]}</b><div class="sub">${c[k]||0} of ${f} facts</div></div><div>${t}</div></div>`).join('')}
- <h3>What it can’t know</h3><p>Settings made in an app’s own web page, like which apps Prowlarr feeds, come from the docs. So do the router, the switch and the Cloudflare routes. If the docs are wrong there, so is the atlas. It also shows one moment: pods move, and numbers change.</p><p>Secret values are never read. Only their names are here. Tailscale names and addresses are masked.</p>
+ <h3>What it can’t know</h3><p>Settings made in an app’s own web page, like which apps Prowlarr feeds, come from the docs. So do the router, the switch and the Cloudflare routes. Those lines are dashed in the traffic view. If the docs are wrong there, so is the atlas. A short connection that was closed long before the look is missed, and addresses on the internet are counted but not kept. It also shows one moment: pods move, and numbers change.</p><p>Secret values are never read. Only their names are here. Tailscale names and addresses are masked.</p>
  <h3>Refresh it</h3><p class="pre">scripts/atlas/update.sh</p>
  <h3>Words used here</h3>${Object.entries(D.gloss).map(([k,v])=>{const x=N.filter(n=>n.k==k).length;return`<div class="row"><div><b>${esc(KN[k]||k)}</b><div class="sub">${x} in this atlas</div></div><div>${esc(v)}</div></div>`}).join('')}<span class="src" style="margin-top:8px"><em>General explanation</em>not facts about your setup</span></div>`}
 const KN={machine:'Machine',disk:'Drive',gpu:'Graphics card','network-hw':'Network equipment',node:'Node',control:'Control plane',plan:'Upgrade plan',workload:'App (workload)',job:'Scheduled job',pod:'Pod',volume:'Volume',storageclass:'Storage type',nas:'NAS',folder:'NAS folder',service:'Service',policy:'Firewall rule (NetworkPolicy)',address:'LAN address',pool:'Address pool',entry:'Traefik',host:'Home name',public:'Public name',secret:'Secret',baopath:'OpenBao path',store:'Secret store',identity:'Account (ServiceAccount)',role:'Role',middleware:'Login wall (Middleware)',cert:'Certificate',issuer:'Certificate issuer',repo:'Git repo',flux:'Flux job (Kustomization)',helmrepo:'Chart source',helmrelease:'Helm release',image:'Image',registry:'Image registry',follow:'Image policy',config:'Settings (ConfigMap)',scrape:'Measurement job',alert:'Alert',person:'People',device:'Device','service-ext':'Outside service'};
@@ -356,7 +362,7 @@ const KN={machine:'Machine',disk:'Drive',gpu:'Graphics card','network-hw':'Netwo
 let hit=0,hs=[];const q=$('#q'),hl=$('#hits');
 function find(){const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);hs=w.length?N.map((n,i)=>{const nm=n.n.toLowerCase(),t=nm+' '+(n.ns||'')+' '+(n.s||'').toLowerCase()+' '+(KN[n.k]||'').toLowerCase();return w.every(x=>t.includes(x))?[i,(nm==w[0]?0:nm.startsWith(w[0])?1:nm.includes(w[0])?2:3)*10+({workload:0,node:0,machine:0,volume:2,host:2,service:4,pod:6,image:5}[n.k]??3)]:0}).filter(Boolean).sort((a,b)=>a[1]-b[1]).slice(0,40).map(x=>x[0]):[];hit=0;hl.hidden=!w.length;hl.innerHTML=hs.map((i,j)=>`<li class="${j?'':'on'}"><button data-hit="${i}"><span>${esc(N[i].n)}</span><small>${esc(KN[N[i].k])}${N[i].ns?', '+esc(N[i].ns):''}</small></button></li>`).join('')||'<li style="padding:8px 10px" class="sub">Nothing found</li>'}
 q.oninput=find;q.onkeydown=e=>{if(e.key=='Enter'&&hs.length){pick(hs[hit])}else if(e.key=='Escape'){q.value='';find()}else if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();hit=Math.max(0,Math.min(hs.length-1,hit+(e.key=='ArrowDown'?1:-1)));$$('li',hl).forEach((l,j)=>{l.classList.toggle('on',j==hit);j==hit&&l.scrollIntoView({block:'nearest'})})}};
-function pick(i){q.value='';find();q.blur();go((S.view=='map'&&S.mode=='break'?'#break/':'#c/')+encodeURIComponent(N[i].id));setTimeout(()=>els[i]?.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'}),80)}
+function pick(i){q.value='';find();q.blur();if(S.view=='flow'&&gOf.has(i))return go('#flow/'+FS.tab+'/'+encodeURIComponent(N[i].id));go((S.view=='map'&&S.mode=='break'?'#break/':'#c/')+encodeURIComponent(N[i].id));setTimeout(()=>els[i]?.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'}),80)}
 /* ---------- events ---------- */
 const tip=$('#tip');function hideTip(){tip.classList.remove('show')}
 function showTip(i,x,y){const n=N[i];let r='';if(S.mode=='break'&&S.sim){const s=S.sim.st.get(i);r=s?`<br><span>${esc(s.t)}</span>`:'<br><span>Not affected</span>'}else if(S.sel!=null&&S.sel!=i){const k=[...outE[S.sel],...inE[S.sel]].find(k=>E[k][0]==i||E[k][1]==i);if(k!=null){const e=E[k];r=`<br><span>${esc(N[e[0]].n)} ${esc(e[3])} ${esc(N[e[1]].n)}</span>`}}
@@ -379,8 +385,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-m]'
  else if(t.id=='theme'){const r=document.documentElement,dk=getComputedStyle(r).colorScheme=='dark';r.dataset.theme=dk?'light':'dark';try{localStorage.atlasTheme=r.dataset.theme}catch{}size()}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&document.activeElement!=q){if(!$('#dia').hidden)history.back();else if(S.sel!=null)go(S.mode=='break'?'#break':'#map')}if(e.key=='/'&&document.activeElement!=q){e.preventDefault();q.focus()}});
 try{if(localStorage.atlasTheme)document.documentElement.dataset.theme=localStorage.atlasTheme}catch{}
-addEventListener('hashchange',route);addEventListener('resize',()=>{size();measureSoon();wires()});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',size);
-document.fonts?.ready.then(measureSoon);size();route();requestAnimationFrame(frame);
+addEventListener('hashchange',route);addEventListener('resize',()=>{size();measureSoon();wires();drawFlow()});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',size);
+document.fonts?.ready.then(()=>{measureSoon();drawFlow()});size();route();requestAnimationFrame(frame);
 </script>
 </body>
 </html>

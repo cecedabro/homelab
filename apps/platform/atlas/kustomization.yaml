@@ -4,3 +4,7 @@ namespace: atlas
 resources:
   - namespace.yaml
   - atlas.yaml
+configMapGenerator:
+  - name: atlas-app
+    files: [app/server.py, app/door.html, app/door.js, app/door.css, app/manifest.webmanifest, app/icon-180.png, app/icon-192.png, app/icon-512.png]
+generatorOptions: {disableNameSuffixHash: true}   # after a change in app/: kubectl delete pod -n atlas -l app=atlas

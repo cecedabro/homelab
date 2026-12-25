@@ -23,7 +23,7 @@ Secrets, they keep running while OpenBao is sealed ([decision](../decisions/0005
 | `backup/b2` | `kube-system/offsite-backup-b2` | Backblaze B2 key + rclone crypt password |
 | `kube-system/k3s-backup` | `kube-system/k3s-backup-passphrase` | k3s datastore backup encryption |
 | `monitoring/ntfy` | `monitoring/alertmanager-ntfy`, `kube-system/offsite-backup-ntfy` | alerts and the backup message |
-| `monitoring/dashboard-login` | `dashboard-login` + `dashboard-basic-auth` (monitoring, longhorn-system; atlas only the second) | basic auth; ESO generates the bcrypt htpasswd |
+| `monitoring/dashboard-login` | `dashboard-login` + `dashboard-basic-auth` (monitoring, longhorn-system; atlas only the second) | basic auth, and the password login of the atlas; ESO generates the bcrypt htpasswd |
 | `monitoring/grafana` | `monitoring/grafana-admin` | Grafana admin |
 | `monitoring/exportarr` | `monitoring/exportarr-keys` | API keys for the arr exporters |
 | `media/gluetun-mullvad` | `media/gluetun-mullvad` | VPN sidecar of qBittorrent |

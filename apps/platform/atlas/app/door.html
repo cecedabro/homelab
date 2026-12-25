@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Homelab atlas</title>
+<link rel="stylesheet" href="/door.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Atlas">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#e9eef2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0c1219">
+</head>
+<body>
+<main>
+  <img src="/icon-192.png" alt="" width="84" height="84">
+  <h1>Homelab atlas</h1>
+  <p id="msg" role="status"></p>
+  <section id="signin" hidden>
+    <button class="main" id="face">Open with Face ID</button>
+    <details id="pw"><summary>Use the password</summary>
+      <form id="form"><label>Name<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="main">Open</button><p class="small">The same login as Prometheus and Longhorn.</p></form></details>
+  </section>
+  <section id="account" hidden>
+    <a class="btn main" href="/">Open the atlas</a>
+    <h2>Face ID</h2>
+    <ul id="keys"></ul>
+    <button id="add">Turn on Face ID on this device</button>
+    <h2>Lock</h2>
+    <button id="lock">Lock now</button>
+    <button id="lockall">Lock on all devices</button>
+    <p class="small">It locks by itself after two hours without use, and at least once a day. To put it on your home screen on an iPhone, open this page in Safari, tap Share, then Add to Home Screen.</p>
+  </section>
+  <noscript>This page needs JavaScript.</noscript>
+</main>
+<script src="/door.js"></script>
+</body>
+</html>

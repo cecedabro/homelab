@@ -123,6 +123,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-24 | Scopeo 0.10.0 -> 0.11.0 (2026-12-24, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-24-24) |
 | 2026-12-24 | Assistant: new images for `reader`, `web` and `hands` | [changes-2026-12.md](changes-2026-12.md#2026-12-24-25) |
 | 2026-12-24 | Scopeo 0.11.0 -> 0.11.1 (2026-12-24, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-24-26) |
+| 2026-12-25 | Atlas opens with Face ID (2026-12-25, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-25-1) |
 
 ## [incident]
 

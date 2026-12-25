@@ -75,6 +75,11 @@ gap('high', 'Access', 'Pages without a login', 'These programs have no login of 
 blk = [(e['a'], f"{WL[e['a']]['name']} → {WL[e['b']]['name']}: {e['label']}", e['src'][0]) for e in EDGES.values() if e['kind'] == 'call' and e['a'] in WL and e['b'] in WL and allowed(e['a'], e['b'])[0] == 'blocked']
 gap('high', 'Network', 'Connections an app needs, but a rule blocks', 'The app is set up to call this, and the firewall rules do not allow it.', 'Check if the connection is still needed, then fix the rule.', blk, 'runs each known connection through the firewall rules')
 
+bdns = [('node/' + n, f'asks {ip}, which is no known DNS server', src('live', f'kubectl exec -n monitoring <node-exporter on {n}> -- cat /etc/resolv.conf')) for n, l in sorted(DNSN.items()) for ip in l if ip not in KNOWN]
+gap('medium', 'Network', 'A DNS server that does not exist', 'Programs on this machine first wait for an answer that never comes. That makes downloading images slow. If CoreDNS ever moves here, every app gets slow lookups.', 'Correct the address in the network settings of the machine (netplan). See docs/incidents/2026-12-25-worker-01-dns-typo.md.', bdns, 'compares the DNS servers of every node with a list of known ones')
+if len({tuple(sorted(l)) for l in DNSN.values()}) > 1: gap('low', 'Network', 'Machines use different DNS servers', 'Which companies see your lookups depends on the machine. A problem with one server shows up on some machines only.', 'Choose one setting for all nodes, for example the router or an encrypted DNS service.', [('node/' + n, ' and '.join(KNOWN.get(x, x) for x in l), src('live', f'kubectl exec -n monitoring <node-exporter on {n}> -- cat /etc/resolv.conf')) for n, l in sorted(DNSN.items())], 'compares /etc/resolv.conf of all nodes')
+gap('low', 'Network', 'Programs that report usage to their maker', 'They send anonymous usage numbers on their own. No secrets, but it is traffic you did not ask for.', 'Turn it off in the Helm values: analytics.reporting_enabled for Grafana, and alloy.enableReporting for Alloy.', [(x[0], 'sends usage reports to Grafana Labs', x[4][0]) for x in OUTL if x[2] == 'ext/grafana-stats'], 'looks in the logs of the programs themselves')
+gap('medium', 'Network', 'Apps that may go anywhere on the internet', 'No rule limits their outgoing traffic. If one is broken into, it can send data anywhere.', 'Start with apps that hold personal data or passwords and have no known reason to go out.', [(i, 'known: ' + ', '.join(N[x[2]]['name'] for x in OUTL if x[0] == i) if any(x[0] == i for x in OUTL) else 'nothing known or seen', s[0]) for i, (v, s) in sorted(REACH.items()) if v == 'open' and i in SHOW and WL[i]['kind'] != 'CronJob' and WL[i]['own'][0] not in ('k3s', 'longhorn') and WL[i]['ns'] not in ('metallb-system', 'kube-system')], 'looks for a rule on outgoing traffic for every app')
 # --- secrets and rights ---
 sysm = ('webhook', '-ca', 'serving', 'chart-values', 'memberlist', 'admission', 'wildcard-tls', 'letsencrypt', 'node-password')
 hand = [(f'secret/{a}/{b}', 'made by hand', live('secret', a, b, 'no ExternalSecret owns it')) for (a, b), x in SEC.items() if (a, b) not in ESMAP and not any(s in b for s in sysm)]
@@ -118,10 +123,6 @@ for i in MINE:
 for i, l in enumerate(text('apps/monitoring/prometheus/README.md').splitlines(), 1):
     m_ = re.search(r'(\d+) alert rules', l)
     if m_ and int(m_[1]) != len(ALERTS): dc.append((pw, f'the monitoring README says {m_[1]} alert rules, Prometheus has {len(ALERTS)}', fline('apps/monitoring/prometheus/README.md', i)))
-for nm, others in (('bazarr', ('sonarr', 'radarr')), ('readarr', ('qbittorrent',))):   # settings made in the app's own page: only docs can tell
-    f_ = f'apps/media/{nm}/README.md'
-    if not any(nm in l.lower() and any(o in l.lower() for o in others) and '─' in l for l in text(AP).splitlines()) and not any(o in text(f_).lower() for o in others):
-        dc.append((f'Deployment/media/{nm}', f"no doc says how {nm.title()} is linked to {' and '.join(o.title() for o in others)}, so the atlas cannot show it", fline(f_, 1)))
 for i, l in enumerate(text(PV).splitlines(), 1):
     if l.startswith('#') and '192.168.50.113/alerts' in l: dc.append(('ip/192.168.50.113', 'a comment still sends you to .113 for Prometheus; that address is Minecraft now', fline(PV, i)))
 gap('low', 'Docs', 'Docs that are behind on reality', 'Small differences, but they are how docs stop being trusted.', 'Fix the lines listed here.', dc, 'compares numbers and names in the docs with the live cluster')

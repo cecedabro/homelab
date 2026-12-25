@@ -75,7 +75,7 @@ spec:
                   - {key: kubernetes.io/hostname, operator: NotIn, values: [k3s-gpu-01]}
       containers:
         - name: browser
-          image: ghcr.io/cecedabro/local-ai-agent-browser:0.1.0 # {"$imagepolicy": "flux-system:dewdrop-browser"}
+          image: ghcr.io/cecedabro/local-ai-agent-browser:0.1.1 # {"$imagepolicy": "flux-system:dewdrop-browser"}
           ports:
             - {name: http, containerPort: 8080}
           env:
@@ -132,7 +132,7 @@ spec:
                   - {key: kubernetes.io/hostname, operator: NotIn, values: [k3s-gpu-01]}
       containers:
         - name: browser
-          image: ghcr.io/cecedabro/local-ai-agent-browser:0.1.0 # {"$imagepolicy": "flux-system:dewdrop-browser"}
+          image: ghcr.io/cecedabro/local-ai-agent-browser:0.1.1 # {"$imagepolicy": "flux-system:dewdrop-browser"}
           ports:
             - {name: http, containerPort: 8080}
           env:

@@ -488,6 +488,13 @@ serverFiles:
             labels: {severity: warning}
             annotations:
               summary: "DaemonSet {{ $labels.namespace }}/{{ $labels.daemonset }} has {{ $value }} pod(s) on nodes it does not tolerate: they will not return if deleted (docs/incidents/2026-12-24-longhorn-pods-on-tainted-nodes.md)."
+          - alert: LonghornVolumeNoRecentBackup
+            # volumes in the nightly group; the excluded ones are intentionally not backed up (see storage.md)
+            expr: time() - longhorn_volume_last_backup_at{pvc_namespace!~"assistant|ruilingen-test",pvc!="home-devbox-0"} > 2 * 86400
+            for: 1h
+            labels: {severity: warning}
+            annotations:
+              summary: "Longhorn volume {{ $labels.pvc_namespace }}/{{ $labels.pvc }} has no backup for {{ $value | humanizeDuration }} (0 backups ever shows as 56 years). Detached volumes are skipped unless allow-recurring-job-while-volume-detached is on."
           - alert: RuilingenDbDumpStale
             # hourly pg_dump of the production database
             expr: time() - max(kube_cronjob_status_last_successful_time{cronjob="ruilingen-db-dump",namespace="ruilingen"}) > 10800

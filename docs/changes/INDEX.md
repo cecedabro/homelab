@@ -232,6 +232,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-24 | Dewdrop probe moved to the 404-accepting module | [changes-2026-12.md](changes-2026-12.md#2026-12-24-16) |
 | 2026-12-24 | Alert `PrometheusDiskFilling` looks at a full day and only fires below 25% free, it was a false alarm | [changes-2026-12.md](changes-2026-12.md#2026-12-24-17) |
 | 2026-12-24 | Prometheus volume 10 to 20 Gi, history 15 to 30 days with a limit of 16 GB | [changes-2026-12.md](changes-2026-12.md#2026-12-24-19) |
+| 2026-12-25 | New alert `LonghornVolumeNoRecentBackup` | [changes-2026-12.md](changes-2026-12.md#2026-12-25-2) |
 
 ## [backup]
 

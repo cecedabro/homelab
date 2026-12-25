@@ -157,6 +157,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | `k3s-worker-03` login the same as on the older nodes | [changes-2026-12.md](changes-2026-12.md#2026-12-23-27) |
 | 2026-12-24 | k3s 1.35.5 to 1.35.12 on all six nodes, one at a time, with Traefik 3.6 to 3.8 | [changes-2026-12.md](changes-2026-12.md#2026-12-24-15) |
 | 2026-12-24 | `k3s-worker-04` login the same as on the older nodes, and the Mac's own key file off `k3s-worker-03` | [changes-2026-12.md](changes-2026-12.md#2026-12-24-23) |
+| 2026-12-25 | `k3s-worker-01` | [changes-2026-12.md](changes-2026-12.md#2026-12-25-18) |
 
 ## [storage]
 

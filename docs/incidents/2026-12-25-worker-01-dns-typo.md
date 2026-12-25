@@ -1,7 +1,7 @@
 # A DNS server on k3s-worker-01 does not exist (1.1.1.111)
 
 - **Date noticed:** 2026-12-25
-- **Status:** Open
+- **Status:** Fixed
 - **Affected:** programs on `k3s-worker-01` itself, such as pulling images. Pods are not affected while CoreDNS runs elsewhere
 - **Noticed by:** Claude, while collecting DNS servers for the atlas
 
@@ -23,11 +23,12 @@ Every lookup by the node itself can first wait up to 5 seconds. No outage was se
 Most likely a typo for `1.1.1.1` when the node was installed. Not proven: nobody noted it down.
 
 ## Fix
-Not done yet: it is a change of the node's network settings, which needs Cédric's yes. Proposed, on worker-01: correct the
-address in the file under `/etc/netplan/`, then `sudo netplan try` (it goes back by itself when the connection is lost).
+2026-12-25, approved and run by Cédric (it needs the sudo password): a small script changed the address in the network files under `/etc/netplan/`
+(and cloud-init's copy, if it has one), checked them with `netplan generate`, and changed the running setting with `resolvectl`. No network restart.
+Old files: `/root/dns-fix-backup` on worker-01.
 
 ## Verification
-After the fix, `/etc/resolv.conf` on worker-01 shows `1.1.1.1`, and the finding is gone from the atlas after `scripts/atlas/update.sh`.
+`resolvectl dns eno1` and `/etc/resolv.conf` on worker-01 show `1.1.1.1` and `8.8.8.8`, and `ghcr.io` is found. Not yet seen through a reboot.
 
 ## Next time (quick check + fix)
 1. Slow image pulls on one node only: look at `/etc/resolv.conf` there and try each server with `nslookup ghcr.io <server>`.

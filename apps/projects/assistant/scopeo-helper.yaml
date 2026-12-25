@@ -16,12 +16,13 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: talk
-          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:586f547373d5f1f3b5b5820c4c9b29e4b266660e127a47e326732cfc51c91851 # by hand, never by Flux
+          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:c2edd078ce256f45cd4f6a53ebf70db85651c36153dcc8170d24b904e575d08b # by hand, never by Flux
           env:
             - {name: TZ, value: Europe/Amsterdam}
             - {name: MODEL_URL, value: "http://model:8080"}
             - {name: COPIES_URL, value: "http://scopeo-copies:8080"}
             - {name: SCOPEO_URL, value: "http://scopeo.scopeo.svc.cluster.local:8001"}
+            - {name: WEB_URL, value: "http://web:8080"} # searches the web for it; only the search words go there
             - {name: OWNER_BUSY_URL, value: "http://agent:8082"} # the owner's own assistant goes first
           envFrom: [{secretRef: {name: scopeo-talk}}] # ASK_KEY, SCOPEO_KEY
           ports: [{containerPort: 8080}]
@@ -45,7 +46,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: copies
-          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:586f547373d5f1f3b5b5820c4c9b29e4b266660e127a47e326732cfc51c91851 # by hand, never by Flux
+          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:c2edd078ce256f45cd4f6a53ebf70db85651c36153dcc8170d24b904e575d08b # by hand, never by Flux
           env:
             - {name: TZ, value: Europe/Amsterdam}
             - {name: ROLE, value: copies}
@@ -82,8 +83,8 @@ spec:
   ingress:
     - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: scopeo}}, podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}}]
       ports: [{port: 8080}]
-  egress: # no internet
-    - {to: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [model, scopeo-copies]}]}}], ports: [{port: 8080}]}
+  egress: # no internet of its own: `web` searches for it
+    - {to: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [model, scopeo-copies, web]}]}}], ports: [{port: 8080}]}
     - {to: [{podSelector: {matchLabels: {app: agent}}}], ports: [{port: 8082}]} # says only if it is busy
     - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: scopeo}}, podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}}]
       ports: [{port: 8001}]

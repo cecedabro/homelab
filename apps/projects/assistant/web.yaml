@@ -41,7 +41,7 @@ metadata: {name: web, namespace: assistant}
 spec:
   podSelector: {matchLabels: {app: web}}
   policyTypes: [Ingress, Egress]
-  ingress: [{from: [{podSelector: {matchLabels: {app: agent}}}], ports: [{port: 8080}]}]
+  ingress: [{from: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [agent, scopeo-talk]}]}}], ports: [{port: 8080}]}]
   egress: # the VPN gateway, SearXNG, and nothing else at home; no direct way to the internet
     - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}, podSelector: {matchLabels: {app: vpn-gateway}}}], ports: [{port: 8888}]}
     - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: searxng}}}], ports: [{port: 8080}]}

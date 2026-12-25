@@ -14,7 +14,7 @@ then a passkey. The AI is a tab in the same page. Code and security model: `assi
 | `agent` (the assistant) | `agent.yaml` | none: no keys, no cluster account |
 | `web` (web search; the reader's image with `ROLE=web`) | `web.yaml` | SearXNG, and the internet only through the [VPN gateway](../../platform/vpn-gateway/README.md); no keys, no cluster account |
 | `hands` (what it may change) | `hands.yaml` | delete pods in 11 namespaces (not Ruilingen); Radarr, Sonarr and qBittorrent logins. Every change needs the owner's button |
-| `scopeo-talk` (film helper, the part that talks) | `scopeo-helper.yaml` | the model, `scopeo-copies` to look, and Scopeo's look-up port; no app logins |
+| `scopeo-talk` (film helper, the part that talks) | `scopeo-helper.yaml` | the model, `scopeo-copies` to look, Scopeo's look-up port, and `web` to search the web; no app logins |
 | `scopeo-copies` (film helper, the part with the downloads) | `scopeo-helper.yaml` | Radarr, Sonarr and qBittorrent logins; can only change to a copy that it offered itself, at most twice a day per title |
 | `model` (Qwen3.5 9B, llama.cpp) | `model.yaml` | none |
 

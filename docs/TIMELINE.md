@@ -14,6 +14,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-25 | change [secret] | Three keys between Scopeo and its film helper, made by hand with kubectl from random data, not in git or Op... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-7) |
 | 2026-12-25 | change [app-new] | Film helper for Scopeo, for Cédric's account only | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-8) |
 | 2026-12-25 | change [app-change] | Scopeo: film helper on, for administrators only | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-9) |
+| 2026-12-25 | change [network] | Dewdrop split (2026-12-25, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-10) |
 | 2026-12-25 | incident | Flux could not build any app: a ConfigMap used .png files | [incidents/2026-12-25-flux-build-failed-png.md](incidents/2026-12-25-flux-build-failed-png.md) |
 | 2026-12-25 | incident | FlareSolverr took two minutes to start behind the VPN gateway | [incidents/2026-12-25-flaresolverr-two-minute-start.md](incidents/2026-12-25-flaresolverr-two-minute-start.md) |
 | 2026-12-25 | incident | A DNS server on k3s-worker-01 does not exist (1.1.1.111) | [incidents/2026-12-25-worker-01-dns-typo.md](incidents/2026-12-25-worker-01-dns-typo.md) |

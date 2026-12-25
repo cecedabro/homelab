@@ -1,6 +1,7 @@
 # Ingress: Cloudflare tunnel (public, behind Access), Traefik/Homepage/monitoring, LAN/Tailscale, same namespace.
 # Egress: default deny. DNS, agent-status:8080 (the gateway), SearXNG, and the VPN gateway (web pages, PubMed;
-# the app also refuses private addresses itself). No direct way to the internet, so never from the home address. Undo: delete this file's objects.
+# the app also refuses private addresses itself), and public HTTP(S). Uncensored uses only the gateway and `searxng`, the other
+# profiles go out directly and use `searxng-home`. This rule cannot tell them apart: Dewdrop's own code keeps them separate. Undo: delete this file's objects.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -63,3 +64,10 @@ spec:
           podSelector: {matchLabels: {app: vpn-gateway}}
       ports:
         - {protocol: TCP, port: 8888}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+      ports:
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 80}

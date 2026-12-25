@@ -30,7 +30,7 @@ sees:   # who can see what, per way out. {dns} and {vpn} are filled in from live
     - {who: Your internet provider, t: "One encrypted connection to Mullvad, and how much goes through. Not what it is for.", cite: "apps/media/qbittorrent/deployment.yaml :: value: \"wireguard\""}
     - {who: Mullvad, t: "That the traffic comes from your home address.", general: true}
     - {who: DNS, t: "Lookups of torrents go encrypted through the VPN, so your provider does not see them.", live: vpndns}
-    - {who: DNS for Dewdrop and the assistant, t: "They look up the name of a page from home first, so your provider can still see that name. Not the visit itself.", cite: "apps/platform/vpn-gateway/README.md :: That lookup still leaves from home; the visit does not."}
+    - {who: DNS for the assistant, t: "It looks up the name of a page from home first, so your provider can still see that name. Not the visit itself.", cite: "apps/platform/vpn-gateway/README.md :: That lookup still leaves from home; the visit does not."}
   tunnel:
     - {who: Visitors, t: "Cloudflare's address. Not your home address.", live: publicdns}
     - {who: Cloudflare, t: "Everything on the public sites, because it opens the https traffic before passing it on.", general: true}
@@ -102,8 +102,8 @@ routes:   # steps are connections in the atlas; the build stops when one does no
       - {from: pub/dewdrop.cedricschippers.dev, to: ext/cf-tunnel, t: "Cloudflare receives it."}
       - {from: ext/cf-tunnel, to: Deployment/cloudflare/cloudflared, t: "In through the tunnel.", way: tunnel}
       - {from: Deployment/cloudflare/cloudflared, to: Deployment/dewdrop/dewdrop, t: "Dewdrop checks your login."}
-      - {from: Deployment/dewdrop/dewdrop, to: Deployment/searxng/searxng, t: "If it needs the web, it asks SearXNG."}
-      - {from: Deployment/searxng/searxng, to: ext/search, t: "SearXNG asks the search engines, through Mullvad.", way: mullvad}
+      - {from: Deployment/dewdrop/dewdrop, to: Deployment/searxng/searxng-home, t: "If it needs the web, it asks SearXNG. Uncensored asks another copy, which goes through Mullvad."}
+      - {from: Deployment/searxng/searxng-home, to: ext/search-home, t: "SearXNG asks the search engines, from your home address.", way: home}
       - {from: Deployment/dewdrop/dewdrop, to: Deployment/ai-agent/agent-status, t: "The question goes to the gateway of the AI."}
       - {from: Deployment/ai-agent/agent-status, to: ext/pc, t: "The model runs on your own PC, so the question does not go to an AI company."}
   - id: deploy

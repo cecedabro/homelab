@@ -27,12 +27,14 @@ of qBittorrent, two pods with one key disturb each other.
 safety: gluetun's proxy can reach pods on its own node, tested on 2026-12-25, and the policy stops that. Never remove it.
 
 ## Which app sets the proxy where
-All six have no other way out: their network policy allows DNS, what they need inside the cluster, and this gateway.
+Dewdrop uses it only for its Uncensored profile and can also go out directly; its own code keeps the two apart (`chat/coder/webroute.py`).
+The other five have no other way out: their network policy allows DNS, what they need inside the cluster, and this gateway.
 
 | App | Proxy | Policy |
 |---|---|---|
 | SearXNG | `outgoing.proxies` in `settings.yml`, `HTTPS_PROXY` for the lists it fetches at start | its own folder |
-| Dewdrop, the assistant's `web` | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | their own folders |
+| Dewdrop, Uncensored only | `VPN_PROXY_URL`, and `VPN_SEARXNG_URL` for searching | its own folder, public web also allowed |
+| The assistant's `web` | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | its own folder |
 | FlareSolverr | `PROXY_URL`; `https_proxy` for the test browser at start | `network-policies/media-vpn-only.yaml` |
 | Bazarr | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | the same |
 | Prowlarr | **by hand, not in git**: Settings > General > Proxy, HTTP, this address, port 8888, ignored addresses `*.svc.cluster.local` and the LAN addresses of FlareSolverr, Sonarr, Radarr and Readarr | the same |
@@ -49,8 +51,8 @@ Mullvad, OpenBao (at the first sync). Alert `VpnGatewayDown`: Mullvad's own test
 ## Known gotchas and incidents
 - VPN down: the apps get a timeout, not the home address. In a test the health check still said "healthy" more than a minute later, so do not use it as the only sign.
 - Some sites refuse VPN addresses. Seen on 2026-12-25: 1337x (its Cloudflare check is solved from home, never through the VPN), Wikipedia and the
-  PubMed website for Dewdrop's page reader. The PubMed search service works.
-- Dewdrop and the web reader look a site name up themselves first, to refuse home addresses. That lookup still leaves from home; the visit does not.
+  PubMed website for page readers. The PubMed search service works.
+- The web reader looks a site name up itself first, to refuse home addresses. That lookup still leaves from home; the visit does not. Dewdrop's Uncensored does no lookup.
 - An app that ignores its proxy hangs or fails, it does not leak ([FlareSolverr](../../../docs/incidents/2026-12-25-flaresolverr-two-minute-start.md)).
 - Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 

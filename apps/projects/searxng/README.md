@@ -2,7 +2,7 @@
 
 ## Purpose and URL
 Private search engine, so that Dewdrop and the assistant can search the web. Cluster-internal: no URL. Two copies: `searxng` goes out
-through the VPN gateway, `searxng-home` from the home address (for Dewdrop's normal profiles; not used until Dewdrop can split them).
+through the VPN gateway, `searxng-home` from the home address (Dewdrop's General and Clear Source).
 
 ## Owner area
 agents (peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).

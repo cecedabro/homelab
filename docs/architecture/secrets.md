@@ -30,8 +30,8 @@ Secrets, they keep running while OpenBao is sealed ([decision](../decisions/0005
 | `vpn-gateway/mullvad` | `vpn-gateway/vpn-gateway-mullvad` | [vpn-gateway](../../apps/platform/vpn-gateway/README.md), its own Mullvad device |
 | `media/jellyfin` | `media/jellyfin-api` | Radarr/Sonarr → Jellyfin library scans |
 | `scopeo/app` | `scopeo/scopeo-app`, `scopeo/scopeo-db` | Scopeo session key and database |
-| `scopeo/keys` | `scopeo/scopeo-keys`, `assistant/reader-arr` | Radarr, Sonarr and Seerr keys |
-| `assistant/qbittorrent` | `assistant/reader-qbittorrent` | the assistant's reader |
+| `scopeo/keys` | `scopeo/scopeo-keys`, `assistant/reader-arr` (reader, hands, `scopeo-copies`) | Radarr, Sonarr and Seerr keys |
+| `assistant/qbittorrent` | `assistant/reader-qbittorrent` | the assistant's reader, hands and `scopeo-copies` |
 | `woodshed/music` | `woodshed/woodshed-music` | Navidrome login and Lidarr key |
 | `nextcloud/nextcloud-admin` | `nextcloud/nextcloud-admin` | Nextcloud admin |
 | `hva/portfolio-db-secret` | `hva/portfolio-db-secret` | portfolio Postgres |
@@ -53,6 +53,8 @@ A rebuild does not bring these back: make them again, or restore them from the k
 | `searxng/searxng` | instance key |
 | `weatherstation/weatherstation-app`, `weatherstation-db` | app and database logins |
 | `woodshed/woodshed-app`, `woodshed-db` | app and database logins |
+| `assistant/hands-approve` | the owner's approve button; only the terminal app and `hands` have it |
+| `assistant/scopeo-talk`, `assistant/scopeo-copies`, `scopeo/scopeo-helper` | three keys between Scopeo and its film helper; the same values on both sides |
 
 Also by hand: ConfigMap `homepage/homepage-links` (the terminal's address contains the Tailscale name), the login keys and
 passkeys inside the homelab terminal's volume, and the settings made in each app's own web page.

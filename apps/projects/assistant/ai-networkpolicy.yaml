@@ -5,7 +5,9 @@ metadata: {name: agent, namespace: assistant}
 spec:
   podSelector: {matchLabels: {app: agent}}
   policyTypes: [Ingress, Egress]
-  ingress: [{from: [{podSelector: {matchLabels: {app: terminal}}}], ports: [{port: 8080}]}]
+  ingress:
+    - {from: [{podSelector: {matchLabels: {app: terminal}}}], ports: [{port: 8080}]}
+    - {from: [{podSelector: {matchLabels: {app: scopeo-talk}}}], ports: [{port: 8082}]} # only if it is busy
   egress: # no internet
     - {to: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [reader, model, web, hands]}]}}], ports: [{port: 8080}]}
     - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}], ports: [{port: 53, protocol: UDP}, {port: 53}]}
@@ -30,7 +32,7 @@ metadata: {name: model, namespace: assistant}
 spec:
   podSelector: {matchLabels: {app: model}}
   policyTypes: [Ingress, Egress]
-  ingress: [{from: [{podSelector: {matchLabels: {app: agent}}}], ports: [{port: 8080}]}]
+  ingress: [{from: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [agent, scopeo-talk]}]}}], ports: [{port: 8080}]}]
   egress: # the internet over HTTPS only, for the one download; nothing at home
     - {to: [{ipBlock: {cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10]}}], ports: [{port: 443}]}
     - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}], ports: [{port: 53, protocol: UDP}, {port: 53}]}

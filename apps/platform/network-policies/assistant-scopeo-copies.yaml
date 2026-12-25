@@ -1,0 +1,31 @@
+# Lets the film helper's scopeo-copies (apps/projects/assistant/scopeo-helper.yaml) reach Radarr, Sonarr and qBittorrent. Adds to the
+# namespace's own policy; opens nothing outwards, so the VPN rules stay as they are. Undo: kubectl delete -f this file.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: radarr-from-assistant-scopeo-copies, namespace: media}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: radarr}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}, podSelector: {matchLabels: {app: scopeo-copies}}}]
+      ports: [{protocol: TCP, port: 7878}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: sonarr-from-assistant-scopeo-copies, namespace: media}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: sonarr}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}, podSelector: {matchLabels: {app: scopeo-copies}}}]
+      ports: [{protocol: TCP, port: 8989}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: qbittorrent-from-assistant-scopeo-copies, namespace: media}
+spec:
+  podSelector: {matchLabels: {app: qbittorrent}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}, podSelector: {matchLabels: {app: scopeo-copies}}}]
+      ports: [{protocol: TCP, port: 8080}]

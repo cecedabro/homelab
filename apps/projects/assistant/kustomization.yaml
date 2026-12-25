@@ -11,3 +11,4 @@ resources:
   - agent.yaml
   - web.yaml
   - hands.yaml
+  - scopeo-helper.yaml

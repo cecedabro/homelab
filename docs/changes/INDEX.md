@@ -23,6 +23,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Homelab terminal (2026-12-23, owner approved the rights in chat) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-14) |
 | 2026-12-23 | Assistant phase 2, look only | [changes-2026-12.md](changes-2026-12.md#2026-12-23-22) |
 | 2026-12-24 | Homelab atlas on Homepage (2026-12-24, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-24-27) |
+| 2026-12-25 | Film helper for Scopeo, for Cédric's account only | [changes-2026-12.md](changes-2026-12.md#2026-12-25-8) |
 
 ## [app-change]
 
@@ -214,6 +215,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | The homelab terminal can log in to the PC with admin rights, like the Mac | [changes-2026-12.md](changes-2026-12.md#2026-12-23-25) |
 | 2026-12-23 | The homelab terminal's SSH key added on five nodes | [changes-2026-12.md](changes-2026-12.md#2026-12-23-26) |
 | 2026-12-24 | Secret `hands-approve` in `assistant`, made by hand with kubectl from random data, not in git or OpenBao | [changes-2026-12.md](changes-2026-12.md#2026-12-24-8) |
+| 2026-12-25 | Three keys between Scopeo and its film helper, made by hand with kubectl from random data, not in git or Op... | [changes-2026-12.md](changes-2026-12.md#2026-12-25-7) |
 
 ## [monitoring]
 

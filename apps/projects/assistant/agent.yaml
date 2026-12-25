@@ -25,12 +25,13 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: agent
-          image: ghcr.io/cecedabro/homelab-agent@sha256:c9bc8806b2898d8bc4d99b60de33009a7734521e75edba6f968f52543cb90737 # by hand, never by Flux
+          image: ghcr.io/cecedabro/homelab-agent@sha256:3d363e779a66bb7f63ac68c58bb8e146bb11eac93e06d3e931da6f12deca5f18 # by hand, never by Flux
           env:
             - {name: TZ, value: Europe/Amsterdam}
             - {name: WEB_URL, value: "http://web:8080"}
             - {name: HANDS_URL, value: "http://hands:8080"} # asks only; approving is on 8081, for the terminal app
-          ports: [{containerPort: 8080}]
+            - {name: BUSY_PORT, value: "8082"} # says only yes or no, for the film helper in Scopeo
+          ports: [{containerPort: 8080}, {containerPort: 8082}]
           readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}
           livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 30, failureThreshold: 5}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
@@ -43,4 +44,4 @@ kind: Service
 metadata: {name: agent, namespace: assistant}
 spec:
   selector: {app: agent}
-  ports: [{port: 8080}]
+  ports: [{name: chat, port: 8080}, {name: busy, port: 8082}]

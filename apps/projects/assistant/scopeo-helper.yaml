@@ -1,0 +1,106 @@
+# The film helper inside Scopeo. Code: local-ai-agent, assistant/scopeo/. Two parts, because Scopeo is on the public internet:
+# scopeo-talk speaks with the model and has no logins; scopeo-copies has the logins of Radarr, Sonarr and qBittorrent and can do one
+# thing: change to another copy that it offered itself. Nobody else may reach them. Keys: see README.md (made by hand, not in git).
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: scopeo-talk, namespace: assistant}
+spec:
+  replicas: 1
+  strategy: {type: Recreate} # one line of people; two copies would each have their own
+  selector: {matchLabels: {app: scopeo-talk}}
+  template:
+    metadata: {labels: {app: scopeo-talk}}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: talk
+          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:586f547373d5f1f3b5b5820c4c9b29e4b266660e127a47e326732cfc51c91851 # by hand, never by Flux
+          env:
+            - {name: TZ, value: Europe/Amsterdam}
+            - {name: MODEL_URL, value: "http://model:8080"}
+            - {name: COPIES_URL, value: "http://scopeo-copies:8080"}
+            - {name: SCOPEO_URL, value: "http://scopeo.scopeo.svc.cluster.local:8001"}
+            - {name: OWNER_BUSY_URL, value: "http://agent:8082"} # the owner's own assistant goes first
+          envFrom: [{secretRef: {name: scopeo-talk}}] # ASK_KEY, SCOPEO_KEY
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}
+          livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 30, failureThreshold: 5}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {memory: 256Mi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: scopeo-copies, namespace: assistant}
+spec:
+  replicas: 1
+  strategy: {type: Recreate} # it remembers which copies it offered
+  selector: {matchLabels: {app: scopeo-copies}}
+  template:
+    metadata: {labels: {app: scopeo-copies}}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: copies
+          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:586f547373d5f1f3b5b5820c4c9b29e4b266660e127a47e326732cfc51c91851 # by hand, never by Flux
+          env:
+            - {name: TZ, value: Europe/Amsterdam}
+            - {name: ROLE, value: copies}
+          envFrom:
+            - secretRef: {name: scopeo-copies} # SWITCH_KEY
+            - secretRef: {name: reader-arr}
+            - secretRef: {name: reader-qbittorrent}
+          ports: [{containerPort: 8080}, {containerPort: 8081}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}
+          livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 30, failureThreshold: 5}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {memory: 256Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: scopeo-talk, namespace: assistant}
+spec:
+  selector: {app: scopeo-talk}
+  ports: [{port: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: scopeo-copies, namespace: assistant}
+spec:
+  selector: {app: scopeo-copies}
+  ports: [{name: look, port: 8080}, {name: switch, port: 8081}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: scopeo-talk, namespace: assistant}
+spec:
+  podSelector: {matchLabels: {app: scopeo-talk}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: scopeo}}, podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}}]
+      ports: [{port: 8080}]
+  egress: # no internet
+    - {to: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [model, scopeo-copies]}]}}], ports: [{port: 8080}]}
+    - {to: [{podSelector: {matchLabels: {app: agent}}}], ports: [{port: 8082}]} # says only if it is busy
+    - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: scopeo}}, podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}}]
+      ports: [{port: 8001}]
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}], ports: [{port: 53, protocol: UDP}, {port: 53}]}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: scopeo-copies, namespace: assistant}
+spec:
+  podSelector: {matchLabels: {app: scopeo-copies}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - {from: [{podSelector: {matchLabels: {app: scopeo-talk}}}], ports: [{port: 8080}]} # only looks
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: scopeo}}, podSelector: {matchLabels: {app.kubernetes.io/name: scopeo}}}]
+      ports: [{port: 8081}] # the switch, with a key
+  egress: # no internet: qBittorrent downloads, behind its own VPN
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}, podSelector: {matchLabels: {app.kubernetes.io/name: radarr}}}], ports: [{port: 7878}]}
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}, podSelector: {matchLabels: {app.kubernetes.io/name: sonarr}}}], ports: [{port: 8989}]}
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}, podSelector: {matchLabels: {app: qbittorrent}}}], ports: [{port: 8080}]}
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}], ports: [{port: 53, protocol: UDP}, {port: 53}]}

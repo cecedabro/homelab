@@ -24,7 +24,7 @@ deployed, and why it is there. Details, restart commands and gotchas are in each
 |---|---|---|---|
 | `ruilingen` | Ruilingen, https://ruilingen.app | 2 replicas + Postgres, follows releases | shift-swap site that **other people use**: every change needs the owner's yes. Two replicas, so one can restart while the other answers |
 | `ruilingen-test` | test copy, https://test.ruilingen.app | 2 replicas + Postgres, follows the `dev` branch | try changes before a release; its data is throwaway |
-| `assistant` | homelab terminal, reader, agent, model | manifests, images pinned by digest | a shell on the phone and a local AI that can look but not change. See below |
+| `assistant` | homelab terminal, reader, agent, web, hands, model, and the film helper of Scopeo | manifests, images pinned by digest | a shell on the phone, and a local AI that looks by itself and changes something only after a button. See below |
 | `ai-agent`, `ai-waker` | devbox, agent-status, waker | manifests; devbox and agent-status follow releases | coding agent. The model runs on the owner's PC; the waker switches the PC on (Wake-on-LAN needs the host network, so it has its own namespace) |
 | `dewdrop` | chat page, https://dewdrop.cedricschippers.dev | manifests, follows releases | chat with the model on the PC, through agent-status |
 | `searxng` | search engine | manifests, version set by hand | web search for Dewdrop only: not reachable from anywhere else |
@@ -42,6 +42,7 @@ deployed, and why it is there. Details, restart commands and gotchas are in each
 | `terminal` | everything (cluster-admin, SSH to the nodes and the PC) | full control from the phone. Only over Tailscale and then a passkey; no Service, no Ingress |
 | `reader` | read status, logs of chosen namespaces, metrics, repo files, Radarr/Sonarr/qBittorrent | holds the app keys, so the AI never has them. Cannot read Secrets |
 | `agent` | call the reader and the model | no keys and no cluster account, so a tricked AI has nothing to misuse |
+| `scopeo-talk`, `scopeo-copies` | film questions inside Scopeo; prepare a request or another copy | the talking part has no app logins; the copies part can only change to a copy it offered itself |
 | `model` | answer | Qwen3.5 9B on the GTX 1070; the 9B resisted fake instructions in logs where the 4B did not ([test](../assistant-phase0/README.md)) |
 
 Plan and next phases: [assistant-plan.md](../assistant-plan.md).

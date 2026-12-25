@@ -2,9 +2,9 @@
 
 ## Purpose and URL
 A way out through Mullvad for chosen apps, so that websites see Mullvad's address and not the home address. An HTTP proxy, cluster-internal
-only: `http://vpn-gateway.vpn-gateway.svc.cluster.local:8888`. **Prepared on 2026-12-25, not started yet (`replicas: 0`), no app uses it.**
+only: `http://vpn-gateway.vpn-gateway.svc.cluster.local:8888`. Live since 2026-12-25.
 
-Meant for: Prowlarr, FlareSolverr, Bazarr, SearXNG, Dewdrop, the assistant's web reader. Not for torrents: qBittorrent has its own VPN next to it.
+Used by: Prowlarr, FlareSolverr, Bazarr, SearXNG, Dewdrop, the assistant's web reader. Not for torrents: qBittorrent has its own VPN next to it.
 
 ## Owner area
 platform (protected: owner's yes for any change). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
@@ -26,32 +26,32 @@ of qBittorrent, two pods with one key disturb each other.
 `networkpolicy.yaml`. In: only the six apps, port 8888. Out: only WireGuard (UDP 51820) to the internet. The second rule also matters for
 safety: gluetun's proxy can reach pods on its own node, tested on 2026-12-25, and the policy stops that. Never remove it.
 
-## How to start it (first time)
-1. Owner: make a new device in the Mullvad account (WireGuard configuration, Netherlands). `PrivateKey` and the IPv4 `Address` (with `/32`) go into
-   OpenBao at `vpn-gateway/mullvad`.
-2. List `externalsecret.yaml` in `kustomization.yaml`, take its line out of `scripts/unlisted-manifests.txt`, push, and check `SecretSynced`.
-3. `replicas: 1`, push, and check as described at the bottom. Add an alert for a gateway that is down.
-4. Move one app at a time: set the proxy, test, then take the public internet out of that app's network policy, so that it cannot
-   fall back to the home address.
+## Which app sets the proxy where
+All six have no other way out: their network policy allows DNS, what they need inside the cluster, and this gateway.
 
-| App | Where the proxy is set |
-|---|---|
-| SearXNG | `outgoing.proxies` in `settings.yml` |
-| FlareSolverr | variable `PROXY_URL` |
-| Prowlarr, Bazarr | in the app's own settings (not in git); leave local addresses out of the proxy |
-| Dewdrop, web reader | `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY` (httpx reads them). They look a name up themselves first, to refuse home addresses, so that lookup still leaves from home |
+| App | Proxy | Policy |
+|---|---|---|
+| SearXNG | `outgoing.proxies` in `settings.yml`, `HTTPS_PROXY` for the lists it fetches at start | its own folder |
+| Dewdrop, the assistant's `web` | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | their own folders |
+| FlareSolverr | `PROXY_URL`; `https_proxy` for the test browser at start | `network-policies/media-vpn-only.yaml` |
+| Bazarr | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | the same |
+| Prowlarr | **by hand, not in git**: Settings > General > Proxy, HTTP, this address, port 8888, ignored addresses `*.svc.cluster.local` and the LAN addresses of FlareSolverr, Sonarr, Radarr and Readarr | the same |
 
-Prowlarr and FlareSolverr move together: a Cloudflare pass only works from the address that got it.
+Add an app: allow it in `networkpolicy.yaml`, set its proxy, test, then take the public internet out of its own policy. Prowlarr and
+FlareSolverr stay together: a Cloudflare pass only works from the address that got it.
 
 ## How to restart
 `kubectl -n vpn-gateway delete pod -l app=vpn-gateway` (plain manifest managed by Flux; not `rollout restart`)
 
 ## Dependencies
-Mullvad, OpenBao (at the first sync).
+Mullvad, OpenBao (at the first sync). Alert `VpnGatewayDown`: Mullvad's own test page, asked through the gateway every minute.
 
 ## Known gotchas and incidents
 - VPN down: the apps get a timeout, not the home address. In a test the health check still said "healthy" more than a minute later, so do not use it as the only sign.
-- Some search engines and indexers block VPN addresses.
+- Some sites refuse VPN addresses. Seen on 2026-12-25: 1337x (its Cloudflare check is solved from home, never through the VPN), Wikipedia and the
+  PubMed website for Dewdrop's page reader. The PubMed search service works.
+- Dewdrop and the web reader look a site name up themselves first, to refuse home addresses. That lookup still leaves from home; the visit does not.
+- An app that ignores its proxy hangs or fails, it does not leak ([FlareSolverr](../../../docs/incidents/2026-12-25-flaresolverr-two-minute-start.md)).
 - Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works

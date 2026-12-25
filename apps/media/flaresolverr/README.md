@@ -19,7 +19,7 @@ None.
 None.
 
 ## Network policy
-`apps/platform/network-policies/media.yaml`.
+`apps/platform/network-policies/media.yaml`, and `media-vpn-only.yaml`: out only through the [VPN gateway](../../platform/vpn-gateway/README.md).
 
 ## How to restart
 `kubectl -n media delete pod -l app=flaresolverr` (plain manifest managed by Flux; not `rollout restart`)

@@ -12,7 +12,7 @@ then a passkey. The AI is a tab in the same page. Code and security model: `assi
 | `terminal` (shell + Tailscale) | `terminal.yaml`, `rbac.yaml` | cluster-admin |
 | `reader` (look tools) | `reader.yaml`, `reader-rbac.yaml` | read status, and logs of chosen namespaces; no Secrets |
 | `agent` (the assistant) | `agent.yaml` | none: no keys, no cluster account |
-| `web` (web search; the reader's image with `ROLE=web`) | `web.yaml` | internet over HTTPS and SearXNG; no keys, no cluster account |
+| `web` (web search; the reader's image with `ROLE=web`) | `web.yaml` | SearXNG, and the internet only through the [VPN gateway](../../platform/vpn-gateway/README.md); no keys, no cluster account |
 | `hands` (what it may change) | `hands.yaml` | delete pods in 11 namespaces (not Ruilingen); Radarr, Sonarr and qBittorrent logins. Every change needs the owner's button |
 | `model` (Qwen3.5 9B, llama.cpp) | `model.yaml` | none |
 

@@ -11,12 +11,12 @@ groups:
   - {id: updates, name: Updates, icon: sync, ns: [flux-system, system-upgrade], platform: true}
   - {id: keys, name: Secrets and certificates, icon: key, ns: [openbao, external-secrets, cert-manager], platform: true}
   - {id: disks, name: Storage and backups, icon: disk, ns: [longhorn-system], platform: true}
-  - {id: core, name: Cluster and network, icon: cube, ns: [kube-system, metallb-system, cloudflare], platform: true}
+  - {id: core, name: Cluster and network, icon: cube, ns: [kube-system, metallb-system, cloudflare, vpn-gateway], platform: true}
 
 # which way a destination is reached. Everything not listed here leaves from the home address
 ways:
   - {id: home, name: Your home address, icon: house, sub: "the normal way out"}
-  - {id: mullvad, name: Mullvad VPN, icon: shield, sub: "only torrents", to: [ext/mullvad, ext/peers]}
+  - {id: mullvad, name: Mullvad VPN, icon: shield, sub: "torrents, searches, web pages", to: [ext/mullvad, ext/peers, ext/indexers, ext/subtitles, ext/search, ext/webpages]}
   - {id: tunnel, name: Cloudflare Tunnel, icon: cloud, sub: "answers to visitors", to: [ext/cf-tunnel]}
   - {id: tailscale, name: Tailscale, icon: link, sub: "your own devices", to: [ext/tailscale]}
 
@@ -26,10 +26,11 @@ sees:   # who can see what, per way out. {dns} and {vpn} are filled in from live
     - {who: Your internet provider, t: "Which address you contact, when, and how much. With https not the content, but often still the name of the site.", general: true}
     - {who: dns}
   mullvad:
-    - {who: Trackers and peers, t: "{vpn}", live: vpn}
-    - {who: Your internet provider, t: "One encrypted connection to Mullvad, and how much goes through. Not that it is torrents.", cite: "apps/media/qbittorrent/deployment.yaml :: value: \"wireguard\""}
+    - {who: "Trackers, peers and the sites", t: "{vpn}", live: vpn}
+    - {who: Your internet provider, t: "One encrypted connection to Mullvad, and how much goes through. Not what it is for.", cite: "apps/media/qbittorrent/deployment.yaml :: value: \"wireguard\""}
     - {who: Mullvad, t: "That the traffic comes from your home address.", general: true}
-    - {who: DNS, t: "Lookups go encrypted through the VPN, so your provider does not see them.", live: vpndns}
+    - {who: DNS, t: "Lookups of torrents go encrypted through the VPN, so your provider does not see them.", live: vpndns}
+    - {who: DNS for Dewdrop and the assistant, t: "They look up the name of a page from home first, so your provider can still see that name. Not the visit itself.", cite: "apps/platform/vpn-gateway/README.md :: That lookup still leaves from home; the visit does not."}
   tunnel:
     - {who: Visitors, t: "Cloudflare's address. Not your home address.", live: publicdns}
     - {who: Cloudflare, t: "Everything on the public sites, because it opens the https traffic before passing it on.", general: true}
@@ -85,13 +86,13 @@ routes:   # steps are connections in the atlas; the build stops when one does no
     steps:
       - {from: StatefulSet/media/seerr, to: Deployment/media/sonarr, t: "Someone asked for a series. Seerr tells Sonarr."}
       - {from: Deployment/media/sonarr, to: Deployment/media/prowlarr, t: "Sonarr asks Prowlarr to search."}
-      - {from: Deployment/media/prowlarr, to: ext/indexers, t: "The search goes out from your home address, not through the VPN.", way: home}
+      - {from: Deployment/media/prowlarr, to: ext/indexers, t: "The search goes out through Mullvad, so the sites do not see your home.", way: mullvad}
       - {from: Deployment/media/sonarr, to: Deployment/media/qbittorrent, t: "Sonarr picks one and hands it to qBittorrent."}
       - {from: Deployment/media/qbittorrent, to: ext/mullvad, t: "The download itself goes only through the VPN.", way: mullvad}
       - {from: ext/mullvad, to: ext/peers, t: "Other computers see Mullvad, not you."}
       - {from: Deployment/media/qbittorrent, to: nasdir/downloads, t: "The file lands on the NAS."}
       - {from: Deployment/media/sonarr, to: nasdir/tv, t: "Sonarr gives it a proper name in the series folder."}
-      - {from: Deployment/media/bazarr, to: ext/subtitles, t: "Bazarr looks for subtitles, from your home address.", way: home}
+      - {from: Deployment/media/bazarr, to: ext/subtitles, t: "Bazarr looks for subtitles, also through Mullvad.", way: mullvad}
       - {from: nasdir/tv, to: Deployment/media/jellyfin, t: "Jellyfin finds it. Ready to watch."}
   - id: chat
     name: You ask Dewdrop something
@@ -102,7 +103,7 @@ routes:   # steps are connections in the atlas; the build stops when one does no
       - {from: ext/cf-tunnel, to: Deployment/cloudflare/cloudflared, t: "In through the tunnel.", way: tunnel}
       - {from: Deployment/cloudflare/cloudflared, to: Deployment/dewdrop/dewdrop, t: "Dewdrop checks your login."}
       - {from: Deployment/dewdrop/dewdrop, to: Deployment/searxng/searxng, t: "If it needs the web, it asks SearXNG."}
-      - {from: Deployment/searxng/searxng, to: ext/search, t: "SearXNG asks the search engines, from your home address.", way: home}
+      - {from: Deployment/searxng/searxng, to: ext/search, t: "SearXNG asks the search engines, through Mullvad.", way: mullvad}
       - {from: Deployment/dewdrop/dewdrop, to: Deployment/ai-agent/agent-status, t: "The question goes to the gateway of the AI."}
       - {from: Deployment/ai-agent/agent-status, to: ext/pc, t: "The model runs on your own PC, so the question does not go to an AI company."}
   - id: deploy

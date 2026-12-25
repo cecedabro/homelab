@@ -15,7 +15,7 @@ deployed, and why it is there. Details, restart commands and gotchas are in each
 | **Scopeo** (own repo, namespace `scopeo`) | manifests + Postgres, version set by hand | invite-only request page for family on top of Seerr, with download progress. Public; without an invited device you only see a "private page" |
 | Bazarr | manifests | downloads subtitles: English, plus Dutch for films |
 | qBittorrent + gluetun | manifests | torrents, only through the Mullvad VPN: both containers share one network, so there is no other way out |
-| FlareSolverr | manifests | gets Prowlarr past Cloudflare checks on some indexers |
+| FlareSolverr | manifests | gets Prowlarr past Cloudflare checks on some indexers; both go out through the [VPN gateway](../../apps/platform/vpn-gateway/README.md) |
 | Lidarr, Navidrome | manifests | music manager, and the player that reads `music/` read-only. Woodshed uses both. [Plan](../music-stack-plan.md) |
 
 ## Own projects

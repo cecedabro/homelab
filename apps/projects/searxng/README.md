@@ -19,7 +19,7 @@ None.
 None. Secret `searxng` (`SEARXNG_SECRET`) is made by hand, not in git.
 
 ## Network policy
-In `searxng.yaml`: only Dewdrop may connect; out only to DNS and public web addresses. The node list lacks worker-03/04 ([open-followups](../../../docs/open-followups.md)).
+In `searxng.yaml`: only Dewdrop may connect; out only to DNS and the [VPN gateway](../../platform/vpn-gateway/README.md). The node list lacks worker-03/04 ([open-followups](../../../docs/open-followups.md)).
 
 ## How to restart
 `kubectl -n searxng delete pod -l app=searxng` (plain manifest managed by Flux; not `rollout restart`)

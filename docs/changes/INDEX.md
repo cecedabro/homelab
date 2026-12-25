@@ -193,6 +193,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | Scopeo may reach Radarr (7878) and Sonarr (8989) (2026-12-23, owner approved) | [changes-2026-12.md](changes-2026-12.md#2026-12-23-12) |
 | 2026-12-24 | Tailscale access rules written out per device and `devbox` made a tagged machine | [changes-2026-12.md](changes-2026-12.md#2026-12-24-20) |
 | 2026-12-25 | VPN gateway prepared, not started | [changes-2026-12.md](changes-2026-12.md#2026-12-25-3) |
+| 2026-12-25 | VPN gateway live (2026-12-25, Cédric asked and made the key in OpenBao) | [changes-2026-12.md](changes-2026-12.md#2026-12-25-4) |
 
 ## [secret]
 

@@ -13,7 +13,7 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
 | **Cloudflare Tunnel** | the only way in from the internet; cloudflared dials out, so no port is open at home |
 | **Tailscale** | personal remote access, the homelab terminal, the PC, and Minecraft traffic from the Pi relay |
 | **VPN gateway** | the only way out for Prowlarr, FlareSolverr, Bazarr, one SearXNG, the assistant's web reader and Dewdrop's Uncensored profile: sites see Mullvad, not the home address ([README](../../apps/platform/vpn-gateway/README.md)) |
-| **NetworkPolicies** | app namespaces only accept traffic from themselves, Traefik, Homepage, monitoring, LAN/Tailscale and the node addresses (plus the tunnel where public) |
+| **NetworkPolicies** | app namespaces only accept traffic from themselves, Traefik, Homepage, monitoring, LAN/Tailscale and the node addresses (plus the tunnel where public). Most apps are also limited in where they may connect to (`egress-*.yaml`): nothing, only the cluster, or public websites but nothing at home |
 
 ## Public names (through the tunnel)
 

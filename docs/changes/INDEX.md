@@ -207,6 +207,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-25 | Second search engine `searxng-home` that searches from the home address | [changes-2026-12.md](changes-2026-12.md#2026-12-25-5) |
 | 2026-12-25 | Dewdrop split (2026-12-25, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-25-10) |
 | 2026-12-25 | Seven network policies now list worker-03 and worker-04 too | [changes-2026-12.md](changes-2026-12.md#2026-12-25-15) |
+| 2026-12-25 | Outgoing traffic limited for 32 apps | [changes-2026-12.md](changes-2026-12.md#2026-12-25-22) |
 
 ## [secret]
 

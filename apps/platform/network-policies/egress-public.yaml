@@ -1,0 +1,58 @@
+# Where the public websites may connect to. Everything not listed is refused.
+# The rules know addresses, not site names: "public websites" is any site on the internet.
+# Undo for one app: remove its block here and `kubectl -n <namespace> delete networkpolicy egress-<app>`.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-portfolio-site, namespace: portfolio}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: portfolio-site}}
+  policyTypes: [Egress]
+  # no egress list: it only answers, it starts nothing
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-portfolio-db, namespace: hva}
+spec:
+  podSelector: {matchLabels: {app: portfolio-db}}
+  policyTypes: [Egress]
+  # no egress list: it only answers, it starts nothing
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-portfolio-web, namespace: hva}
+spec:
+  podSelector: {matchLabels: {app: portfolio-web}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # its database
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: hva}}
+      podSelector: {matchLabels: {app: portfolio-db}}
+    ports:
+    - {protocol: TCP, port: 5432}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-jellyfin, namespace: media}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: jellyfin}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # public websites, nothing at home
+    - ipBlock:
+        cidr: 0.0.0.0/0
+        except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+    ports:
+    - {protocol: TCP, port: 443}
+    - {protocol: TCP, port: 80}

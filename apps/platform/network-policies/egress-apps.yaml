@@ -1,0 +1,64 @@
+# Where Nextcloud, Open WebUI and Homepage may connect to. Everything not listed is refused.
+# The rules know addresses, not site names: "public websites" is any site on the internet.
+# Undo for one app: remove its block here and `kubectl -n <namespace> delete networkpolicy egress-<app>`.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-nextcloud, namespace: nextcloud}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: nextcloud}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # public websites, nothing at home
+    - ipBlock:
+        cidr: 0.0.0.0/0
+        except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+    ports:
+    - {protocol: TCP, port: 443}
+    - {protocol: TCP, port: 80}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-open-webui, namespace: open-webui}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: open-webui}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # public websites, nothing at home
+    - ipBlock:
+        cidr: 0.0.0.0/0
+        except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+    ports:
+    - {protocol: TCP, port: 443}
+    - {protocol: TCP, port: 80}
+  - to: # Ollama on the PC, over Tailscale
+    - ipBlock: {cidr: 100.64.0.0/10}
+    ports:
+    - {protocol: TCP, port: 11434}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-homepage, namespace: homepage}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: homepage}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # status checks of all apps
+    - namespaceSelector: {}

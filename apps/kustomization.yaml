@@ -90,6 +90,11 @@ resources:
   - platform/network-policies/ruilingen.yaml
   - platform/network-policies/ruilingen-test.yaml
   - platform/network-policies/open-webui.yaml
+  - platform/network-policies/egress-public.yaml
+  - platform/network-policies/egress-media.yaml
+  - platform/network-policies/egress-apps.yaml
+  - platform/network-policies/egress-monitoring.yaml
+  - platform/network-policies/egress-platform.yaml
   - projects/hva/networkpolicy-portfolio-db.yaml
   - platform/openbao/networkpolicy.yaml
   # Flux HelmReleases (+ their chart sources)

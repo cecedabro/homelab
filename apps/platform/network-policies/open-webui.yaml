@@ -2,7 +2,7 @@
 # Allowed in: pods in the same namespace, Traefik, Homepage (status checks), monitoring,
 # the LAN (192.168.50.0/24) and Tailscale (100.64.0.0/10), and each node's flannel/cni0
 # address (10.42.<n>.0/.1: kube-proxy SNAT for LoadBalancer/NodePort traffic and kubelet probes).
-# Egress is not restricted (needed to reach Ollama on the PC). Undo: kubectl delete -f this file.
+# Outgoing traffic: egress-*.yaml (needed to reach Ollama on the PC). Undo: kubectl delete -f this file.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

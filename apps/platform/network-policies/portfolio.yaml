@@ -3,7 +3,7 @@
 # the LAN (192.168.50.0/24) and Tailscale (100.64.0.0/10), and each node's flannel/cni0
 # address (10.42.<n>.0/.1: kube-proxy SNAT for LoadBalancer/NodePort traffic and kubelet probes) and the Cloudflare tunnel (public site).
 # Everything else (other app namespaces, a compromised pod elsewhere) is refused.
-# Egress is not restricted. Undo: kubectl delete -f this file.
+# Outgoing traffic: egress-*.yaml. Undo: kubectl delete -f this file.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

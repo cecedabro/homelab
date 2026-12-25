@@ -1,0 +1,151 @@
+# Where monitoring may connect to. Everything not listed is refused.
+# The rules know addresses, not site names: "public websites" is any site on the internet.
+# Undo for one app: remove its block here and `kubectl -n <namespace> delete networkpolicy egress-<app>`.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-pushgateway, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: prometheus-pushgateway}}
+  policyTypes: [Egress]
+  # no egress list: it only answers, it starts nothing
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-smart-exporter, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app: smart-exporter}}
+  policyTypes: [Egress]
+  # no egress list: it only answers, it starts nothing
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-gpu-exporter, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app: gpu-exporter}}
+  policyTypes: [Egress]
+  # no egress list: it only answers, it starts nothing
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-kube-state-metrics, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: kube-state-metrics}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # Kubernetes API
+    - ipBlock: {cidr: 192.168.50.10/32}
+    ports:
+    - {protocol: TCP, port: 6443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-exportarr, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app: exportarr}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # the apps it measures
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-loki, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: loki}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # this namespace
+    - podSelector: {}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-alloy, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: alloy}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # this namespace
+    - podSelector: {}
+  - to: # Kubernetes API
+    - ipBlock: {cidr: 192.168.50.10/32}
+    ports:
+    - {protocol: TCP, port: 6443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-grafana, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: grafana}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # this namespace
+    - podSelector: {}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-alertmanager, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: alertmanager}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # public websites, nothing at home
+    - ipBlock:
+        cidr: 0.0.0.0/0
+        except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+    ports:
+    - {protocol: TCP, port: 443}
+    - {protocol: TCP, port: 80}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-prometheus, namespace: monitoring}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: prometheus}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # every app it measures
+    - namespaceSelector: {}
+  - to: # the machines and the Kubernetes API
+    - ipBlock: {cidr: 192.168.50.0/24}

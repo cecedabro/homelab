@@ -1,0 +1,115 @@
+# Where platform parts that need no internet may connect to. Everything not listed is refused.
+# The rules know addresses, not site names: "public websites" is any site on the internet.
+# Undo for one app: remove its block here and `kubectl -n <namespace> delete networkpolicy egress-<app>`.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-openbao, namespace: openbao}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: openbao}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # this namespace
+    - podSelector: {}
+  - to: # Kubernetes API
+    - ipBlock: {cidr: 192.168.50.10/32}
+    ports:
+    - {protocol: TCP, port: 6443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-external-secrets, namespace: external-secrets}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/instance: external-secrets}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # Kubernetes API
+    - ipBlock: {cidr: 192.168.50.10/32}
+    ports:
+    - {protocol: TCP, port: 6443}
+  - to: # OpenBao
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: openbao}}
+      podSelector: {matchLabels: {app.kubernetes.io/name: openbao}}
+    ports:
+    - {protocol: TCP, port: 8200}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-cainjector, namespace: cert-manager}
+spec:
+  podSelector: {matchLabels: {app: cainjector}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # Kubernetes API
+    - ipBlock: {cidr: 192.168.50.10/32}
+    ports:
+    - {protocol: TCP, port: 6443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-webhook, namespace: cert-manager}
+spec:
+  podSelector: {matchLabels: {app: webhook}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # Kubernetes API
+    - ipBlock: {cidr: 192.168.50.10/32}
+    ports:
+    - {protocol: TCP, port: 6443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-longhorn-ui, namespace: longhorn-system}
+spec:
+  podSelector: {matchLabels: {app: longhorn-ui}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # this namespace
+    - podSelector: {}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: egress-portainer, namespace: portainer}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: portainer}}
+  policyTypes: [Egress]
+  egress:
+  - to: # DNS
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports:
+    - {protocol: UDP, port: 53}
+    - {protocol: TCP, port: 53}
+  - to: # Kubernetes API
+    - ipBlock: {cidr: 192.168.50.10/32}
+    ports:
+    - {protocol: TCP, port: 6443}

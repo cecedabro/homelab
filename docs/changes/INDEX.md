@@ -169,6 +169,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-21 | NAS folder `/mnt/media-storage/music` created for the music stack | [changes-2026-12.md](changes-2026-12.md#2026-12-21-1) |
 | 2026-12-24 | Longhorn tolerates the taints of cp-01 and gpu-01 | [changes-2026-12.md](changes-2026-12.md#2026-12-24-13) |
 | 2026-12-24 | Volume `media/media-shared` (100 Gi) deleted | [changes-2026-12.md](changes-2026-12.md#2026-12-24-18) |
+| 2026-12-25 | Dewdrop: the readable copy `dewdrop-data-before-maint-1224` | [changes-2026-12.md](changes-2026-12.md#2026-12-25-13) |
 
 ## [network]
 

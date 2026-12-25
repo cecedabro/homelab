@@ -17,6 +17,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-25 | change [network] | Dewdrop split (2026-12-25, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-10) |
 | 2026-12-25 | change [secret] | Dewdrop's master key for encrypted chats | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-11) |
 | 2026-12-25 | change [app-change] | Dewdrop encrypts everything people write | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-12) |
+| 2026-12-25 | change [storage] | Dewdrop: the readable copy `dewdrop-data-before-maint-1224` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-13) |
 | 2026-12-25 | incident | Flux could not build any app: a ConfigMap used .png files | [incidents/2026-12-25-flux-build-failed-png.md](incidents/2026-12-25-flux-build-failed-png.md) |
 | 2026-12-25 | incident | Dewdrop cannot open Wikipedia or the PubMed website (403) | [incidents/2026-12-25-dewdrop-wikipedia-403.md](incidents/2026-12-25-dewdrop-wikipedia-403.md) |
 | 2026-12-25 | incident | FlareSolverr took two minutes to start behind the VPN gateway | [incidents/2026-12-25-flaresolverr-two-minute-start.md](incidents/2026-12-25-flaresolverr-two-minute-start.md) |

@@ -66,6 +66,11 @@ spec:
               value: https://scopeo.cedricschippers.dev
             - name: SEERR_URL
               value: http://seerr.media.svc.cluster.local
+            # the film helper (apps/projects/assistant/scopeo-helper.yaml); without these two it is hidden
+            - name: HELPER_ASK_URL
+              value: http://scopeo-talk.assistant.svc.cluster.local:8080/ask
+            - name: HELPER_SWITCH_URL
+              value: http://scopeo-copies.assistant.svc.cluster.local:8081/switch
           startupProbe:   # first start waits for Postgres and migrates
             httpGet: {path: /healthz, port: http}
             periodSeconds: 5

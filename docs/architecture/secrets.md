@@ -20,6 +20,7 @@ Secrets, they keep running while OpenBao is sealed ([decision](../decisions/0005
 |---|---|---|
 | `cloudflare/cloudflared-token` | `cloudflare/cloudflared-token` | tunnel connectors |
 | `cert-manager/cloudflare` | `cert-manager/cloudflare-api-token` | DNS-01 challenges (Zone DNS:Edit only) |
+| `dewdrop/app` | `dewdrop/dewdrop-vault` | master key of the encrypted chats in Dewdrop (property `VAULT_KEY`) |
 | `backup/b2` | `kube-system/offsite-backup-b2` | Backblaze B2 key + rclone crypt password |
 | `kube-system/k3s-backup` | `kube-system/k3s-backup-passphrase` | k3s datastore backup encryption |
 | `monitoring/ntfy` | `monitoring/alertmanager-ntfy`, `kube-system/offsite-backup-ntfy` | alerts and the backup message |

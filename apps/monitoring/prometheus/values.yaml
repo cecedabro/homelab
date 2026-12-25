@@ -1,5 +1,8 @@
 # Requests/limits from 7-day Prometheus peaks (2026-10-13): CPU request only (no CPU limit,
 # avoids throttling), memory request + limit so one component cannot starve the node.
+configmapReload:
+  prometheus:
+    resources: {limits: {memory: 64Mi}}   # uses about 12 Mi
 server:
   # Internal only: reachable at https://prometheus.home.cedricschippers.dev (Traefik + basic auth).
   # The former LoadBalancer IP 192.168.50.113 was removed so the login can't be bypassed.
@@ -220,6 +223,8 @@ extraScrapeConfigs: |
           - https://test.ruilingen.app/
           - https://jellyfin.cedricschippers.dev/
           - https://hva-portfolio.cedricschippers.dev/
+          - https://cedricschippers.dev/
+          - https://scrum.cedricschippers.dev/
         labels: {kind: public}
     relabel_configs:
       - {source_labels: [__address__], target_label: __param_target}
@@ -265,6 +270,10 @@ extraScrapeConfigs: |
           - https://portainer.home.cedricschippers.dev/
           - https://nextcloud.home.cedricschippers.dev/
           - https://chat.home.cedricschippers.dev/
+          - https://agent-status.home.cedricschippers.dev/
+          - https://openbao.home.cedricschippers.dev/
+          - https://weatherstation.home.cedricschippers.dev/
+          - https://guitar.home.cedricschippers.dev/
         labels: {kind: internal}
     relabel_configs:
       - {source_labels: [__address__], target_label: __param_target}
@@ -339,7 +348,7 @@ extraScrapeConfigs: |
       - targets: [grafana.monitoring.svc.cluster.local:80]
         labels: {app: grafana}
 
-# Homelab alert rules. Visible in Prometheus (http://192.168.50.113/alerts) and Alertmanager;
+# Homelab alert rules. Visible in Prometheus (https://prometheus.home.cedricschippers.dev/alerts) and Alertmanager;
 # a notification channel (Telegram/Discord/ntfy/email) still has to be wired into Alertmanager.
 serverFiles:
   alerting_rules.yml:

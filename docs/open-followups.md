@@ -18,8 +18,8 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 - **NAS**: LVM linear over 4 x 1 TB, no redundancy, data mostly on the first drive, and the USB caddy runs at USB 2.0 speed. Advice so far: two larger
   CMR drives as a mirror, on USB 3. Backups are off-site in B2, media is not.
 - **Bad sectors** on the SSD of `k3s-worker-01`: watch the alert `DiskSectorsGrowing`.
-- **NetworkPolicies without worker-03/04**: agent-status, dewdrop, scopeo, scrum-agent, searxng, weatherstation and woodshed keep their own node list, still
-  with only the older nodes. The apps work now, also on the new nodes; add `10.42.3.0/32`, `.3.1/32`, `.6.0/32` and `.6.1/32` to be safe.
+- **HvA portfolio database** has no volume. The site fills it at its own start, so nothing unique is lost, but when only the database restarts the page
+  breaks until `portfolio-web` restarts too. Both have no memory limit, on purpose until this is solved (made by hand, not in Flux).
 - **Hand-made secrets** not yet in OpenBao: list in [architecture/secrets.md](architecture/secrets.md). Moving them is a possible cleanup (owner
   creates the paths).
 - **1337x** does not work through the VPN gateway; the owner decides whether it stays off ([README](../apps/platform/vpn-gateway/README.md)).

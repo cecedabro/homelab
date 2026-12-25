@@ -23,8 +23,8 @@ undo them) see [changes/](changes/README.md).
    ├─ k3s-worker-01  .11  HP EliteDesk 800 G2  general workloads + Longhorn
    ├─ k3s-worker-02  .12  HP EliteDesk 800 G2  general workloads + Longhorn
    ├─ k3s-gpu-01     .13  HP Z400 + GTX 1070   Jellyfin, assistant model (taint dedicated=gpu) + Longhorn
-   ├─ k3s-worker-03  .14  mini PC              general workloads + Longhorn (joined 2026-12-20)
-   └─ k3s-worker-04  .22  mini PC              general workloads + Longhorn (joined 2026-12-20)
+   ├─ k3s-worker-03  .14  HP EliteDesk 800 G2  general workloads + Longhorn (joined 2026-12-20)
+   └─ k3s-worker-04  .22  HP EliteDesk 800 G2  general workloads + Longhorn (joined 2026-12-20)
 
  Internal names:  https://<app>.home.cedricschippers.dev  ──►  Traefik 192.168.50.100
  Remote (you):    Tailscale on the nodes (subnet routing); homelab terminal (its own Tailscale device)

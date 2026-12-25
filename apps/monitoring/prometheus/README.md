@@ -1,7 +1,7 @@
 # prometheus
 
 ## Purpose and URL
-Everything that collects: Prometheus (metrics, 39 alert rules), Alertmanager (to ntfy), Loki and Alloy (logs), and the exporters.
+Everything that collects: Prometheus (metrics, 42 alert rules), Alertmanager (to ntfy), Loki and Alloy (logs), and the exporters.
 https://prometheus.home.cedricschippers.dev and https://alertmanager.home.cedricschippers.dev (basic auth). Which alert covers what:
 [maintenance-and-monitoring.md](../../../docs/architecture/maintenance-and-monitoring.md).
 
@@ -18,7 +18,7 @@ internet), `exportarr.yaml` (arr apps), `gpu-exporter.yaml`, `jellyfin-exporter.
 on every node. smart-exporter is privileged, because it reads the disks directly (owner approved).
 
 ## Storage and backup group
-Prometheus 10 Gi (drops the oldest data at 8 GB) and Loki 10 Gi (14 days) on Longhorn; Alertmanager 2 Gi on `local-path` (no backup).
+Prometheus 20 Gi (drops the oldest data at 16 GB) and Loki 10 Gi (14 days) on Longhorn; Alertmanager 2 Gi on `local-path` (no backup).
 Loki and Prometheus are both in the nightly backup. For Prometheus that was not the plan: its volume is in group `metrics` *and* `default`
 ([open-followups](../../../docs/open-followups.md)).
 

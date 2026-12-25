@@ -5,3 +5,10 @@ resources:
   - crd.yaml
   - system-upgrade-controller.yaml
   - plans.yaml
+patches:
+  # a memory limit, which the release manifest does not have (uses about 25 Mi)
+  - target: {kind: Deployment, name: system-upgrade-controller}
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {memory: 32Mi}, limits: {memory: 256Mi}}

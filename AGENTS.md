@@ -13,7 +13,7 @@ docs linked below; load only the one you need.
 | k3s-cp-01 | .10 | control plane (SQLite datastore), NFS server `/mnt/media-storage`, Longhorn, control-plane taint |
 | k3s-worker-01 / 02 | .11 / .12 | workloads, Longhorn (HP EliteDesk 800 G2) |
 | k3s-gpu-01 | .13 | Jellyfin, the assistant's model, taint `dedicated=gpu`, Longhorn |
-| k3s-worker-03 / 04 | .14 / .22 | workloads, Longhorn (mini PCs, joined 2026-12-20) |
+| k3s-worker-03 / 04 | .14 / .22 | workloads, Longhorn (HP EliteDesk 800 G2, joined 2026-12-20) |
 
 ## Where things are
 | Need | File |

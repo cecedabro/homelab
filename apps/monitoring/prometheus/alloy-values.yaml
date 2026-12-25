@@ -10,6 +10,10 @@ controller:
   type: daemonset
   tolerations:
     - {operator: Exists}
+configReloader:
+  resources:
+    requests: {cpu: 10m, memory: 50Mi}
+    limits: {memory: 64Mi}   # uses about 8 Mi
 alloy:
   extraEnv:
     - name: NODE_NAME

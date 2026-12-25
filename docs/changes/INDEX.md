@@ -128,6 +128,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-25 | Scopeo 0.11.1 -> 0.12.0 with the film helper, still off, plus port 8001 and network rules to and from `scop... | [changes-2026-12.md](changes-2026-12.md#2026-12-25-6) |
 | 2026-12-25 | Scopeo: film helper on, for administrators only | [changes-2026-12.md](changes-2026-12.md#2026-12-25-9) |
 | 2026-12-25 | Dewdrop encrypts everything people write | [changes-2026-12.md](changes-2026-12.md#2026-12-25-12) |
+| 2026-12-25 | Fixed versions instead of `latest` | [changes-2026-12.md](changes-2026-12.md#2026-12-25-17) |
 
 ## [incident]
 
@@ -202,6 +203,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-25 | VPN gateway live (2026-12-25, Cédric asked and made the key in OpenBao) | [changes-2026-12.md](changes-2026-12.md#2026-12-25-4) |
 | 2026-12-25 | Second search engine `searxng-home` that searches from the home address | [changes-2026-12.md](changes-2026-12.md#2026-12-25-5) |
 | 2026-12-25 | Dewdrop split (2026-12-25, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-25-10) |
+| 2026-12-25 | Seven network policies now list worker-03 and worker-04 too | [changes-2026-12.md](changes-2026-12.md#2026-12-25-15) |
 
 ## [secret]
 
@@ -245,6 +247,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-24 | Alert `PrometheusDiskFilling` looks at a full day and only fires below 25% free, it was a false alarm | [changes-2026-12.md](changes-2026-12.md#2026-12-24-17) |
 | 2026-12-24 | Prometheus volume 10 to 20 Gi, history 15 to 30 days with a limit of 16 GB | [changes-2026-12.md](changes-2026-12.md#2026-12-24-19) |
 | 2026-12-25 | New alert `LonghornVolumeNoRecentBackup` | [changes-2026-12.md](changes-2026-12.md#2026-12-25-2) |
+| 2026-12-25 | Six web names are now checked too | [changes-2026-12.md](changes-2026-12.md#2026-12-25-16) |
 
 ## [backup]
 

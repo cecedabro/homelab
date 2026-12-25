@@ -77,7 +77,8 @@
     {
       "description": "Torrent client and its VPN: only after a tick on the dashboard",
       "matchFileNames": [
-        "apps/media/qbittorrent/**"
+        "apps/media/qbittorrent/**",
+        "apps/platform/vpn-gateway/**"
       ],
       "groupName": "qbittorrent and vpn",
       "dependencyDashboardApproval": true

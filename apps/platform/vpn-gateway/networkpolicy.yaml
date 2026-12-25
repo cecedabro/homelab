@@ -1,0 +1,31 @@
+# In: only the apps on this list. Out: only WireGuard to the internet. So even if gluetun's own firewall fails, nothing
+# can leave from the home address, and nobody can use the proxy to reach other pods or the home network.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: vpn-gateway}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: prowlarr}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
+          podSelector:
+            matchExpressions:
+              - {key: app, operator: In, values: [flaresolverr, bazarr]}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: searxng}}
+          podSelector: {matchLabels: {app: searxng}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: dewdrop}}
+          podSelector: {matchLabels: {app: dewdrop}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: assistant}}
+          podSelector: {matchLabels: {app: web}}
+      ports:
+        - {protocol: TCP, port: 8888}
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+      ports:
+        - {protocol: UDP, port: 51820}

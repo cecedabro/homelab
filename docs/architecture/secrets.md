@@ -27,6 +27,7 @@ Secrets, they keep running while OpenBao is sealed ([decision](../decisions/0005
 | `monitoring/grafana` | `monitoring/grafana-admin` | Grafana admin |
 | `monitoring/exportarr` | `monitoring/exportarr-keys` | API keys for the arr exporters |
 | `media/gluetun-mullvad` | `media/gluetun-mullvad` | VPN sidecar of qBittorrent |
+| `vpn-gateway/mullvad` (not made yet) | `vpn-gateway/vpn-gateway-mullvad` | [vpn-gateway](../../apps/platform/vpn-gateway/README.md), its own Mullvad device |
 | `media/jellyfin` | `media/jellyfin-api` | Radarr/Sonarr → Jellyfin library scans |
 | `scopeo/app` | `scopeo/scopeo-app`, `scopeo/scopeo-db` | Scopeo session key and database |
 | `scopeo/keys` | `scopeo/scopeo-keys`, `assistant/reader-arr` | Radarr, Sonarr and Seerr keys |

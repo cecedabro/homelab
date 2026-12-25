@@ -12,6 +12,7 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
 | **Cloudflare DNS** | `*.home.cedricschippers.dev → 192.168.50.100` (DNS-only, private IP: works only at home or over Tailscale) |
 | **Cloudflare Tunnel** | the only way in from the internet; cloudflared dials out, so no port is open at home |
 | **Tailscale** | personal remote access, the homelab terminal, the PC, and Minecraft traffic from the Pi relay |
+| **VPN gateway** | prepared, not started: a Mullvad way out for Prowlarr, SearXNG and a few others ([README](../../apps/platform/vpn-gateway/README.md)) |
 | **NetworkPolicies** | app namespaces only accept traffic from themselves, Traefik, Homepage, monitoring, LAN/Tailscale and the node addresses (plus the tunnel where public) |
 
 ## Public names (through the tunnel)

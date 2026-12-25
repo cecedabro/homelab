@@ -22,6 +22,7 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
   with only the older nodes. The apps work now, also on the new nodes; add `10.42.3.0/32`, `.3.1/32`, `.6.0/32` and `.6.1/32` to be safe.
 - **Hand-made secrets** not yet in OpenBao: list in [architecture/secrets.md](architecture/secrets.md). Moving them is a possible cleanup (owner
   creates the paths).
+- **VPN gateway**: manifests ready with `replicas: 0`; waits for the owner's Mullvad key in OpenBao ([steps](../apps/platform/vpn-gateway/README.md)).
 - **qBittorrent** sometimes stops moving data for new torrents, cause unknown ([incident](incidents/2026-12-09-qbittorrent-no-traffic.md)). An alert on
   low traffic is proposed.
 - **Minecraft networking**: NetherNet works over the LAN and through the Pi relay; survival and creative are outside Flux and

@@ -3,3 +3,4 @@ apps/media/jellyfin/pvc-recover.yaml      # one-off helper to recover a PVC
 apps/media/qbittorrent/pvc-recover.yaml   # one-off helper to recover a PVC
 apps/projects/nextcloud/nfs-pvc.yaml         # PV/PVC with immutable fields, applied once by hand
 apps/media/nfs-media/pv-pvc.yaml          # PV/PVC with immutable fields, applied once by hand
+apps/platform/vpn-gateway/externalsecret.yaml   # listed once the owner has put the Mullvad key in OpenBao

@@ -1,0 +1,56 @@
+# Way out through Mullvad for chosen apps: an HTTP proxy at http://vpn-gateway.vpn-gateway.svc.cluster.local:8888.
+# Separate from qBittorrent's own VPN, with its own Mullvad device. NOT STARTED YET (replicas 0): see README.md.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: vpn-gateway}
+spec:
+  replicas: 0 # 1 once the key is in OpenBao and externalsecret.yaml is listed in kustomization.yaml
+  strategy: {type: Recreate} # one Mullvad device: never two pods with the same key
+  selector:
+    matchLabels: {app: vpn-gateway}
+  template:
+    metadata:
+      labels: {app: vpn-gateway}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: gluetun
+          image: ghcr.io/qdm12/gluetun:latest@sha256:2733bb22b27e3efa7a9f2cef9057ec12791b8b225793fcd3dbfd0508404dfc25 # the same build as next to qBittorrent
+          env:
+            - {name: VPN_SERVICE_PROVIDER, value: mullvad}
+            - {name: VPN_TYPE, value: wireguard}
+            - {name: WIREGUARD_PRIVATE_KEY, valueFrom: {secretKeyRef: {name: vpn-gateway-mullvad, key: WIREGUARD_PRIVATE_KEY}}}
+            - {name: WIREGUARD_ADDRESSES, valueFrom: {secretKeyRef: {name: vpn-gateway-mullvad, key: WIREGUARD_ADDRESSES}}}
+            - {name: WIREGUARD_ENDPOINT_PORT, value: "51820"} # the only port the NetworkPolicy lets out
+            - {name: SERVER_COUNTRIES, value: Netherlands}
+            - {name: HTTPPROXY, value: "on"}
+            - {name: HTTPPROXY_LISTENING_ADDRESS, value: ":8888"}
+            - {name: HTTPPROXY_STEALTH, value: "on"} # adds no proxy headers
+            - {name: HTTPPROXY_LOG, value: "off"} # do not keep a list of visited sites
+            - {name: TZ, value: Europe/Amsterdam}
+          ports:
+            - {name: proxy, containerPort: 8888}
+          readinessProbe: # not ready = no proxy for the apps, so they have no internet instead of the home address
+            exec: {command: [/gluetun-entrypoint, healthcheck]}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          securityContext:
+            capabilities: {add: [NET_ADMIN, NET_RAW]}
+          resources:
+            requests: {cpu: 20m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: dev-net-tun, mountPath: /dev/net/tun}
+      volumes:
+        - name: dev-net-tun
+          hostPath: {path: /dev/net/tun, type: CharDevice}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: vpn-gateway}
+spec: # ClusterIP only: never a LoadBalancer or an Ingress, it would be an open proxy
+  selector: {app: vpn-gateway}
+  ports:
+    - {name: proxy, port: 8888, targetPort: proxy}

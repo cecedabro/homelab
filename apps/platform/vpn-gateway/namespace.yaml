@@ -1,0 +1,8 @@
+# "privileged": gluetun needs NET_ADMIN and /dev/net/tun, the same rights as next to qBittorrent. Nothing else runs here.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vpn-gateway
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/warn: baseline

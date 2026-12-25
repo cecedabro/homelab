@@ -65,6 +65,8 @@ spec:
             - {name: VPN_PROXY_URL, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
             - {name: GATEWAY_KEY, valueFrom: {secretKeyRef: {name: dewdrop, key: GATEWAY_KEY}}}
             - {name: ADMIN_PASSWORD, valueFrom: {secretKeyRef: {name: dewdrop, key: ADMIN_PASSWORD}}}
+            # stored chats are encrypted with this key; without it, or with another one, Dewdrop refuses to start (README.md)
+            - {name: VAULT_KEY, valueFrom: {secretKeyRef: {name: dewdrop-vault, key: VAULT_KEY}}}
           livenessProbe:
             httpGet: {path: /healthz, port: http}
             periodSeconds: 20

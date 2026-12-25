@@ -7,7 +7,7 @@ Chat front end for the local AI agent (`chat/` of the local-ai-agent repo). http
 agents (local AI agent peer). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
 
 ## Deployment
-Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomization folder: `app.yaml`, `namespace.yaml`, `networkpolicy.yaml`. Image follows Flux image automation (marker comment in `app.yaml`).
+Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomization folder: `app.yaml`, `externalsecret.yaml`, `namespace.yaml`, `networkpolicy.yaml`. Image follows Flux image automation (marker comment in `app.yaml`).
 
 ## Namespace and node pinning
 `dewdrop` (restricted Pod Security).
@@ -16,7 +16,9 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomizat
 2 Gi Longhorn volume (default backup group).
 
 ## Secrets (OpenBao paths)
-None. Secret `dewdrop` (`GATEWAY_KEY`, `ADMIN_PASSWORD`) is made by hand, not in git.
+`secret/dewdrop/app` (`VAULT_KEY`) through `externalsecret.yaml`: the master key of the encrypted chats. **Lost = every chat lost**;
+Cédric has a copy in his password manager. Never change it: with another key Dewdrop refuses to start.
+Secret `dewdrop` (`GATEWAY_KEY`, `ADMIN_PASSWORD`) is made by hand, not in git.
 
 ## Network policy
 `networkpolicy.yaml` in this folder. Its node list lacks worker-03 and worker-04 ([open-followups](../../../docs/open-followups.md)).

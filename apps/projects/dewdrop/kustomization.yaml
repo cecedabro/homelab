@@ -4,4 +4,5 @@ namespace: dewdrop
 resources:
   - namespace.yaml
   - app.yaml
+  - externalsecret.yaml
   - networkpolicy.yaml

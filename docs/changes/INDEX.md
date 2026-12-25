@@ -218,6 +218,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-23 | The homelab terminal's SSH key added on five nodes | [changes-2026-12.md](changes-2026-12.md#2026-12-23-26) |
 | 2026-12-24 | Secret `hands-approve` in `assistant`, made by hand with kubectl from random data, not in git or OpenBao | [changes-2026-12.md](changes-2026-12.md#2026-12-24-8) |
 | 2026-12-25 | Three keys between Scopeo and its film helper, made by hand with kubectl from random data, not in git or Op... | [changes-2026-12.md](changes-2026-12.md#2026-12-25-7) |
+| 2026-12-25 | Dewdrop's master key for encrypted chats | [changes-2026-12.md](changes-2026-12.md#2026-12-25-11) |
 
 ## [monitoring]
 

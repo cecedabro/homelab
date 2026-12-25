@@ -21,7 +21,7 @@ These sites refuse the Python client itself, not the address. Hypothesis: they r
 
 ## Fix
 PubMed: articles now come from the PubMed service instead of the website (local-ai-agent, branch `dewdrop-privacy`; live once merged).
-Wikipedia: open. Its robot policy asks for a contact address, and the owner chooses which one. Then: use Wikipedia's own API in the way its robot policy asks, Not by posing as
+Wikipedia: open. Its robot policy asks for a contact address, and the owner chooses which one. Then: use Wikipedia's own API in the way its robot policy asks, not by posing as
 a browser.
 
 ## Verification

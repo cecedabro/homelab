@@ -254,4 +254,4 @@ async def public(name: str) -> Response:
     kind = PUBLIC.get("/" + name)
     if not kind:
         raise HTTPException(404, "Nothing here.")
-    return Response((HERE / name).read_bytes(), media_type=kind)
+    return Response((HERE / name.removesuffix(".png")).read_bytes(), media_type=kind)

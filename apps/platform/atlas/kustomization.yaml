@@ -6,5 +6,6 @@ resources:
   - atlas.yaml
 configMapGenerator:
   - name: atlas-app
-    files: [app/server.py, app/door.html, app/door.js, app/door.css, app/manifest.webmanifest, app/icon-180.png, app/icon-192.png, app/icon-512.png]
+    files: [app/server.py, app/door.html, app/door.js, app/door.css, app/manifest.webmanifest, app/icon-180, app/icon-192, app/icon-512]
+# the icons have no .png in their name: Flux leaves image files out of its copy of the repo, and then the build of all apps fails
 generatorOptions: {disableNameSuffixHash: true}   # after a change in app/: kubectl delete pod -n atlas -l app=atlas

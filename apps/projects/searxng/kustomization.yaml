@@ -4,3 +4,4 @@ namespace: searxng
 resources:
   - namespace.yaml
   - searxng.yaml
+  - searxng-home.yaml

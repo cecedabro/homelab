@@ -60,6 +60,9 @@ spec:
             - {name: RP_ID, value: dewdrop.cedricschippers.dev} # passkeys
             - {name: ORIGIN, value: "https://dewdrop.cedricschippers.dev"}
             - {name: SEARXNG_URL, value: "http://searxng.searxng.svc.cluster.local:8080"}
+            # for the Uncensored profile, always through Mullvad; read by the version that splits the two routes
+            - {name: VPN_SEARXNG_URL, value: "http://searxng.searxng.svc.cluster.local:8080"}
+            - {name: VPN_PROXY_URL, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
             # web pages through Mullvad (apps/platform/vpn-gateway); names inside the cluster directly
             - {name: HTTPS_PROXY, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
             - {name: HTTP_PROXY, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}

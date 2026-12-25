@@ -1,0 +1,125 @@
+# Second SearXNG, for Dewdrop's normal profiles: it searches from the home address (Cédric's choice, 2026-12-25).
+# `searxng` in searxng.yaml goes through the VPN and serves the assistant and Dewdrop's Uncensored profile.
+# Cluster-internal only. Uses the same hand-made Secret `searxng`. Undo: remove the line from kustomization.yaml and
+# `kubectl -n searxng delete deploy,svc,cm,networkpolicy -l app=searxng-home`.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: searxng-home-settings, labels: {app: searxng-home}}
+data:
+  settings.yml: |
+    use_default_settings: true
+    general:
+      instance_name: dewdrop-search-home
+    search:
+      formats: [html, json]
+    server:
+      bind_address: "0.0.0.0"
+      port: 8080
+      limiter: false
+      image_proxy: false
+    ui:
+      static_use_hash: true
+---
+apiVersion: v1
+kind: Service
+metadata: {name: searxng-home, labels: {app: searxng-home}}
+spec:
+  selector: {app: searxng-home}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: searxng-home, labels: {app: searxng-home}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: searxng-home}
+  template:
+    metadata:
+      labels: {app: searxng-home}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 977
+        runAsGroup: 977
+        fsGroup: 977
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: searxng
+          image: searxng/searxng:2026.11.17-b99cf7496
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: SEARXNG_SETTINGS_PATH, value: /config/settings.yml}
+            - {name: SEARXNG_BASE_URL, value: "http://searxng-home.searxng.svc.cluster.local:8080/"}
+            - {name: SEARXNG_SECRET, valueFrom: {secretKeyRef: {name: searxng, key: SEARXNG_SECRET}}}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 30
+            failureThreshold: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: config, mountPath: /config, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+            - {name: cache, mountPath: /var/cache/searxng}
+      volumes:
+        - name: config
+          configMap: {name: searxng-home-settings}
+        - name: tmp
+          emptyDir: {}
+        - name: cache
+          emptyDir: {}
+---
+# In: only Dewdrop (+ node addresses for probes). Out: DNS and the public web, nothing at home.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: searxng-home, labels: {app: searxng-home}}
+spec:
+  podSelector: {matchLabels: {app: searxng-home}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: dewdrop}}
+        - ipBlock: {cidr: 10.42.0.0/32}
+        - ipBlock: {cidr: 10.42.0.1/32}
+        - ipBlock: {cidr: 10.42.1.0/32}
+        - ipBlock: {cidr: 10.42.1.1/32}
+        - ipBlock: {cidr: 10.42.2.0/32}
+        - ipBlock: {cidr: 10.42.2.1/32}
+        - ipBlock: {cidr: 10.42.3.0/32}
+        - ipBlock: {cidr: 10.42.3.1/32}
+        - ipBlock: {cidr: 10.42.4.0/32}
+        - ipBlock: {cidr: 10.42.4.1/32}
+        - ipBlock: {cidr: 10.42.5.0/32}
+        - ipBlock: {cidr: 10.42.5.1/32}
+        - ipBlock: {cidr: 10.42.6.0/32}
+        - ipBlock: {cidr: 10.42.6.1/32}
+        - ipBlock: {cidr: 10.42.7.0/32}
+        - ipBlock: {cidr: 10.42.7.1/32}
+      ports:
+        - {protocol: TCP, port: 8080}
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+      ports:
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 80}

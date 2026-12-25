@@ -63,6 +63,10 @@ spec:
             # the Uncensored profile: always through Mullvad, or no web at all (chat/coder/webroute.py, from 0.1.42)
             - {name: VPN_SEARXNG_URL, value: "http://searxng.searxng.svc.cluster.local:8080"}
             - {name: VPN_PROXY_URL, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
+            # the browser the model can use (browser.yaml), one per way out
+            - {name: BROWSER_URL, value: "http://browser-home.dewdrop.svc.cluster.local:8080"}
+            - {name: BROWSER_VPN_URL, value: "http://browser-vpn.dewdrop.svc.cluster.local:8080"}
+            - {name: BROWSER_KEY, valueFrom: {secretKeyRef: {name: dewdrop-browser, key: BROWSER_KEY, optional: true}}} # without it: no browser, the rest works
             - {name: GATEWAY_KEY, valueFrom: {secretKeyRef: {name: dewdrop, key: GATEWAY_KEY}}}
             - {name: ADMIN_PASSWORD, valueFrom: {secretKeyRef: {name: dewdrop, key: ADMIN_PASSWORD}}}
             # stored chats are encrypted with this key; without it, or with another one, Dewdrop refuses to start (README.md)

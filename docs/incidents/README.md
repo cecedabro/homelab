@@ -38,7 +38,7 @@ in the same session, and commits it together with any manifest change.
 | 2026-12-24 | [Alert "Prometheus volume is predicted to fill" while it is not filling](2026-12-24-prometheus-disk-false-alarm.md) | monitoring | Fixed |
 | 2026-12-24 | [Loki's log volume was deleted when Loki was scaled to 0](2026-12-24-loki-volume-deleted-on-scale-down.md) | storage | Fixed |
 | 2026-12-24 | [Longhorn on cp-01 and gpu-01 would not come back after an upgrade](2026-12-24-longhorn-pods-on-tainted-nodes.md) | storage | Fixed |
-| 2026-12-24 | [Ruilingen: the hourly database dumps are not in the nightly backup](2026-12-24-ruilingen-dumps-not-in-nightly-backup.md) | storage | Mitigated |
+| 2026-12-24 | [Ruilingen: the hourly database dumps are not in the nightly backup](2026-12-24-ruilingen-dumps-not-in-nightly-backup.md) | storage | Fixed |
 | 2026-12-23 | [Homelab terminal: device added in Tailscale, but the terminal did not notice](2026-12-23-terminal-tailscale-login-link-expires.md) | network | Fixed |
 | 2026-12-23 | [Homelab terminal: Tailscale would forget its login at every restart](2026-12-23-terminal-tailscale-state-in-memory.md) | network | Fixed |
 | 2026-12-23 | [Radarr: finished film not in Jellyfin, import blocked](2026-12-23-radarr-import-blocked-matched-by-id.md) | media | Fixed |

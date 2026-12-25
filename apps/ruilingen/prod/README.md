@@ -13,7 +13,7 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. `namespace
 `ruilingen`; Postgres 16 StatefulSet; node selection per manifest.
 
 ## Storage and backup group
-Postgres 5 Gi Longhorn plus `ruilingen-db-dumps` 2 Gi (hourly `pg_dump`, 72 hourly + 14 daily). The database volume is in the nightly backup; the dumps should be from 2026-12-25 on ([incident](../../../docs/incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)). Old SQLite PVC `ruilingen-data` is kept until the owner agrees to delete it.
+Postgres 5 Gi Longhorn plus `ruilingen-db-dumps` 2 Gi (hourly `pg_dump`, 72 hourly + 14 daily). The database volume is in the nightly backup, and since 2026-12-25 the dumps too ([incident](../../../docs/incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)). Old SQLite PVC `ruilingen-data` is kept until the owner agrees to delete it.
 
 ## Secrets (OpenBao paths)
 OpenBao `ruilingen/app`, `ruilingen/db`; created by the owner, not in git.

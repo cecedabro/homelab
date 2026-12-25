@@ -42,7 +42,7 @@ themselves, unless their PVC carries other `recurring-job` labels.
 | `ruilingen-test` database | on purpose: throwaway data |
 | Alertmanager, Portainer | on `local-path` |
 
-`ruilingen/ruilingen-db-dumps` had no backup before that change; it is expected on 2026-12-25
+`ruilingen/ruilingen-db-dumps` had no backup before that change; the first one is from 2026-12-25
 ([incident](../incidents/2026-12-24-ruilingen-dumps-not-in-nightly-backup.md)).
 
 `monitoring/prometheus-server` is the other way around: it was meant to be left out (large, changes all the time, little

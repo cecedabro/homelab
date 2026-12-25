@@ -15,7 +15,12 @@ spec:
       containers:
         - name: web
           image: ghcr.io/cecedabro/homelab-reader@sha256:897df49ec0e6bc9315a975d7424c0c7cda7c7269ecc40b3f9e53a8f71b1994f1 # by hand, the same as in reader.yaml
-          env: [{name: ROLE, value: web}]
+          env:
+            - {name: ROLE, value: web}
+            # web pages through Mullvad (apps/platform/vpn-gateway); names inside the cluster directly
+            - {name: HTTPS_PROXY, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
+            - {name: HTTP_PROXY, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
+            - {name: NO_PROXY, value: ".svc.cluster.local,localhost,127.0.0.1"}
           ports: [{containerPort: 8080}]
           readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 15}
           livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 30, failureThreshold: 5}
@@ -36,7 +41,7 @@ spec:
   podSelector: {matchLabels: {app: web}}
   policyTypes: [Ingress, Egress]
   ingress: [{from: [{podSelector: {matchLabels: {app: agent}}}], ports: [{port: 8080}]}]
-  egress: # the internet over HTTPS, SearXNG, and nothing else at home
-    - {to: [{ipBlock: {cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]}}], ports: [{port: 443}]}
+  egress: # the VPN gateway, SearXNG, and nothing else at home; no direct way to the internet
+    - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}, podSelector: {matchLabels: {app: vpn-gateway}}}], ports: [{port: 8888}]}
     - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: searxng}}}], ports: [{port: 8080}]}
     - {to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}], ports: [{port: 53, protocol: UDP}, {port: 53}]}

@@ -1,6 +1,6 @@
 # Ingress: Cloudflare tunnel (public, behind Access), Traefik/Homepage/monitoring, LAN/Tailscale, same namespace.
-# Egress: default deny. DNS, agent-status:8080 (the gateway), SearXNG, and public HTTP(S) (web pages, PubMed;
-# the app also refuses private addresses itself). Undo: delete this file's objects.
+# Egress: default deny. DNS, agent-status:8080 (the gateway), SearXNG, and the VPN gateway (web pages, PubMed;
+# the app also refuses private addresses itself). No direct way to the internet, so never from the home address. Undo: delete this file's objects.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -59,9 +59,7 @@ spec:
       ports:
         - {protocol: TCP, port: 8080}
     - to:
-        - ipBlock:
-            cidr: 0.0.0.0/0
-            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}
+          podSelector: {matchLabels: {app: vpn-gateway}}
       ports:
-        - {protocol: TCP, port: 443}
-        - {protocol: TCP, port: 80}
+        - {protocol: TCP, port: 8888}

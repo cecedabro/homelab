@@ -58,6 +58,8 @@ spec:
             - {name: http, containerPort: 8080}
           env:
             - {name: SEARXNG_SETTINGS_PATH, value: /config/settings.yml}
+            # the lists it fetches at start do not follow outgoing.proxies
+            - {name: HTTPS_PROXY, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
             - {name: SEARXNG_BASE_URL, value: "http://searxng.searxng.svc.cluster.local:8080/"}
             - {name: SEARXNG_SECRET, valueFrom: {secretKeyRef: {name: searxng, key: SEARXNG_SECRET}}}
           readinessProbe:

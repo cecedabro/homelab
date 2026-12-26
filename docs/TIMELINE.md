@@ -12,6 +12,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-26 | change [network] | The link from the model gateway | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-5) |
 | 2026-12-26 | change [app-change] | Dewdrop can make pictures on the PC | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-6) |
 | 2026-12-26 | change [network] | Dewdrop's traffic inside the homelab is encrypted | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-7) |
+| 2026-12-26 | change [network] | cloudflared gets the homelab's own certificate authority | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-8) |
 | 2026-12-26 | incident | Film helper in Scopeo: said that films could not be added | [incidents/2026-12-26-film-helper-says-films-cannot-be-added.md](incidents/2026-12-26-film-helper-says-films-cannot-be-added.md) |
 | 2026-12-26 | incident | Assistant: every web search failed after the VPN gateway | [incidents/2026-12-26-assistant-web-search-through-vpn.md](incidents/2026-12-26-assistant-web-search-through-vpn.md) |
 | 2026-12-25 | change [app-change] | Atlas opens with Face ID (2026-12-25, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-1) |

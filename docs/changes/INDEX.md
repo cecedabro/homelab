@@ -216,6 +216,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-26 | AI PC: fixed DNS servers for Ubuntu in WSL | [changes-2026-12.md](changes-2026-12.md#2026-12-26-2) |
 | 2026-12-26 | The link from the model gateway | [changes-2026-12.md](changes-2026-12.md#2026-12-26-5) |
 | 2026-12-26 | Dewdrop's traffic inside the homelab is encrypted | [changes-2026-12.md](changes-2026-12.md#2026-12-26-7) |
+| 2026-12-26 | cloudflared gets the homelab's own certificate authority | [changes-2026-12.md](changes-2026-12.md#2026-12-26-8) |
 
 ## [secret]
 

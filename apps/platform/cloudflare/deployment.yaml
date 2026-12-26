@@ -64,6 +64,12 @@ spec:
               memory: 64Mi
             limits:
               memory: 128Mi
+          volumeMounts:
+            - {name: home-ca, mountPath: /home-ca, readOnly: true}
+      volumes:
+        # our own certificate authority, for routes to https addresses inside (platform/tls-front). Optional: the tunnel must never wait for it
+        - name: home-ca
+          secret: {secretName: cloudflared-home-ca, optional: true, items: [{key: ca.crt, path: ca.crt}]}
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -75,3 +81,15 @@ spec:
   selector:
     matchLabels:
       app: cloudflared
+---
+# Only for its ca.crt: cloudflared shows no certificate of its own.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: cloudflared-home-ca, namespace: cloudflare}
+spec:
+  secretName: cloudflared-home-ca
+  duration: 43800h # 5 years
+  privateKey: {algorithm: ECDSA, size: 256}
+  usages: [client auth]
+  commonName: cloudflared
+  issuerRef: {name: home-ca, kind: ClusterIssuer, group: cert-manager.io}

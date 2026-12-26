@@ -28,6 +28,7 @@ Delete one pod, wait until it is back, then the other: `kubectl -n cloudflare de
 Cloudflare account, OpenBao.
 
 ## Known gotchas and incidents
+`/home-ca/ca.crt` is the homelab's own certificate authority ([tls-front](../tls-front/README.md)), for routes to `https` addresses inside; the pod reads it at start.
 Cloudflare tunnel, Access and public hostnames need the owner's yes. Secret is read only at start. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works

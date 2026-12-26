@@ -45,7 +45,7 @@ deployed, and why it is there. Details, restart commands and gotchas are in each
 | `agent` | call the reader and the model | no keys and no cluster account, so a tricked AI has nothing to misuse |
 | `web` | search through SearXNG and read public pages, through the VPN | no keys and no cluster account, so a web page can never get hold of one |
 | `hands` | a few fixed changes, only after you press Approve | the agent can only ask; approving goes through a second door with its own key |
-| `scopeo-talk` | answer film questions inside Scopeo | has no app logins, because Scopeo is on the public internet |
+| `scopeo-talk` | answer film questions inside Scopeo; can have Scopeo add films to the requests of the person who asks | has no app logins, because Scopeo is on the public internet |
 | `scopeo-copies` | prepare a request or another copy | holds the app logins; can only change to a copy it offered itself |
 | `model` | answer | Qwen3.5 9B on the GTX 1070; the 9B resisted fake instructions in logs where the 4B did not ([test](../assistant-phase0/README.md)) |
 

@@ -16,7 +16,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: talk
-          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:c2edd078ce256f45cd4f6a53ebf70db85651c36153dcc8170d24b904e575d08b # by hand, never by Flux
+          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:8078328a89836277984b01ebdc580befb22800e25f40a9584b7e4d1c8d522e3c # by hand, never by Flux
           env:
             - {name: TZ, value: Europe/Amsterdam}
             - {name: MODEL_URL, value: "http://model:8080"}
@@ -46,7 +46,7 @@ spec:
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: copies
-          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:c2edd078ce256f45cd4f6a53ebf70db85651c36153dcc8170d24b904e575d08b # by hand, never by Flux
+          image: ghcr.io/cecedabro/homelab-scopeo-helper@sha256:8078328a89836277984b01ebdc580befb22800e25f40a9584b7e4d1c8d522e3c # by hand, never by Flux
           env:
             - {name: TZ, value: Europe/Amsterdam}
             - {name: ROLE, value: copies}

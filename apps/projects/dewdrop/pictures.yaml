@@ -1,0 +1,138 @@
+# Pictures for Claude sessions (local-ai-agent, chat/coder/pictures.py and imagegen/API.md): the image of Dewdrop with another start command. It has no volume,
+# no vault key and no accounts, so its key gives pictures and nothing else. LAN and Tailscale only: never add it to the Cloudflare tunnel.
+# Both keys are made by the cluster, once. GATEWAY_KEY must also be in GATEWAY_CLIENTS of Secret agent-status (README.md).
+# Undo: delete the objects in this file (Flux prune is off), and take `pictures:batch:...` out of GATEWAY_CLIENTS.
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata: {name: pictures-key}
+spec:
+  length: 48
+  symbols: 0
+  noUpper: false
+  allowRepeat: true
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: {name: dewdrop-pictures}
+spec:
+  refreshInterval: "0" # once
+  target:
+    name: dewdrop-pictures
+    creationPolicy: Owner
+    template:
+      data:
+        PICTURES_KEY: '{{ .caller_password }}'
+        GATEWAY_KEY: '{{ .gateway_password }}'
+  dataFrom:
+    - sourceRef:
+        generatorRef: {apiVersion: generators.external-secrets.io/v1alpha1, kind: Password, name: pictures-key}
+      rewrite: [{regexp: {source: "^password$", target: "caller_password"}}]
+    - sourceRef:
+        generatorRef: {apiVersion: generators.external-secrets.io/v1alpha1, kind: Password, name: pictures-key}
+      rewrite: [{regexp: {source: "^password$", target: "gateway_password"}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: pictures}
+spec:
+  selector: {app: pictures}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pictures}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: pictures}
+  template:
+    metadata:
+      labels: {app: pictures}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: NotIn, values: [k3s-gpu-01]}
+      containers:
+        - name: pictures
+          image: ghcr.io/cecedabro/local-ai-agent-chat:0.1.60 # {"$imagepolicy": "flux-system:dewdrop"}
+          command: [uvicorn, --factory, "coder.pictures:create_app", --host, "0.0.0.0", --port, "8080", --no-access-log]
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: HOME_CA, value: /home-ca/ca.crt} # only certificates of apps/platform/tls-front count
+            - {name: GATEWAY_URL, value: "https://agent-status.ai-agent.svc.cluster.local:8443/v1"}
+            - {name: ADMIN_USER, value: cedric} # his own rules for images count here too
+            - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
+            - {name: GATEWAY_KEY, valueFrom: {secretKeyRef: {name: dewdrop-pictures, key: GATEWAY_KEY}}}
+            - {name: PICTURES_KEY, valueFrom: {secretKeyRef: {name: dewdrop-pictures, key: PICTURES_KEY}}}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: home-ca, mountPath: /home-ca, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: home-ca
+          secret: {secretName: dewdrop-tls, items: [{key: ca.crt, path: ca.crt}]}
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 32Mi}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pictures
+  annotations: {traefik.ingress.kubernetes.io/router.entrypoints: websecure}
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: pictures.home.cedricschippers.dev
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: pictures, port: {number: 8080}}}}]}
+---
+# In: only Traefik (the kubelet's probes come from the node itself). Out: DNS and the gateway.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: pictures}
+spec:
+  podSelector: {matchLabels: {app: pictures}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: traefik}}
+      ports:
+        - {protocol: TCP, port: 8080}
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: ai-agent}}
+          podSelector: {matchLabels: {app: agent-status}}
+      ports:
+        - {protocol: TCP, port: 8443}

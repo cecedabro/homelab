@@ -25,6 +25,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-24 | Homelab atlas on Homepage (2026-12-24, Cédric asked) | [changes-2026-12.md](changes-2026-12.md#2026-12-24-27) |
 | 2026-12-25 | Film helper for Scopeo, for Cédric's account only | [changes-2026-12.md](changes-2026-12.md#2026-12-25-8) |
 | 2026-12-25 | Dewdrop's browser | [changes-2026-12.md](changes-2026-12.md#2026-12-25-23) |
+| 2026-12-26 | `pictures` in namespace `dewdrop` | [changes-2026-12.md](changes-2026-12.md#2026-12-26-12) |
 
 ## [app-change]
 

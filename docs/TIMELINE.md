@@ -16,6 +16,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-26 | change [app-change] | Texts from Dewdrop no longer touch a disk on the way | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-9) |
 | 2026-12-26 | change [app-change] | Both SearXNGs make no crash dumps, which could hold search words | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-10) |
 | 2026-12-26 | change [backup] | Dewdrop's backups from before today are deleted for good | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-11) |
+| 2026-12-26 | change [app-new] | `pictures` in namespace `dewdrop` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-12) |
 | 2026-12-26 | incident | Film helper in Scopeo: said that films could not be added | [incidents/2026-12-26-film-helper-says-films-cannot-be-added.md](incidents/2026-12-26-film-helper-says-films-cannot-be-added.md) |
 | 2026-12-26 | incident | Assistant: every web search failed after the VPN gateway | [incidents/2026-12-26-assistant-web-search-through-vpn.md](incidents/2026-12-26-assistant-web-search-through-vpn.md) |
 | 2026-12-25 | change [app-change] | Atlas opens with Face ID (2026-12-25, Cédric asked) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-25-1) |

@@ -278,6 +278,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-11-13 | Off-site backup success notification | [changes-2026-11.md](changes-2026-11.md#2026-11-13-1) |
 | 2026-12-24 | Longhorn also backs up volumes that no pod uses at that moment, so Ruilingen's hourly dumps get into the ni... | [changes-2026-12.md](changes-2026-12.md#2026-12-24-2) |
 | 2026-12-24 | Restore test from the NAS and from B2 passed | [changes-2026-12.md](changes-2026-12.md#2026-12-24-12) |
+| 2026-12-26 | Dewdrop's backups from before today are deleted for good | [changes-2026-12.md](changes-2026-12.md#2026-12-26-11) |
 
 ## [ruilingen]
 

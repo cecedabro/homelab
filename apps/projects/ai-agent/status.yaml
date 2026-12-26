@@ -62,7 +62,8 @@ spec:
           ports:
             - {name: http, containerPort: 8080}
           env:
-            - {name: LLAMA_BASE_URL, value: "http://192.168.50.17:8080/v1"}
+            - {name: LLAMA_BASE_URL, value: "https://192.168.50.17:8080/v1"} # encrypted: pc/tls-front in local-ai-agent
+            - {name: LLAMA_CA_FILE, value: /etc/pc-cert/cert.pem} # only this certificate is accepted
             - {name: JOB_OWNERS, value: cecedabro}
             - {name: STATUS_DB, value: /data/status.db}
             - {name: STATUS_TOKEN, valueFrom: {secretKeyRef: {name: agent-status, key: STATUS_TOKEN}}}
@@ -87,11 +88,34 @@ spec:
           volumeMounts:
             - {name: data, mountPath: /data}
             - {name: tmp, mountPath: /tmp}
+            - {name: pc-cert, mountPath: /etc/pc-cert, readOnly: true}
       volumes:
         - name: data
           persistentVolumeClaim: {claimName: agent-status-data}
         - name: tmp
           emptyDir: {}
+        - name: pc-cert
+          configMap: {name: pc-cert}
+---
+# The PC's own certificate (made on the PC, valid until 2036-12-23). Not a secret: the key never leaves the PC.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pc-cert
+  namespace: ai-agent
+data:
+  cert.pem: |
+    -----BEGIN CERTIFICATE-----
+    MIIBmjCCAUCgAwIBAgIUNhQRkcxPQZfEA/Mrk+6ZIFd6Gj4wCgYIKoZIzj0EAwIw
+    FzEVMBMGA1UEAwwMbGxhbWEtc2VydmVyMB4XDTI2MTIyNjAyNTE1M1oXDTM2MTIy
+    MzAyNTE1M1owFzEVMBMGA1UEAwwMbGxhbWEtc2VydmVyMFkwEwYHKoZIzj0CAQYI
+    KoZIzj0DAQcDQgAE6FFiJmof5NnHAHuDMD5PufSZzjGQ2f1wihzKJ8j1zy6aCgGL
+    LybVrpGJCzi7hhhxtBvinHmjNvBy26jziLnh06NqMGgwHQYDVR0OBBYEFPuJqmbU
+    qdXPzFOYn6HeZmrFq99LMB8GA1UdIwQYMBaAFPuJqmbUqdXPzFOYn6HeZmrFq99L
+    MA8GA1UdEwEB/wQFMAMBAf8wFQYDVR0RBA4wDIcEwKgyEYcEfwAAATAKBggqhkjO
+    PQQDAgNIADBFAiEApFYfPbZx7CaSrfjxSUC/V+gl1cFghUz1OQ+bz9A31IMCIGdL
+    Mecvpa8oKBV7kIFQrVaNi1cZRrJuFUlYWWHLiR/F
+    -----END CERTIFICATE-----
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

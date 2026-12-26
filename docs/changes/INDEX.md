@@ -213,6 +213,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-25 | Seven network policies now list worker-03 and worker-04 too | [changes-2026-12.md](changes-2026-12.md#2026-12-25-15) |
 | 2026-12-25 | Outgoing traffic limited for 32 apps | [changes-2026-12.md](changes-2026-12.md#2026-12-25-22) |
 | 2026-12-26 | AI PC: fixed DNS servers for Ubuntu in WSL | [changes-2026-12.md](changes-2026-12.md#2026-12-26-2) |
+| 2026-12-26 | The link from the model gateway | [changes-2026-12.md](changes-2026-12.md#2026-12-26-5) |
 
 ## [secret]
 

@@ -28,6 +28,9 @@ data:
   sitecustomize.py: |
     import logging
     import re
+    import resource
+
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0)) # a crash must not write searches to a disk
 
     _format = logging.Formatter.format
 

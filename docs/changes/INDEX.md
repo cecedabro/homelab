@@ -134,6 +134,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-25 | Model switch on the PC (installed 2026-12-24, updated 2026-12-25, Cédric asked | [changes-2026-12.md](changes-2026-12.md#2026-12-25-20) |
 | 2026-12-26 | Scopeo 0.13.0 and a new film helper | [changes-2026-12.md](changes-2026-12.md#2026-12-26-3) |
 | 2026-12-26 | Scopeo 0.14.0 and a new film helper | [changes-2026-12.md](changes-2026-12.md#2026-12-26-4) |
+| 2026-12-26 | Dewdrop can make pictures on the PC | [changes-2026-12.md](changes-2026-12.md#2026-12-26-6) |
 
 ## [incident]
 

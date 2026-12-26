@@ -12,6 +12,19 @@ spec:
     requests:
       storage: 2Gi
 ---
+# Pictures made in Dewdrop, encrypted by Dewdrop before they are written (local-ai-agent, imagegen/PLAN.md). The keys are in dewdrop-data.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dewdrop-images
+  labels: {recurring-job.longhorn.io/source: enabled, recurring-job.longhorn.io/weekly-trim: enabled} # no backup: Cédric's choice
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 20Gi
+---
 apiVersion: v1
 kind: Service
 metadata: {name: dewdrop}
@@ -71,6 +84,7 @@ spec:
             - {name: ADMIN_PASSWORD, valueFrom: {secretKeyRef: {name: dewdrop, key: ADMIN_PASSWORD}}}
             # stored chats are encrypted with this key; without it, or with another one, Dewdrop refuses to start (README.md)
             - {name: VAULT_KEY, valueFrom: {secretKeyRef: {name: dewdrop-vault, key: VAULT_KEY}}}
+            - {name: IMAGES_DIR, value: /images} # empty = no images
           livenessProbe:
             httpGet: {path: /healthz, port: http}
             periodSeconds: 20
@@ -83,12 +97,15 @@ spec:
             capabilities: {drop: [ALL]}
           resources:
             requests: {cpu: 20m, memory: 64Mi}
-            limits: {memory: 256Mi}
+            limits: {memory: 512Mi} # a picture is held in memory while it is encrypted and made smaller
           volumeMounts:
             - {name: data, mountPath: /data}
+            - {name: images, mountPath: /images}
             - {name: tmp, mountPath: /tmp}
       volumes:
         - name: data
           persistentVolumeClaim: {claimName: dewdrop-data}
+        - name: images
+          persistentVolumeClaim: {claimName: dewdrop-images}
         - name: tmp
           emptyDir: {}

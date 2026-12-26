@@ -16,7 +16,9 @@ Plain manifests listed in `apps/kustomization.yaml`, applied by Flux. Kustomizat
 `dewdrop` (restricted Pod Security).
 
 ## Storage and backup group
-2 Gi Longhorn volume (default backup group).
+`dewdrop-data`: 2 Gi Longhorn volume (default backup group).
+
+`dewdrop-images`: 20 Gi, pictures made in Dewdrop, encrypted by the app. **No backup, on purpose** (Cédric, 2026-12-26). Their keys are in `dewdrop-data`.
 
 ## Secrets (OpenBao paths)
 `secret/dewdrop/app` (`VAULT_KEY`) through `externalsecret.yaml`: the master key of the encrypted chats. **Lost = every chat lost**;

@@ -136,6 +136,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-26 | Scopeo 0.14.0 and a new film helper | [changes-2026-12.md](changes-2026-12.md#2026-12-26-4) |
 | 2026-12-26 | Dewdrop can make pictures on the PC | [changes-2026-12.md](changes-2026-12.md#2026-12-26-6) |
 | 2026-12-26 | Texts from Dewdrop no longer touch a disk on the way | [changes-2026-12.md](changes-2026-12.md#2026-12-26-9) |
+| 2026-12-26 | Both SearXNGs make no crash dumps, which could hold search words | [changes-2026-12.md](changes-2026-12.md#2026-12-26-10) |
 
 ## [incident]
 

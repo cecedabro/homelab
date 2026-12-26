@@ -36,6 +36,7 @@ spec:
   selector: {app: browser-home}
   ports:
     - {name: http, port: 8080, targetPort: http}
+    - {name: https, port: 8443, targetPort: https}
 ---
 apiVersion: v1
 kind: Service
@@ -44,6 +45,7 @@ spec:
   selector: {app: browser-vpn}
   ports:
     - {name: http, port: 8080, targetPort: http}
+    - {name: https, port: 8443, targetPort: https}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -98,7 +100,41 @@ spec:
             limits: {cpu: "2", memory: 2Gi}
           volumeMounts:
             - {name: tmp, mountPath: /tmp}
+        # the encrypted door to the container above: only this one is reached by Dewdrop (apps/platform/tls-front)
+        - name: tls
+          image: python:3.13-alpine@sha256:7984cf56ceaddebe4fefeb75d64000b9f45d8b77b11a09b24524da6cdc3af0c8 # pinned, same as waker
+          command: [python, -u, /app/front.py]
+          env:
+            - {name: LISTEN, value: "0.0.0.0:8443"}
+            - {name: TARGET, value: "127.0.0.1:8080"}
+            - {name: CERT, value: /tls/tls.crt}
+            - {name: KEY, value: /tls/tls.key}
+            - {name: PLAIN, value: local} # nothing plain through this door
+            - {name: MAX_OPEN, value: "64"}
+            - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
+          ports:
+            - {name: https, containerPort: 8443}
+          readinessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+          volumeMounts:
+            - {name: tls-front, mountPath: /app, readOnly: true}
+            - {name: tls, mountPath: /tls, readOnly: true}
       volumes:
+        - name: tls-front
+          configMap: {name: tls-front}
+        - name: tls
+          secret: {secretName: browser-home-tls, defaultMode: 0440}
         - name: tmp
           emptyDir: {medium: Memory, sizeLimit: 512Mi}
 ---
@@ -156,6 +192,60 @@ spec:
             limits: {cpu: "2", memory: 2Gi}
           volumeMounts:
             - {name: tmp, mountPath: /tmp}
+        # the encrypted door to the container above: only this one is reached by Dewdrop (apps/platform/tls-front)
+        - name: tls
+          image: python:3.13-alpine@sha256:7984cf56ceaddebe4fefeb75d64000b9f45d8b77b11a09b24524da6cdc3af0c8 # pinned, same as waker
+          command: [python, -u, /app/front.py]
+          env:
+            - {name: LISTEN, value: "0.0.0.0:8443"}
+            - {name: TARGET, value: "127.0.0.1:8080"}
+            - {name: CERT, value: /tls/tls.crt}
+            - {name: KEY, value: /tls/tls.key}
+            - {name: PLAIN, value: local} # nothing plain through this door
+            - {name: MAX_OPEN, value: "64"}
+            - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
+          ports:
+            - {name: https, containerPort: 8443}
+          readinessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+          volumeMounts:
+            - {name: tls-front, mountPath: /app, readOnly: true}
+            - {name: tls, mountPath: /tls, readOnly: true}
       volumes:
+        - name: tls-front
+          configMap: {name: tls-front}
+        - name: tls
+          secret: {secretName: browser-vpn-tls, defaultMode: 0440}
         - name: tmp
           emptyDir: {medium: Memory, sizeLimit: 512Mi}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: browser-home-tls, namespace: dewdrop}
+spec:
+  secretName: browser-home-tls
+  duration: 43800h # 5 years
+  privateKey: {algorithm: ECDSA, size: 256}
+  dnsNames: [browser-home.dewdrop.svc.cluster.local]
+  issuerRef: {name: home-ca, kind: ClusterIssuer, group: cert-manager.io}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: browser-vpn-tls, namespace: dewdrop}
+spec:
+  secretName: browser-vpn-tls
+  duration: 43800h # 5 years
+  privateKey: {algorithm: ECDSA, size: 256}
+  dnsNames: [browser-vpn.dewdrop.svc.cluster.local]
+  issuerRef: {name: home-ca, kind: ClusterIssuer, group: cert-manager.io}

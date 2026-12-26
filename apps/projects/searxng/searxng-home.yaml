@@ -41,6 +41,7 @@ spec:
   selector: {app: searxng-home}
   ports:
     - {name: http, port: 8080, targetPort: http}
+    - {name: https, port: 8443, targetPort: https}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -88,7 +89,41 @@ spec:
             - {name: config, mountPath: /config, readOnly: true}
             - {name: tmp, mountPath: /tmp}
             - {name: cache, mountPath: /var/cache/searxng}
+        # the encrypted door to the container above: only this one is reached by Dewdrop (apps/platform/tls-front)
+        - name: tls
+          image: python:3.13-alpine@sha256:7984cf56ceaddebe4fefeb75d64000b9f45d8b77b11a09b24524da6cdc3af0c8 # pinned, same as waker
+          command: [python, -u, /app/front.py]
+          env:
+            - {name: LISTEN, value: "0.0.0.0:8443"}
+            - {name: TARGET, value: "127.0.0.1:8080"}
+            - {name: CERT, value: /tls/tls.crt}
+            - {name: KEY, value: /tls/tls.key}
+            - {name: PLAIN, value: local} # nothing plain through this door
+            - {name: MAX_OPEN, value: "64"}
+            - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
+          ports:
+            - {name: https, containerPort: 8443}
+          readinessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+          volumeMounts:
+            - {name: tls-front, mountPath: /app, readOnly: true}
+            - {name: tls, mountPath: /tls, readOnly: true}
       volumes:
+        - name: tls-front
+          configMap: {name: tls-front}
+        - name: tls
+          secret: {secretName: searxng-home-tls, defaultMode: 0440}
         - name: config
           configMap: {name: searxng-home-settings}
         - name: tmp
@@ -104,8 +139,11 @@ spec:
   podSelector: {matchLabels: {app: searxng-home}}
   policyTypes: [Ingress, Egress]
   ingress:
-    - from:
+    - from: # over TLS only (apps/platform/tls-front)
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: dewdrop}}
+      ports:
+        - {protocol: TCP, port: 8443}
+    - from:
         - ipBlock: {cidr: 10.42.0.0/32}
         - ipBlock: {cidr: 10.42.0.1/32}
         - ipBlock: {cidr: 10.42.1.0/32}
@@ -138,3 +176,13 @@ spec:
       ports:
         - {protocol: TCP, port: 443}
         - {protocol: TCP, port: 80}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: searxng-home-tls, namespace: searxng}
+spec:
+  secretName: searxng-home-tls
+  duration: 43800h # 5 years
+  privateKey: {algorithm: ECDSA, size: 256}
+  dnsNames: [searxng-home.searxng.svc.cluster.local]
+  issuerRef: {name: home-ca, kind: ClusterIssuer, group: cert-manager.io}

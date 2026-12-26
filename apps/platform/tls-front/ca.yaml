@@ -1,0 +1,26 @@
+# The homelab's own certificate authority, for encrypted traffic between pods (README.md). cert-manager makes it and keeps its key in the
+# Secret `home-ca` in `cert-manager`; it is trusted only by programs that are told to (Dewdrop's HOME_CA), not by any browser or phone.
+# Long lives on purpose: the programs read their certificate at start. A new one is made after two thirds of the time, so every pod has more
+# than a year to restart once. Undo: see README.md.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata: {name: home-ca-start}
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: home-ca, namespace: cert-manager}
+spec:
+  isCA: true
+  commonName: homelab inside
+  secretName: home-ca
+  duration: 87600h # 10 years
+  privateKey: {algorithm: ECDSA, size: 256, rotationPolicy: Never} # the same key when it is renewed, so older certificates stay good
+  issuerRef: {name: home-ca-start, kind: ClusterIssuer, group: cert-manager.io}
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata: {name: home-ca}
+spec:
+  ca: {secretName: home-ca}

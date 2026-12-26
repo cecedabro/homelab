@@ -32,6 +32,7 @@ spec:
   selector: {app: dewdrop}
   ports:
     - {name: http, port: 80, targetPort: http}
+    - {name: https, port: 443, targetPort: https} # for the Cloudflare tunnel (README.md)
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -66,19 +67,20 @@ spec:
           ports:
             - {name: http, containerPort: 8080}
           env:
-            - {name: GATEWAY_URL, value: "http://agent-status.ai-agent.svc.cluster.local:8080/v1"}
-            - {name: STATUS_URL, value: "http://agent-status.ai-agent.svc.cluster.local:8080"}
+            - {name: HOME_CA, value: /home-ca/ca.crt} # only certificates of apps/platform/tls-front count, and plain addresses are refused
+            - {name: GATEWAY_URL, value: "https://agent-status.ai-agent.svc.cluster.local:8443/v1"}
+            - {name: STATUS_URL, value: "https://agent-status.ai-agent.svc.cluster.local:8443"}
             - {name: ADMIN_USER, value: cedric}
             - {name: SECURE_COOKIES, value: "1"}
             - {name: RP_ID, value: dewdrop.cedricschippers.dev} # passkeys
             - {name: ORIGIN, value: "https://dewdrop.cedricschippers.dev"}
-            - {name: SEARXNG_URL, value: "http://searxng-home.searxng.svc.cluster.local:8080"} # General and Clear Source: from the home address
+            - {name: SEARXNG_URL, value: "https://searxng-home.searxng.svc.cluster.local:8443"} # General and Clear Source: from the home address
             # the Uncensored profile: always through Mullvad, or no web at all (chat/coder/webroute.py, from 0.1.42)
-            - {name: VPN_SEARXNG_URL, value: "http://searxng.searxng.svc.cluster.local:8080"}
+            - {name: VPN_SEARXNG_URL, value: "https://searxng.searxng.svc.cluster.local:8443"}
             - {name: VPN_PROXY_URL, value: "http://vpn-gateway.vpn-gateway.svc.cluster.local:8888"}
             # the browser the model can use (browser.yaml), one per way out
-            - {name: BROWSER_URL, value: "http://browser-home.dewdrop.svc.cluster.local:8080"}
-            - {name: BROWSER_VPN_URL, value: "http://browser-vpn.dewdrop.svc.cluster.local:8080"}
+            - {name: BROWSER_URL, value: "https://browser-home.dewdrop.svc.cluster.local:8443"}
+            - {name: BROWSER_VPN_URL, value: "https://browser-vpn.dewdrop.svc.cluster.local:8443"}
             - {name: BROWSER_KEY, valueFrom: {secretKeyRef: {name: dewdrop-browser, key: BROWSER_KEY, optional: true}}} # without it: no browser, the rest works
             - {name: GATEWAY_KEY, valueFrom: {secretKeyRef: {name: dewdrop, key: GATEWAY_KEY}}}
             - {name: ADMIN_PASSWORD, valueFrom: {secretKeyRef: {name: dewdrop, key: ADMIN_PASSWORD}}}
@@ -101,11 +103,58 @@ spec:
           volumeMounts:
             - {name: data, mountPath: /data}
             - {name: images, mountPath: /images}
+            - {name: home-ca, mountPath: /home-ca, readOnly: true}
             - {name: tmp, mountPath: /tmp}
+        # the encrypted door to the container above: only this one is reached by Dewdrop (apps/platform/tls-front)
+        - name: tls
+          image: python:3.13-alpine@sha256:7984cf56ceaddebe4fefeb75d64000b9f45d8b77b11a09b24524da6cdc3af0c8 # pinned, same as waker
+          command: [python, -u, /app/front.py]
+          env:
+            - {name: LISTEN, value: "0.0.0.0:8443"}
+            - {name: TARGET, value: "127.0.0.1:8080"}
+            - {name: CERT, value: /tls/tls.crt}
+            - {name: KEY, value: /tls/tls.key}
+            - {name: PLAIN, value: local} # nothing plain through this door
+            - {name: MAX_OPEN, value: "512"}
+            - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
+          ports:
+            - {name: https, containerPort: 8443}
+          readinessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+          volumeMounts:
+            - {name: tls-front, mountPath: /app, readOnly: true}
+            - {name: tls, mountPath: /tls, readOnly: true}
       volumes:
+        - name: home-ca
+          secret: {secretName: dewdrop-tls, items: [{key: ca.crt, path: ca.crt}]}
+        - name: tls-front
+          configMap: {name: tls-front}
+        - name: tls
+          secret: {secretName: dewdrop-tls, defaultMode: 0440}
         - name: data
           persistentVolumeClaim: {claimName: dewdrop-data}
         - name: images
           persistentVolumeClaim: {claimName: dewdrop-images}
         - name: tmp
           emptyDir: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: dewdrop-tls, namespace: dewdrop}
+spec:
+  secretName: dewdrop-tls
+  duration: 43800h # 5 years
+  privateKey: {algorithm: ECDSA, size: 256}
+  dnsNames: [dewdrop.dewdrop.svc.cluster.local]
+  issuerRef: {name: home-ca, kind: ClusterIssuer, group: cert-manager.io}

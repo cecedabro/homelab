@@ -9,6 +9,7 @@ Part of the architecture docs, see [../architecture.md](../architecture.md) for 
 | **MetalLB** (L2) | gives `LoadBalancer` services an IP from 192.168.50.100–200 |
 | **Traefik** (k3s bundled) | single HTTPS entry point at **192.168.50.100**, routes by hostname |
 | **cert-manager** | gets a Let's Encrypt wildcard cert `*.home.cedricschippers.dev` via DNS-01 on Cloudflare. DNS-01, because the names are not reachable from the internet |
+| **tls-front** | encrypts Dewdrop's traffic between pods, with the homelab's own certificate authority ([README](../../apps/platform/tls-front/README.md)). The network between nodes itself is not encrypted |
 | **Cloudflare DNS** | `*.home.cedricschippers.dev → 192.168.50.100` (DNS-only, private IP: works only at home or over Tailscale) |
 | **Cloudflare Tunnel** | the only way in from the internet; cloudflared dials out, so no port is open at home |
 | **Tailscale** | personal remote access, the homelab terminal, the PC, and Minecraft traffic from the Pi relay |

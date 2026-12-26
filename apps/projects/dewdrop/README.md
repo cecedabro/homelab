@@ -30,6 +30,11 @@ Secret `dewdrop` (`GATEWAY_KEY`, `ADMIN_PASSWORD`) is made by hand, not in git.
 
 ## Network policy
 `networkpolicy.yaml` in this folder. Uncensored may only use the web through the [VPN gateway](../../platform/vpn-gateway/README.md); Dewdrop's own code keeps the profiles apart.
+Dewdrop talks to everything inside the homelab over TLS and accepts only our own certificates ([tls-front](../../platform/tls-front/README.md)). Exception: the VPN gateway,
+a proxy that has no TLS; what goes through it is https to the website itself, so inside the homelab only the names of the websites are visible there.
+Between the browser and Dewdrop everything under `/api` is sealed once more by Dewdrop itself, so Cloudflare can't read it (`chat/ENCRYPTION.md` in the repo).
+The last plain hop is cloudflared to Dewdrop: pages without chats, and the session cookie. To close it, once cloudflared has the certificate authority:
+Cloudflare dashboard, the tunnel, public hostname `dewdrop`: type `HTTPS`, URL `dewdrop.dewdrop.svc.cluster.local`, TLS > Certificate Authority Pool `/home-ca/ca.crt`.
 The browser pods are reached only by Dewdrop. `browser-home` reaches only public websites, `browser-vpn` only the VPN gateway; neither reaches the home network.
 
 ## How to restart
@@ -42,4 +47,5 @@ agent-status (the only way to the model on the PC), `searxng-home` (web search o
 Repo `cecedabro/local-ai-agent`. Passkey env `RP_ID`/`ORIGIN`. Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 ## How to verify it works
-`kubectl -n dewdrop get pods`; open the UI.
+`kubectl -n dewdrop get pods`; open the UI. The encrypted way inside, without a chat:
+`kubectl -n dewdrop exec deploy/dewdrop -c dewdrop -- python -c "import os,ssl,urllib.request as u; c=ssl.create_default_context(cafile=os.environ['HOME_CA']); print(u.urlopen(os.environ['STATUS_URL']+'/healthz',context=c).status)"` prints 200.

@@ -26,6 +26,7 @@ spec:
   selector: {app: agent-status}
   ports:
     - {name: http, port: 8080, targetPort: http}
+    - {name: https, port: 8443, targetPort: https}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -89,7 +90,41 @@ spec:
             - {name: data, mountPath: /data}
             - {name: tmp, mountPath: /tmp}
             - {name: pc-cert, mountPath: /etc/pc-cert, readOnly: true}
+        # the encrypted door to the container above: only this one is reached by Dewdrop (apps/platform/tls-front)
+        - name: tls
+          image: python:3.13-alpine@sha256:7984cf56ceaddebe4fefeb75d64000b9f45d8b77b11a09b24524da6cdc3af0c8 # pinned, same as waker
+          command: [python, -u, /app/front.py]
+          env:
+            - {name: LISTEN, value: "0.0.0.0:8443"}
+            - {name: TARGET, value: "127.0.0.1:8080"}
+            - {name: CERT, value: /tls/tls.crt}
+            - {name: KEY, value: /tls/tls.key}
+            - {name: PLAIN, value: local} # nothing plain through this door
+            - {name: MAX_OPEN, value: "128"}
+            - {name: PYTHONDONTWRITEBYTECODE, value: "1"}
+          ports:
+            - {name: https, containerPort: 8443}
+          readinessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 5m, memory: 24Mi}
+            limits: {memory: 96Mi}
+          volumeMounts:
+            - {name: tls-front, mountPath: /app, readOnly: true}
+            - {name: tls, mountPath: /tls, readOnly: true}
       volumes:
+        - name: tls-front
+          configMap: {name: tls-front}
+        - name: tls
+          secret: {secretName: agent-status-tls, defaultMode: 0440}
         - name: data
           persistentVolumeClaim: {claimName: agent-status-data}
         - name: tmp
@@ -139,10 +174,13 @@ spec:
   podSelector: {matchLabels: {app: agent-status}}
   policyTypes: [Ingress, Egress]
   ingress:
+    - from: # over TLS only (apps/platform/tls-front)
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: dewdrop}} # chat app (apps/dewdrop)
+      ports:
+        - {protocol: TCP, port: 8443}
     - from:
         - podSelector: {matchLabels: {app: devbox}}
         - podSelector: {matchLabels: {app: devbox-rollout}} # devbox-rollout.yaml (update only when idle)
-        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: dewdrop}} # chat app (apps/dewdrop)
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
           podSelector: {matchLabels: {app.kubernetes.io/name: traefik}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: homepage}}
@@ -179,3 +217,13 @@ spec:
         - ipBlock: {cidr: 192.168.50.17/32} # the PC: llama-server
       ports:
         - {protocol: TCP, port: 8080}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: {name: agent-status-tls, namespace: ai-agent}
+spec:
+  secretName: agent-status-tls
+  duration: 43800h # 5 years
+  privateKey: {algorithm: ECDSA, size: 256}
+  dnsNames: [agent-status.ai-agent.svc.cluster.local]
+  issuerRef: {name: home-ca, kind: ClusterIssuer, group: cert-manager.io}

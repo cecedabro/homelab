@@ -20,7 +20,7 @@ None.
 None. Secret `searxng` (`SEARXNG_SECRET`) is made by hand, not in git.
 
 ## Network policy
-`searxng`: Dewdrop and the assistant's web reader may connect; out only to DNS and the [VPN gateway](../../platform/vpn-gateway/README.md).
+Dewdrop connects over TLS on 8443 only ([tls-front](../../platform/tls-front/README.md)). `searxng`: Dewdrop and the assistant's web reader may connect; out only to DNS and the [VPN gateway](../../platform/vpn-gateway/README.md).
 
 ## How to restart
 `kubectl -n searxng delete pod -l app=searxng` (plain manifest managed by Flux; not `rollout restart`)

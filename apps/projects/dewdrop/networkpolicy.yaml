@@ -1,5 +1,5 @@
 # Ingress: Cloudflare tunnel (public; Dewdrop has its own gate and login), Traefik/Homepage/monitoring, LAN/Tailscale, same namespace.
-# Egress: default deny. DNS, agent-status:8080 (the gateway), SearXNG, and the VPN gateway (web pages, PubMed;
+# Egress: default deny. DNS, agent-status:8443 (the gateway), SearXNG:8443, all over TLS (apps/platform/tls-front), and the VPN gateway (web pages, PubMed;
 # the app also refuses private addresses itself), the two browser pods, and public HTTP(S). Uncensored uses only the gateway and `searxng`, the other
 # profiles go out directly and use `searxng-home`. This rule cannot tell them apart: Dewdrop's own code keeps them separate.
 # The browser pods (browser.yaml) open strangers' pages, so they get far less: reached only by Dewdrop, and out only to public websites
@@ -58,16 +58,16 @@ spec:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: ai-agent}}
           podSelector: {matchLabels: {app: agent-status}}
       ports:
-        - {protocol: TCP, port: 8080}
+        - {protocol: TCP, port: 8443}
     - to:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: searxng}}
           podSelector: {matchExpressions: [{key: app, operator: In, values: [searxng, searxng-home]}]}
       ports:
-        - {protocol: TCP, port: 8080}
+        - {protocol: TCP, port: 8443}
     - to:
         - podSelector: {matchExpressions: [{key: app, operator: In, values: [browser-home, browser-vpn]}]}
       ports:
-        - {protocol: TCP, port: 8080}
+        - {protocol: TCP, port: 8443}
     - to:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: vpn-gateway}}
           podSelector: {matchLabels: {app: vpn-gateway}}
@@ -93,7 +93,7 @@ spec:
     - from:
         - podSelector: {matchLabels: {app: dewdrop}}
       ports:
-        - {protocol: TCP, port: 8080}
+        - {protocol: TCP, port: 8443}
   egress:
     - to:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
@@ -121,7 +121,7 @@ spec:
     - from:
         - podSelector: {matchLabels: {app: dewdrop}}
       ports:
-        - {protocol: TCP, port: 8080}
+        - {protocol: TCP, port: 8443}
   egress:
     - to:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}

@@ -31,6 +31,7 @@ resources:
   - platform/k3s-backup/externalsecret.yaml
   # certificates and ingress
   - platform/cert-manager/clusterissuers.yaml
+  - platform/tls-front/ca.yaml
   - platform/traefik/home-certificate.yaml
   - platform/traefik/ingresses.yaml
   # workloads not managed by Helm
@@ -109,6 +110,10 @@ generatorOptions:
   labels:
     reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
+  # the program that adds TLS in front of a service (platform/tls-front). After a change: delete the pods that use it
+  - {name: tls-front, namespace: ai-agent, files: [front.py=platform/tls-front/front.py]}
+  - {name: tls-front, namespace: dewdrop, files: [front.py=platform/tls-front/front.py]}
+  - {name: tls-front, namespace: searxng, files: [front.py=platform/tls-front/front.py]}
   # Grafana dashboards written by hand: one JSON file per dashboard, loaded by the "homelab" provider in grafana/values.yaml
   - name: grafana-dashboards
     namespace: monitoring

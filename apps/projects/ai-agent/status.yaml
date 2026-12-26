@@ -128,7 +128,7 @@ spec:
         - name: data
           persistentVolumeClaim: {claimName: agent-status-data}
         - name: tmp
-          emptyDir: {}
+          emptyDir: {medium: Memory, sizeLimit: 64Mi} # texts of people pass here: never on a disk
         - name: pc-cert
           configMap: {name: pc-cert}
 ---

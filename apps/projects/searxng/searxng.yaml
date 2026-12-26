@@ -133,9 +133,9 @@ spec:
         - name: config
           configMap: {name: searxng-settings}
         - name: tmp
-          emptyDir: {}
+          emptyDir: {medium: Memory, sizeLimit: 64Mi} # texts of people pass here: never on a disk
         - name: cache
-          emptyDir: {}
+          emptyDir: {medium: Memory, sizeLimit: 64Mi} # texts of people pass here: never on a disk
 ---
 # Ingress: only the dewdrop namespace (+ kubelet/node addresses for probes). Egress: DNS and the VPN
 # gateway only, so a search can never leave from the home address.

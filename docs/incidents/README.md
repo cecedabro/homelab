@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-27 | [Sous-chef: the kitchen page gave "500" after the update to 0.8.0](2026-12-27-sous-chef-kitchen-page-500.md) | sous-chef | Fixed |
 | 2026-12-26 | [Film helper in Scopeo: said that films could not be added](2026-12-26-film-helper-says-films-cannot-be-added.md) | scopeo | Fixed |
 | 2026-12-26 | [Assistant: every web search failed after the VPN gateway](2026-12-26-assistant-web-search-through-vpn.md) | assistant | Fixed |
 | 2026-12-25 | [Flux could not build any app: a ConfigMap used .png files](2026-12-25-flux-build-failed-png.md) | platform | Fixed |

@@ -18,6 +18,8 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-27 | change [app-change] | Sous-chef 0.7.0 (2026-12-27, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-11) |
 | 2026-12-27 | change [app-change] | Homepage tile "Ruilingen logins" | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-12) |
 | 2026-12-27 | change [app-change] | Sous-chef 0.8.0 (2026-12-27, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-13) |
+| 2026-12-27 | change [app-change] | Sous-chef 0.8.1 (2026-12-27) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-14) |
+| 2026-12-27 | incident | Sous-chef: the kitchen page gave "500" after the update to 0.8.0 | [incidents/2026-12-27-sous-chef-kitchen-page-500.md](incidents/2026-12-27-sous-chef-kitchen-page-500.md) |
 | 2026-12-26 | change [incident] | Assistant: web search works again: the web part asks SearXNG by its full name, so the question no longer go... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-1) |
 | 2026-12-26 | change [network] | AI PC: fixed DNS servers for Ubuntu in WSL | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-2) |
 | 2026-12-26 | change [app-change] | Scopeo 0.13.0 and a new film helper | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-3) |

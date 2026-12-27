@@ -87,12 +87,20 @@ spec:
             # stored chats are encrypted with this key; without it, or with another one, Dewdrop refuses to start (README.md)
             - {name: VAULT_KEY, valueFrom: {secretKeyRef: {name: dewdrop-vault, key: VAULT_KEY}}}
             - {name: IMAGES_DIR, value: /images} # empty = no images
+          startupProbe: # up in 1 to 2 seconds; the other two wait for this one, so a new release gives no "unhealthy" warning
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 3
+            periodSeconds: 2
+            timeoutSeconds: 5
+            failureThreshold: 30
           livenessProbe:
             httpGet: {path: /healthz, port: http}
             periodSeconds: 20
+            timeoutSeconds: 5 # one second was short for a busy moment, and three misses restart it
           readinessProbe:
             httpGet: {path: /healthz, port: http}
             periodSeconds: 10
+            timeoutSeconds: 5
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

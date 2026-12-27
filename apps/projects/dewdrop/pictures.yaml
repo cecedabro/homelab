@@ -67,7 +67,7 @@ spec:
                   - {key: kubernetes.io/hostname, operator: NotIn, values: [k3s-gpu-01]}
       containers:
         - name: pictures
-          image: ghcr.io/cecedabro/local-ai-agent-chat:0.1.60 # {"$imagepolicy": "flux-system:dewdrop"}
+          image: ghcr.io/cecedabro/local-ai-agent-chat:0.1.62 # {"$imagepolicy": "flux-system:dewdrop"}
           command: [uvicorn, --factory, "coder.pictures:create_app", --host, "0.0.0.0", --port, "8080", --no-access-log]
           ports:
             - {name: http, containerPort: 8080}

@@ -28,7 +28,7 @@ n/a
 Every namespace. New node: add its `10.42.N.0/32` and `.1/32` ([runbook](../../../docs/runbooks/add-a-node.md)).
 
 ## Known gotchas and incidents
-Some apps keep their own policy in their folder (ai-agent, assistant, dewdrop, scopeo, scrum-agent, searxng, woodshed, weatherstation, openbao); see [network.md](../../../docs/architecture/network.md). Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
+Some apps keep their own policy in their folder (ai-agent, assistant, dewdrop, scopeo, scrum-agent, searxng, sous-chef, woodshed, weatherstation, openbao); see [network.md](../../../docs/architecture/network.md). Earlier cases: [docs/incidents](../../../docs/incidents/README.md).
 
 **An app cannot reach something new?** Look for its block in `egress-*.yaml` first. Refused connections show as "connection refused" at once.
 Without limits on purpose: Flux, cert-manager's controller, cloudflared, blackbox-exporter, the terminal, Longhorn's manager, system-upgrade, Minecraft

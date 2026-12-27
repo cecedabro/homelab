@@ -36,7 +36,7 @@ Sonarr, Radarr, Prowlarr, Readarr, Bazarr, Seerr, qBittorrent, and Scopeo in `ap
 Ruilingen peer (own repo `cecedabro/ruilingen-portaal`, `apps/ruilingen/`; owner approval needed, see rules);
 homelab-assistant (`apps/projects/assistant`: the terminal has full cluster rights, so owner approval for every change);
 weatherstation and local AI agent peers (own repos; `apps/projects/weatherstation`, `apps/projects/ai-agent`, `apps/projects/dewdrop`,
-`apps/projects/woodshed`, `apps/projects/scrum-agent`, `apps/projects/searxng`).
+`apps/projects/woodshed`, `apps/projects/scrum-agent`, `apps/projects/searxng`); sous-chef (own repo, `apps/projects/sous-chef`).
 
 ## How to make a change
 1. `git pull --rebase --autostash`, read the app README and `docs/incidents/` for earlier cases.

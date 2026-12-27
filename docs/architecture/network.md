@@ -35,7 +35,7 @@ All `https://<name>.home.cedricschippers.dev`, except Homepage, which is `home.c
 
 - Media: `jellyfin`, `seerr`, `sonarr`, `radarr`, `prowlarr`, `readarr`, `bazarr`, `qbittorrent`, `lidarr`, `navidrome`
 - Platform: `grafana`, `prometheus`*, `alertmanager`*, `longhorn`*, `atlas`*, `openbao`, `portainer`
-- Apps: `nextcloud`, `chat` (Open WebUI), `agent-status`, `weatherstation`, `guitar` (Woodshed)
+- Apps: `nextcloud`, `chat` (Open WebUI), `agent-status`, `weatherstation`, `guitar` (Woodshed), `sous-chef`
 
 \* behind basic auth (Secret `dashboard-login` in `monitoring` / `longhorn-system`; `atlas` checks the same login itself and also accepts Face ID), because these have no login of their own.
 
@@ -61,7 +61,7 @@ for Minecraft).
 ## NetworkPolicies: where they are, and what is missing
 
 - Shared ones in `apps/platform/network-policies/`; `ai-agent`, `assistant`, `dewdrop`, `scopeo`, `scrum-agent`, `searxng`,
-  `weatherstation`, `woodshed` and `openbao` keep theirs in their own folder.
+  `sous-chef`, `weatherstation`, `woodshed` and `openbao` keep theirs in their own folder.
 - No rules for incoming traffic in `minecraft`, `longhorn-system`, `metallb-system`, `cert-manager`, `external-secrets`, `system-upgrade` and `ai-waker`.
 - Policies list the node addresses (`10.42.N.0` and `.1`) for health checks and forwarded traffic, for all six nodes
   since 2026-12-25. A new node must be added to each of them.

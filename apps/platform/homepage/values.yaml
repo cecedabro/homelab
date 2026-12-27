@@ -111,6 +111,11 @@ config:
             description: Garden weather, sensors and plant tasks (sign-in required; public address planned)
             icon: mdi-weather-partly-cloudy
             siteMonitor: http://weatherstation.weatherstation.svc.cluster.local/healthz
+        - Sous-chef:
+            href: https://sous-chef.home.cedricschippers.dev
+            description: "Kitchen: what is in the house, what to cook with it, and the food encyclopedia (home network and Tailscale)"
+            icon: mdi-chef-hat
+            siteMonitor: http://sous-chef.sous-chef.svc.cluster.local/healthz
     - AI:
         - Open WebUI:
             href: https://chat.home.cedricschippers.dev

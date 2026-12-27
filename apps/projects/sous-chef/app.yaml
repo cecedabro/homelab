@@ -1,0 +1,97 @@
+# Cédric's kitchen: what he has, meals, allergies. One small SQLite file. In the nightly Longhorn backup (default group).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sous-chef-data
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sous-chef
+spec:
+  selector:
+    app.kubernetes.io/name: sous-chef
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sous-chef
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # one SQLite file on an RWO volume: never two at once
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: sous-chef
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: sous-chef
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values: [k3s-gpu-01]
+      containers:
+        - name: app
+          image: ghcr.io/cecedabro/sous-chef:0.1.0
+          ports:
+            - name: http
+              containerPort: 8017
+          env:
+            - name: SOUS_CHEF_HOSTS   # it answers to no other name
+              value: sous-chef.home.cedricschippers.dev
+          startupProbe:   # reads all recipes first
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 25m, memory: 192Mi}
+            limits: {memory: 384Mi}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: sous-chef-data
+        - name: tmp
+          emptyDir: {}

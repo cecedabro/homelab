@@ -274,6 +274,7 @@ extraScrapeConfigs: |
           - https://openbao.home.cedricschippers.dev/
           - https://weatherstation.home.cedricschippers.dev/
           - https://guitar.home.cedricschippers.dev/
+          - https://sous-chef.home.cedricschippers.dev/healthz
         labels: {kind: internal}
     relabel_configs:
       - {source_labels: [__address__], target_label: __param_target}

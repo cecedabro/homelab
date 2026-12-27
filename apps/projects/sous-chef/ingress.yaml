@@ -1,0 +1,20 @@
+# Home network and Tailscale only: *.home names point at Traefik's address at home. No public name.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sous-chef
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: sous-chef.home.cedricschippers.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: sous-chef
+                port:
+                  name: http

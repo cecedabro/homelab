@@ -1,0 +1,35 @@
+# In: Traefik (the page), Homepage and monitoring (status), the nodes (probes). Out: nothing at all; the app needs no
+# network. When the AI helper is connected, add DNS and the model gateway here. Undo: delete these objects.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sous-chef
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: traefik}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: homepage}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}
+        # each node's flannel/cni0 address: kubelet probes
+        - ipBlock: {cidr: 10.42.0.0/32}
+        - ipBlock: {cidr: 10.42.0.1/32}
+        - ipBlock: {cidr: 10.42.1.0/32}
+        - ipBlock: {cidr: 10.42.1.1/32}
+        - ipBlock: {cidr: 10.42.2.0/32}
+        - ipBlock: {cidr: 10.42.2.1/32}
+        - ipBlock: {cidr: 10.42.3.0/32}
+        - ipBlock: {cidr: 10.42.3.1/32}
+        - ipBlock: {cidr: 10.42.4.0/32}
+        - ipBlock: {cidr: 10.42.4.1/32}
+        - ipBlock: {cidr: 10.42.5.0/32}
+        - ipBlock: {cidr: 10.42.5.1/32}
+        - ipBlock: {cidr: 10.42.6.0/32}
+        - ipBlock: {cidr: 10.42.6.1/32}
+        - ipBlock: {cidr: 10.42.7.0/32}
+        - ipBlock: {cidr: 10.42.7.1/32}
+      ports:
+        - {protocol: TCP, port: 8017}
+  # no "egress:" on purpose: with Egress in policyTypes that means nothing may go out (the server drops an empty list)

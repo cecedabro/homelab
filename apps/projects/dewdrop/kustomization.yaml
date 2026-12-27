@@ -7,3 +7,4 @@ resources:
   - browser.yaml
   - externalsecret.yaml
   - networkpolicy.yaml
+  - pictures.yaml

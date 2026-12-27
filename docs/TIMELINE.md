@@ -6,6 +6,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | Date | Kind | Summary | Link |
 |---|---|---|---|
 | 2026-12-27 | change [app-new] | Sous-chef, Cédric's kitchen app, on https://sous-chef.home.cedricschippers.dev | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-1) |
+| 2026-12-27 | change [app-new] | `pictures` in namespace `dewdrop` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-2) |
 | 2026-12-26 | change [incident] | Assistant: web search works again: the web part asks SearXNG by its full name, so the question no longer go... | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-1) |
 | 2026-12-26 | change [network] | AI PC: fixed DNS servers for Ubuntu in WSL | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-2) |
 | 2026-12-26 | change [app-change] | Scopeo 0.13.0 and a new film helper | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-26-3) |

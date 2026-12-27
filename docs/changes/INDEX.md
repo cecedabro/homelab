@@ -142,6 +142,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-27 | Sous-chef 0.2.0 (2026-12-27, part of the night of work that Cédric asked for) | [changes-2026-12.md](changes-2026-12.md#2026-12-27-3) |
 | 2026-12-27 | Sous-chef 0.2.1 (2026-12-27, Cédric asked for the newest code to be live for his feedback) | [changes-2026-12.md](changes-2026-12.md#2026-12-27-4) |
 | 2026-12-27 | Sous-chef 0.2.2 (2026-12-27, same night of work) | [changes-2026-12.md](changes-2026-12.md#2026-12-27-5) |
+| 2026-12-27 | Sous-chef 0.4.1 (2026-12-27, same night of work) | [changes-2026-12.md](changes-2026-12.md#2026-12-27-6) |
 
 ## [incident]
 

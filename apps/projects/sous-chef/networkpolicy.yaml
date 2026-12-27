@@ -32,4 +32,4 @@ spec:
         - ipBlock: {cidr: 10.42.7.1/32}
       ports:
         - {protocol: TCP, port: 8017}
-  egress: []
+  # no "egress:" on purpose: with Egress in policyTypes that means nothing may go out (the server drops an empty list)

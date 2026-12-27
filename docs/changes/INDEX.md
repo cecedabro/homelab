@@ -140,6 +140,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-26 | Texts from Dewdrop no longer touch a disk on the way | [changes-2026-12.md](changes-2026-12.md#2026-12-26-9) |
 | 2026-12-26 | Both SearXNGs make no crash dumps, which could hold search words | [changes-2026-12.md](changes-2026-12.md#2026-12-26-10) |
 | 2026-12-27 | Sous-chef 0.2.0 (2026-12-27, part of the night of work that Cédric asked for) | [changes-2026-12.md](changes-2026-12.md#2026-12-27-3) |
+| 2026-12-27 | Sous-chef 0.2.1 (2026-12-27, Cédric asked for the newest code to be live for his feedback) | [changes-2026-12.md](changes-2026-12.md#2026-12-27-4) |
 
 ## [incident]
 

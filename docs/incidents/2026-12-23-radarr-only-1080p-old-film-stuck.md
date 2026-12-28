@@ -39,3 +39,9 @@ choose `1080p or lower`, search again.
   Radarr and Seerr the same day (Cédric asked).
 
 ## Recurrences
+- 2026-12-28, Sonarr, Game of Thrones seasons 5 and 6 (requested 01:57): the series is on the `Ultra-HD` profile, which
+  takes only 2160p. The search took 4 minutes and found 2 of the 20 episodes (S06E01 and S06E06). The 1080p copies of
+  season 5 (about 100 seeders) were rejected with "not wanted in profile". Sonarr had only two working indexers for
+  video, LimeTorrents and Nyaa: 1337x refuses the [VPN gateway](../../apps/platform/vpn-gateway/README.md), and Knaben
+  and The Pirate Bay carry only the `music` tag in Prowlarr. Knaben does list season 5 in 2160p. Not fixed yet: the
+  owner chooses the quality and the sources.

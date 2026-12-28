@@ -12,6 +12,9 @@ data:
       instance_name: dewdrop-search
     search:
       formats: [html, json]
+    # Off by default in SearXNG. Bing's text search stays off: it answers a program with junk, only on the first word (tried 2026-12-28).
+    engines:
+      - {name: yahoo, disabled: false}
     server:
       bind_address: "0.0.0.0"
       port: 8080

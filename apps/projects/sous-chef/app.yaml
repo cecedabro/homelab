@@ -57,7 +57,7 @@ spec:
                     values: [k3s-gpu-01]
       containers:
         - name: app
-          image: ghcr.io/cecedabro/sous-chef:0.10.1
+          image: ghcr.io/cecedabro/sous-chef:0.11.0
           ports:
             - name: http
               containerPort: 8017

@@ -19,7 +19,8 @@ None.
 None.
 
 ## Network policy
-`apps/platform/network-policies/media.yaml`, and `media-vpn-only.yaml`: out only through the [VPN gateway](../../platform/vpn-gateway/README.md).
+`apps/platform/network-policies/media.yaml`, and `egress-media.yaml`: public websites only, from the home address. Keep it on the
+same way out as Prowlarr: a Cloudflare pass only works from the address that got it.
 
 ## How to restart
 `kubectl -n media delete pod -l app=flaresolverr` (plain manifest managed by Flux; not `rollout restart`)

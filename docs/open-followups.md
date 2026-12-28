@@ -24,7 +24,6 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
   breaks until `portfolio-web` restarts too. Both have no memory limit, on purpose until this is solved (made by hand, not in Flux).
 - **Hand-made secrets** not yet in OpenBao: list in [architecture/secrets.md](architecture/secrets.md). Moving them is a possible cleanup (owner
   creates the paths).
-- **1337x** does not work through the VPN gateway; the owner decides whether it stays off ([README](../apps/platform/vpn-gateway/README.md)).
 - **qBittorrent** sometimes stops moving data for new torrents, cause unknown ([incident](incidents/2026-12-09-qbittorrent-no-traffic.md)). An alert on
   low traffic is proposed.
 - **Minecraft networking**: NetherNet works over the LAN and through the Pi relay; survival and creative are outside Flux and

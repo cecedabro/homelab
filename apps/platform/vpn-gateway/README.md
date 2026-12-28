@@ -4,7 +4,7 @@
 A way out through Mullvad for chosen apps, so that websites see Mullvad's address and not the home address. An HTTP proxy, cluster-internal
 only: `http://vpn-gateway.vpn-gateway.svc.cluster.local:8888`. Live since 2026-12-25.
 
-Used by: Prowlarr, FlareSolverr, Bazarr, SearXNG, Dewdrop and its browser for Uncensored, the assistant's web reader. Not for torrents: qBittorrent has its own VPN next to it.
+Used by: Bazarr, SearXNG, Dewdrop and its browser for Uncensored, the assistant's web reader. Not for torrents: qBittorrent has its own VPN next to it.
 
 ## Owner area
 platform (protected: owner's yes for any change). Protected apps and the owner's must-ask list: [AGENTS.md](../../../AGENTS.md).
@@ -23,7 +23,7 @@ None.
 of qBittorrent, two pods with one key disturb each other.
 
 ## Network policy
-`networkpolicy.yaml`. In: only the six apps, port 8888. Out: only WireGuard (UDP 51820) to the internet. The second rule also matters for
+`networkpolicy.yaml`. In: only the apps on its list, port 8888. Out: only WireGuard (UDP 51820) to the internet. The second rule also matters for
 safety: gluetun's proxy can reach pods on its own node, tested on 2026-12-25, and the policy stops that. Never remove it.
 
 ## Which app sets the proxy where
@@ -36,12 +36,11 @@ The others have no other way out: their network policy allows DNS, what they nee
 | Dewdrop's browser for Uncensored (`browser-vpn`) | `VPN_PROXY_URL` | Dewdrop's folder; no other way out |
 | Dewdrop, Uncensored only | `VPN_PROXY_URL`, and `VPN_SEARXNG_URL` for searching | its own folder, public web also allowed |
 | The assistant's `web` | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | its own folder |
-| FlareSolverr | `PROXY_URL`; `https_proxy` for the test browser at start | `network-policies/media-vpn-only.yaml` |
-| Bazarr | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | the same |
-| Prowlarr | **by hand, not in git**: Settings > General > Proxy, HTTP, this address, port 8888, ignored addresses `*.svc.cluster.local` and the LAN addresses of FlareSolverr, Sonarr, Radarr and Readarr | the same |
+| Bazarr | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | `network-policies/media-vpn-only.yaml` |
 
 Add an app: allow it in `networkpolicy.yaml`, set its proxy, test, then take the public internet out of its own policy. Prowlarr and
-FlareSolverr stay together: a Cloudflare pass only works from the address that got it.
+FlareSolverr left on 2026-12-28 (the owner asked) because 1337x refuses the VPN. Keep those two on the same way out: a Cloudflare pass
+only works from the address that got it.
 
 ## How to restart
 `kubectl -n vpn-gateway delete pod -l app=vpn-gateway` (plain manifest managed by Flux; not `rollout restart`)

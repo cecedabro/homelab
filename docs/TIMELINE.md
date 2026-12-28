@@ -5,6 +5,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 
 | Date | Kind | Summary | Link |
 |---|---|---|---|
+| 2026-12-28 | change [network] | Prowlarr and FlareSolverr go out from the home address again, not through the VPN gateway | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-28-1) |
 | 2026-12-27 | change [app-new] | Sous-chef, Cédric's kitchen app, on https://sous-chef.home.cedricschippers.dev | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-1) |
 | 2026-12-27 | change [app-new] | `pictures` in namespace `dewdrop` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-2) |
 | 2026-12-27 | change [app-change] | Sous-chef 0.2.0 (2026-12-27, part of the night of work that Cédric asked for) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-3) |

@@ -9,11 +9,7 @@ spec:
   ingress:
     - from:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
-          podSelector: {matchLabels: {app.kubernetes.io/name: prowlarr}}
-        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: media}}
-          podSelector:
-            matchExpressions:
-              - {key: app, operator: In, values: [flaresolverr, bazarr]}
+          podSelector: {matchLabels: {app: bazarr}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: searxng}}
           podSelector: {matchLabels: {app: searxng}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: dewdrop}}

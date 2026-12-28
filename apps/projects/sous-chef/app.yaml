@@ -1,4 +1,4 @@
-# Cédric's kitchen: what he has, meals, allergies. One small SQLite file. In the nightly Longhorn backup (default group).
+# The accounts, and a small SQLite file per person: what they have, meals, allergies. In the nightly Longhorn backup (default group).
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -57,13 +57,15 @@ spec:
                     values: [k3s-gpu-01]
       containers:
         - name: app
-          image: ghcr.io/cecedabro/sous-chef:0.11.0
+          image: ghcr.io/cecedabro/sous-chef:0.12.0
           ports:
             - name: http
               containerPort: 8017
           env:
             - name: SOUS_CHEF_HOSTS   # it answers to no other name
               value: sous-chef.home.cedricschippers.dev
+            - name: SOUS_CHEF_PASSKEY_DOMAIN   # Face ID works on every name below this one. After a change all passkeys stop working
+              value: cedricschippers.dev
           startupProbe:   # reads all recipes first
             httpGet: {path: /healthz, port: http}
             periodSeconds: 3

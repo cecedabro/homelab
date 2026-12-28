@@ -155,6 +155,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-28 | Sous-chef 0.10.0 (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-28-4) |
 | 2026-12-28 | Sous-chef 0.10.1 (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-28-5) |
 | 2026-12-28 | Sous-chef 0.11.0 (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-28-6) |
+| 2026-12-28 | Sous-chef 0.12.0 (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-28-7) |
 
 ## [incident]
 

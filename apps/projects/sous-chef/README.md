@@ -15,7 +15,7 @@ Plain manifests in this folder, listed in `apps/kustomization.yaml`, applied by 
 `sous-chef` (restricted Pod Security). Not on `k3s-gpu-01`.
 
 ## Storage and backup group
-`sous-chef-data`, 1 Gi on Longhorn: one SQLite file with stock, meals and allergies. In the nightly backup (default group).
+`sous-chef-data`, 1 Gi on Longhorn: `accounts.db` (only hashes of passwords) and `kitchens/`, one SQLite file per person. In the nightly backup (default group).
 The recipes and the encyclopedia are inside the image.
 
 ## Secrets (OpenBao paths)
@@ -32,8 +32,10 @@ connected; connecting it needs a key in OpenBao, `ai.yaml` and a rule to the mod
 Traefik and Longhorn.
 
 ## Known gotchas and incidents
-**No login:** everybody on the home network can open and change it. It answers only to the name in `SOUS_CHEF_HOSTS`; another name
-gives 403. Never put it on the tunnel like this. `Recreate`: a new version means a short time without the page.
+**Login:** its own accounts, by invite of the owner; guests only read. The owner is made once in the pod with
+`python -m app.owner NAME`; a forgotten password: `python -m app.owner --password NAME`. It answers only to the names in
+`SOUS_CHEF_HOSTS`; another name gives 403. Not on the tunnel yet: that needs the public name there, `SOUS_CHEF_PUBLIC`,
+`SOUS_CHEF_ADDRESS_HEADER` and a network rule. The old `kitchen.db` from before the accounts stays on the volume; it is not used. `Recreate`: a new version means a short time without the page.
 
 ## How to verify it works
 Pod ready, the page opens, Homepage dot green. `/healthz` says `ok`.

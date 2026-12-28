@@ -25,7 +25,8 @@ The engines refuse the VPN's address, which it shares with many others. SearXNG 
 Yahoo turned on in both copies (`engines` in `searxng.yaml` and `searxng-home.yaml`). Bing's text search stays off, because its answers would push out good ones.
 
 ## Verification
-See the change log row of 2026-12-28.
+2026-12-28, from Dewdrop's pod after the change: four made-up searches over the VPN gave 7 good results each, in 0.7 to 2.7 seconds; from home 8 each (the most it asks for), in under a second.
+Brave, DuckDuckGo and Google CSE still refuse the VPN's address.
 
 ## Next time (quick check + fix)
 1. From Dewdrop's pod, ask `/search?q=test&format=json` and read `unresponsive_engines`.

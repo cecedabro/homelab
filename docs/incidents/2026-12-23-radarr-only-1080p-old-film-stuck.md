@@ -43,5 +43,7 @@ choose `1080p or lower`, search again.
   takes only 2160p. The search took 4 minutes and found 2 of the 20 episodes (S06E01 and S06E06). The 1080p copies of
   season 5 (about 100 seeders) were rejected with "not wanted in profile". Sonarr had only two working indexers for
   video, LimeTorrents and Nyaa: 1337x refuses the [VPN gateway](../../apps/platform/vpn-gateway/README.md), and Knaben
-  and The Pirate Bay carry only the `music` tag in Prowlarr. Knaben does list season 5 in 2160p. Not fixed yet: the
-  owner chooses the quality and the sources.
+  and The Pirate Bay carry only the `music` tag in Prowlarr. Knaben does list season 5 in 2160p. Fixed the same
+  night: Prowlarr and FlareSolverr left the VPN gateway (owner's choice), 1337x passed its test in Prowlarr and Sonarr
+  and had a 2160p HDR pack of both seasons (167 and 148 GB). Both were taken by hand from Sonarr's interactive search,
+  the two loose episodes were removed. The profile stays 4K only, on purpose.

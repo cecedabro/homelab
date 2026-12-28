@@ -15,6 +15,10 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2026-12-28 | change [app-change] | Yahoo on in both SearXNG copies | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-28-8) |
 | 2026-12-28 | change [app-change] | Sous-chef 0.13.0 (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-28-9) |
 | 2026-12-28 | change [app-change] | Sous-chef 0.14.0 (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-28-10) |
+| 2026-12-28 | change [app-change] | Films with Dutch speech (2026-12-28, Cédric said yes to all four). Scopeo 0.15.0 | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-28-11) |
+| 2026-12-28 | change [app-change] | Knaben and The Pirate Bay also search for films | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-28-12) |
+| 2026-12-28 | change [app-change] | Seerr user Nassaukade (id 4) got "Advanced Requests" (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-28-13) |
+| 2026-12-28 | change [app-change] | Dutch dubs for family films that were already there | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-28-14) |
 | 2026-12-28 | incident | Dewdrop Uncensored: web searches found nothing | [incidents/2026-12-28-vpn-web-search-finds-nothing.md](incidents/2026-12-28-vpn-web-search-finds-nothing.md) |
 | 2026-12-27 | change [app-new] | Sous-chef, Cédric's kitchen app, on https://sous-chef.home.cedricschippers.dev | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-1) |
 | 2026-12-27 | change [app-new] | `pictures` in namespace `dewdrop` | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-27-2) |

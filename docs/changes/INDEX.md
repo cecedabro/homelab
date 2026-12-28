@@ -159,6 +159,10 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-28 | Yahoo on in both SearXNG copies | [changes-2026-12.md](changes-2026-12.md#2026-12-28-8) |
 | 2026-12-28 | Sous-chef 0.13.0 (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-28-9) |
 | 2026-12-28 | Sous-chef 0.14.0 (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-28-10) |
+| 2026-12-28 | Films with Dutch speech (2026-12-28, Cédric said yes to all four). Scopeo 0.15.0 | [changes-2026-12.md](changes-2026-12.md#2026-12-28-11) |
+| 2026-12-28 | Knaben and The Pirate Bay also search for films | [changes-2026-12.md](changes-2026-12.md#2026-12-28-12) |
+| 2026-12-28 | Seerr user Nassaukade (id 4) got "Advanced Requests" (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-28-13) |
+| 2026-12-28 | Dutch dubs for family films that were already there | [changes-2026-12.md](changes-2026-12.md#2026-12-28-14) |
 
 ## [incident]
 

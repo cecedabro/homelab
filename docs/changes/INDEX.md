@@ -291,6 +291,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-24 | Prometheus volume 10 to 20 Gi, history 15 to 30 days with a limit of 16 GB | [changes-2026-12.md](changes-2026-12.md#2026-12-24-19) |
 | 2026-12-25 | New alert `LonghornVolumeNoRecentBackup` | [changes-2026-12.md](changes-2026-12.md#2026-12-25-2) |
 | 2026-12-25 | Six web names are now checked too | [changes-2026-12.md](changes-2026-12.md#2026-12-25-16) |
+| 2026-12-29 | 25 old log lines with search words deleted from Loki | [changes-2026-12.md](changes-2026-12.md#2026-12-29-1) |
 
 ## [backup]
 

@@ -26,6 +26,7 @@ The routes are set by hand in the Cloudflare dashboard, not in git. Changing one
 | `jellyfin.cedricschippers.dev` | Jellyfin (its own login) |
 | `scopeo.cedricschippers.dev` | Scopeo (invited devices only) |
 | `dewdrop.cedricschippers.dev` | Dewdrop (its own login) |
+| `sous-chef.cedricschippers.dev` | Sous-chef (its own login, by invite; guests may look around) |
 | `scrum.cedricschippers.dev` | scrum-agent (team password) |
 | `ruilingen.app`, `test.ruilingen.app` | Ruilingen and its test copy |
 

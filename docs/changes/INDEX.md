@@ -246,6 +246,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-26 | Dewdrop's traffic inside the homelab is encrypted | [changes-2026-12.md](changes-2026-12.md#2026-12-26-7) |
 | 2026-12-26 | cloudflared gets the homelab's own certificate authority | [changes-2026-12.md](changes-2026-12.md#2026-12-26-8) |
 | 2026-12-28 | Prowlarr and FlareSolverr go out from the home address again, not through the VPN gateway | [changes-2026-12.md](changes-2026-12.md#2026-12-28-1) |
+| 2026-12-29 | Sous-chef made ready for the internet | [changes-2026-12.md](changes-2026-12.md#2026-12-29-3) |
 
 ## [secret]
 

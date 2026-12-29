@@ -63,7 +63,12 @@ spec:
               containerPort: 8017
           env:
             - name: SOUS_CHEF_HOSTS   # it answers to no other name
-              value: sous-chef.home.cedricschippers.dev
+              value: sous-chef.home.cedricschippers.dev sous-chef.cedricschippers.dev
+            - name: SOUS_CHEF_PUBLIC   # the address in the invite links
+              value: https://sous-chef.cedricschippers.dev
+            # The address of the visitor, for the limits. Cloudflare writes it itself; Traefik takes it out of requests from home (ingress.yaml)
+            - name: SOUS_CHEF_ADDRESS_HEADER
+              value: Cf-Connecting-IP
             - name: SOUS_CHEF_PASSKEY_DOMAIN   # Face ID works on every name below this one. After a change all passkeys stop working
               value: cedricschippers.dev
           startupProbe:   # reads all recipes first

@@ -1,4 +1,4 @@
-# In: Traefik (the page), Homepage and monitoring (status), the nodes (probes). Out: nothing at all; the app needs no
+# In: Traefik (the page at home), cloudflared (the public name), Homepage and monitoring (status), the nodes (probes). Out: nothing at all; the app needs no
 # network. When the AI helper is connected, add DNS and the model gateway here. Undo: delete these objects.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -11,6 +11,8 @@ spec:
     - from:
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
           podSelector: {matchLabels: {app.kubernetes.io/name: traefik}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: cloudflare}}
+          podSelector: {matchLabels: {app: cloudflared}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: homepage}}
         - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}
         # each node's flannel/cni0 address: kubelet probes

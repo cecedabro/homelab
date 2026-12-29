@@ -33,7 +33,7 @@ deployed, and why it is there. Details, restart commands and gotchas are in each
 | `scrum-agent` | Scrum bot: web, worker, tick job | manifests + Postgres, follows releases | for the school team; public at scrum.cedricschippers.dev behind a login |
 | `weatherstation` | garden and weather app | manifests + Postgres, follows releases | internal only, no public name yet |
 | `woodshed` | guitar practice app (`guitar`) | manifests + Postgres, follows releases | internal only; finds and plays music through Lidarr and Navidrome |
-| `sous-chef` | kitchen app: stock, recipes, food encyclopedia | manifests, version set by hand | internal only, **no login**; SQLite on Longhorn; may reach nothing |
+| `sous-chef` | kitchen app: stock, recipes, food encyclopedia | manifests, version set by hand | own login, by invite; ready for a public name, route not made yet; SQLite on Longhorn; may reach nothing |
 | `portfolio`, `hva` | cedricschippers.dev, and the school portfolio with its database | deployed from their own repos, **not by Flux** | here only: the database secret and the network policies |
 | `minecraft` | three Bedrock servers: survival (.104), creative (.113), survival 2 (.115) | first two by hand with Helm, third by Flux | the Helm ones have hand-patched probes, so never `helm upgrade` them. From outside: through the relay Pi |
 

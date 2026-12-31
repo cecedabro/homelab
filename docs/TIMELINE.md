@@ -7,6 +7,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 |---|---|---|---|
 | 2026-12-31 | change [app-change] | Sous-chef 0.15.0 (2026-12-31, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-31-1) |
 | 2026-12-31 | change [app-change] | Sous-chef: 318 pictures to judge | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-31-2) |
+| 2026-12-31 | change [app-change] | Sous-chef 0.16.0 (2026-12-31, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-31-3) |
 | 2026-12-30 | incident | Sous-chef: endless requests from the Mac | [incidents/2026-12-30-sous-chef-endless-requests-from-the-mac.md](incidents/2026-12-30-sous-chef-endless-requests-from-the-mac.md) |
 | 2026-12-29 | change [monitoring] | 25 old log lines with search words deleted from Loki | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-29-1) |
 | 2026-12-29 | change [ruilingen] | More memory for the Ruilingen app | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-29-2) |

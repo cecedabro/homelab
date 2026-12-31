@@ -227,7 +227,7 @@ spec:
   chart:
     spec:
       chart: openbao
-      version: 0.30.3
+      version: 0.30.9
       sourceRef: {kind: HelmRepository, name: openbao}
   valuesFrom:
     - {kind: ConfigMap, name: openbao-values, valuesKey: values.yaml}

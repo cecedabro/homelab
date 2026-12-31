@@ -29,6 +29,7 @@ in the same session, and commits it together with any manifest change.
 ## Index (newest first)
 | Date | Incident | Area | Status |
 |---|---|---|---|
+| 2026-12-30 | [Sous-chef: endless requests from the Mac](2026-12-30-sous-chef-endless-requests-from-the-mac.md) | sous-chef | Mitigated |
 | 2026-12-28 | [Dewdrop Uncensored: web searches found nothing](2026-12-28-vpn-web-search-finds-nothing.md) | searxng | Mitigated |
 | 2026-12-27 | [Sous-chef: the kitchen page gave "500" after the update to 0.8.0](2026-12-27-sous-chef-kitchen-page-500.md) | sous-chef | Fixed |
 | 2026-12-26 | [Film helper in Scopeo: said that films could not be added](2026-12-26-film-helper-says-films-cannot-be-added.md) | scopeo | Fixed |

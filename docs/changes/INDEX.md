@@ -164,6 +164,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-28 | Seerr user Nassaukade (id 4) got "Advanced Requests" (2026-12-28, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-28-13) |
 | 2026-12-28 | Dutch dubs for family films that were already there | [changes-2026-12.md](changes-2026-12.md#2026-12-28-14) |
 | 2026-12-31 | Sous-chef 0.15.0 (2026-12-31, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-31-1) |
+| 2026-12-31 | Sous-chef: 318 pictures to judge copied into the data volume, `/data/judge/` | [changes-2026-12.md](changes-2026-12.md#2026-12-31-2) |
 
 ## [incident]
 

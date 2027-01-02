@@ -11,11 +11,11 @@ applied by Flux from this repo ([the exceptions](docs/architecture/gitops.md)); 
 | Node | IP | Machine | Role |
 |---|---|---|---|
 | k3s-cp-01 | 192.168.50.10 | Dell Latitude 3420 + USB 4-bay drive caddy | control plane, NFS server (media + backups), Longhorn storage |
-| k3s-worker-01 | .11 | HP EliteDesk 800 G2 (i7) | workloads, Longhorn storage |
-| k3s-worker-02 | .12 | HP EliteDesk 800 G2 (i7) | workloads, Longhorn storage |
+| k3s-worker-01 | .11 | HP EliteDesk 800 G2 (i7), ~20 GiB | workloads, Longhorn storage |
+| k3s-worker-02 | .12 | HP EliteDesk 800 G2 (i7), ~20 GiB | workloads, Longhorn storage |
 | k3s-gpu-01 | .13 | HP Z400 + GTX 1070 | Jellyfin and the assistant's AI model (taint `dedicated=gpu`), Longhorn storage |
 | k3s-worker-03 | .14 | HP EliteDesk 800 G2 DM (65 W), 8 CPU / ~20 GiB | workloads, Longhorn storage (joined 2026-12-20) |
-| k3s-worker-04 | .22 | HP EliteDesk 800 G2 DM (65 W), 8 CPU / ~8 GiB | workloads, Longhorn storage (joined 2026-12-20) |
+| k3s-worker-04 | .22 | HP EliteDesk 800 G2 DM (65 W), 8 CPU / ~20 GiB | workloads, Longhorn storage (joined 2026-12-20) |
 
 Network: ASUS RT-AX82U + 8-port gigabit switch. Remote access: Tailscale. The old `k3s-uwv-01/02` nodes no longer exist.
 

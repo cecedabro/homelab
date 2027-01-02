@@ -10,9 +10,13 @@ Scaling apps to 0? First check which StatefulSets delete their volume then ([inc
 
 ```bash
 kubectl drain <node> --ignore-daemonsets --delete-emptydir-data --timeout=5m
-# reboot / maintenance (on the node)
+# on the node, only when it is drained: fast power-off without the long wait. Never type --force twice (skips closing the disks)
+sudo systemctl poweroff --force
+# maintenance, start the node again, then:
 kubectl uncordon <node>
 ```
+After a memory change, do the first start with a screen and keyboard: the HP may wait for a key press.
+
 For `k3s-cp-01`: a short unplug (< 1 min) is harmless; beyond ~5 min Kubernetes starts
 rescheduling pods. `kubectl` doesn't work on worker nodes (no kubeconfig there).
 

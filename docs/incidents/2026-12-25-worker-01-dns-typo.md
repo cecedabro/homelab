@@ -28,7 +28,7 @@ Most likely a typo for `1.1.1.1` when the node was installed. Not proven: nobody
 Old files: `/root/dns-fix-backup` on worker-01.
 
 ## Verification
-`resolvectl dns eno1` and `/etc/resolv.conf` on worker-01 show `1.1.1.1` and `8.8.8.8`, and `ghcr.io` is found. Not yet seen through a reboot.
+`resolvectl dns eno1` and `/etc/resolv.conf` on worker-01 show `1.1.1.1` and `8.8.8.8`, and `ghcr.io` is found. Still right after the reboot of 2027-01-02.
 
 ## Next time (quick check + fix)
 1. Slow image pulls on one node only: look at `/etc/resolv.conf` there and try each server with `nslookup ghcr.io <server>`.

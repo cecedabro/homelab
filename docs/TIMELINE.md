@@ -5,6 +5,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 
 | Date | Kind | Summary | Link |
 |---|---|---|---|
+| 2027-01-02 | change [node] | `k3s-worker-02`, `k3s-worker-04` and `k3s-worker-01` have 20 GB of memory instead of 8 | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-02-1) |
 | 2027-01-01 | change [node] | `k3s-worker-03` has 20 GB of memory instead of 8 | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-01-1) |
 | 2026-12-31 | change [app-change] | Sous-chef 0.15.0 (2026-12-31, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-31-1) |
 | 2026-12-31 | change [app-change] | Sous-chef: 318 pictures to judge | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-31-2) |

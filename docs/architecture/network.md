@@ -36,7 +36,7 @@ All `https://<name>.home.cedricschippers.dev`, except Homepage, which is `home.c
 
 - Media: `jellyfin`, `seerr`, `sonarr`, `radarr`, `prowlarr`, `readarr`, `bazarr`, `qbittorrent`, `lidarr`, `navidrome`
 - Platform: `grafana`, `prometheus`*, `alertmanager`*, `longhorn`*, `atlas`*, `openbao`, `portainer`
-- Apps: `nextcloud`, `chat` (Open WebUI), `agent-status`, `weatherstation`, `guitar` (Woodshed), `sous-chef`
+- Apps: `chat` (Open WebUI), `agent-status`, `weatherstation`, `guitar` (Woodshed), `sous-chef`
 
 \* behind basic auth (Secret `dashboard-login` in `monitoring` / `longhorn-system`; `atlas` checks the same login itself and also accepts Face ID), because these have no login of their own.
 
@@ -46,7 +46,7 @@ The **homelab terminal** has none of these: it is its own device in Tailscale, s
 
 | IP | Service | | IP | Service |
 |---|---|---|---|---|
-| .100 | Traefik | | .108 | Nextcloud |
+| .100 | Traefik | | .108 | free |
 | .101 | Homepage | | .109 | FlareSolverr |
 | .102 | Jellyfin (TV app) | | .110 | Sonarr |
 | .103 | Readarr | | .111 | qBittorrent |

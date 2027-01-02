@@ -14,7 +14,7 @@ Two StorageClasses are marked as default (`local-path` and `longhorn`), so alway
 
 Who sees what of the NAS: the arr apps and qBittorrent need the whole share (downloads + library on one
 filesystem for hardlinks); Jellyfin only gets `movies` and `tv`, because it is on the
-internet; Navidrome only gets `music`, read-only; Nextcloud mounts the whole share; the backup jobs read the folders on cp-01 directly.
+internet; Navidrome only gets `music`, read-only; the backup jobs read the folders on cp-01 directly.
 
 NAS layout:
 ```

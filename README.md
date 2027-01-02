@@ -1,6 +1,6 @@
 # Homelab
 
-Personal Kubernetes homelab on bare-metal hardware: a k3s cluster that runs a media stack, music, Nextcloud,
+Personal Kubernetes homelab on bare-metal hardware: a k3s cluster that runs a media stack, music,
 monitoring, Minecraft, a portfolio site, Ruilingen (a public shift-swap site) and local AI. Almost everything is
 applied by Flux from this repo ([the exceptions](docs/architecture/gitops.md)); secrets live in OpenBao. Internal HTTPS on `*.home.cedricschippers.dev`.
 
@@ -38,7 +38,7 @@ What each one is for and why it is set up that way: [docs/architecture/apps.md](
   a Mullvad VPN. **Music:** Lidarr, Navidrome.
 - **Used by others:** Ruilingen and its test copy, the scrum-agent bot, the portfolio sites.
 - **AI:** the homelab assistant (terminal and local model), the coding agent, Dewdrop, Open WebUI, SearXNG.
-- **Personal:** Nextcloud, weatherstation, Woodshed (guitar), three Minecraft Bedrock servers.
+- **Personal:** weatherstation, Woodshed (guitar), three Minecraft Bedrock servers.
 - **Running the cluster:** Homepage, Grafana, OpenBao, Portainer.
 
 ## Repo layout

@@ -42,11 +42,6 @@ spec: {interval: 12h, url: "https://jellyfin.github.io/jellyfin-helm"}
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
-metadata: {name: nextcloud, namespace: flux-system}
-spec: {interval: 12h, url: "https://nextcloud.github.io/helm/"}
----
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
 metadata: {name: portainer, namespace: flux-system}
 spec: {interval: 12h, url: "https://portainer.github.io/k8s/"}
 ---

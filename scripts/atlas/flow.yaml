@@ -6,7 +6,7 @@ groups:
   - {id: ai, name: AI and assistant, icon: spark, ns: [assistant, ai-agent, ai-waker, dewdrop, searxng, open-webui]}
   - {id: projects, name: Own projects, icon: tools, ns: [weatherstation, woodshed, scrum-agent, portfolio, hva]}
   - {id: games, name: Minecraft, icon: game, ns: [minecraft]}
-  - {id: files, name: Files and pages, icon: folder, ns: [nextcloud, homepage, portainer, atlas]}
+  - {id: files, name: Files and pages, icon: folder, ns: [homepage, portainer, atlas]}
   - {id: watch, name: Monitoring, icon: chart, ns: [monitoring], platform: true}
   - {id: updates, name: Updates, icon: sync, ns: [flux-system, system-upgrade], platform: true}
   - {id: keys, name: Secrets and certificates, icon: key, ns: [openbao, external-secrets, cert-manager], platform: true}

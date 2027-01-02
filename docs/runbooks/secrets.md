@@ -11,8 +11,8 @@ login), then either wait up to an hour or force the sync:
 ```bash
 kubectl -n <ns> annotate externalsecret <name> force-sync=$(date +%s) --overwrite
 ```
-Apps that read a secret only at start (Grafana admin, Nextcloud admin, gluetun, cloudflared)
-need a restart; Grafana and Nextcloud also need their password reset inside the app (commands
+Apps that read a secret only at start (Grafana admin, gluetun, cloudflared)
+need a restart; Grafana also needs its password reset inside the app (commands
 in their `externalsecret.yaml`).
 New secret: put it in OpenBao, copy an existing `externalsecret.yaml`, change namespace/name/
 path/keys, apply, and check `kubectl get externalsecret -A` shows `SecretSynced`.
@@ -23,7 +23,6 @@ path/keys, apply, and check `kubectl get externalsecret -A` shows `SecretSynced`
 |---|---|
 | OpenBao root token, unseal keys | password manager only |
 | Grafana admin | OpenBao `monitoring/grafana` |
-| Nextcloud admin | OpenBao `nextcloud/nextcloud-admin` |
 | Longhorn/Prometheus/Alertmanager login | OpenBao `monitoring/dashboard-login` |
 | ntfy topic (alerts) | OpenBao `monitoring/ntfy` |
 | k3s backup passphrase | OpenBao `kube-system/k3s-backup` (+ password manager) |

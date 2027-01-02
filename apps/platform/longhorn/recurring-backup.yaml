@@ -1,7 +1,7 @@
 # Daily Longhorn backups to the backup target (Settings -> Backup Target):
 #   nfs://192.168.50.10:/mnt/media-storage/longhorn-backups
 # Covers every volume in the "default" group (all volumes without their own job labels),
-# so app configs (arr stack, Jellyfin, Nextcloud, Grafana) and OpenBao are included.
+# so app configs (arr stack, Jellyfin, Grafana) and OpenBao are included.
 # Prometheus is left out on purpose (see the "metrics" group below): it's large, churns
 # constantly and 15 days of metrics aren't worth backing up.
 #   kubectl -n longhorn-system label volumes.longhorn.io pvc-5e0e47f7-10f3-4bc2-acb7-9f5dd72a26fa \

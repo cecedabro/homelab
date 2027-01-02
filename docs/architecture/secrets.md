@@ -34,7 +34,6 @@ Secrets, they keep running while OpenBao is sealed ([decision](../decisions/0005
 | `scopeo/keys` | `scopeo/scopeo-keys`, `assistant/reader-arr` (reader, hands, `scopeo-copies`) | Radarr, Sonarr and Seerr keys |
 | `assistant/qbittorrent` | `assistant/reader-qbittorrent` | the assistant's reader, hands and `scopeo-copies` |
 | `woodshed/music` | `woodshed/woodshed-music` | Navidrome login and Lidarr key |
-| `nextcloud/nextcloud-admin` | `nextcloud/nextcloud-admin` | Nextcloud admin |
 | `hva/portfolio-db-secret` | `hva/portfolio-db-secret` | portfolio Postgres |
 | `ruilingen/app`, `ruilingen/db` | `ruilingen/ruilingen-app`, `ruilingen/ruilingen-db` | Ruilingen and its database |
 | `ruilingen/test`, `ruilingen/test-db` | `ruilingen-test/ruilingen-test-app`, `ruilingen-test-db` | the test copy |

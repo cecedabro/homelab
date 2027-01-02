@@ -1,5 +1,4 @@
 # Manifests under apps/ that Flux must NOT apply (checked by scripts/check_repo.py). One path per line, reason after #.
 apps/media/jellyfin/pvc-recover.yaml      # one-off helper to recover a PVC
 apps/media/qbittorrent/pvc-recover.yaml   # one-off helper to recover a PVC
-apps/projects/nextcloud/nfs-pvc.yaml         # PV/PVC with immutable fields, applied once by hand
 apps/media/nfs-media/pv-pvc.yaml          # PV/PVC with immutable fields, applied once by hand

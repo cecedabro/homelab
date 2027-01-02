@@ -66,7 +66,6 @@ Plan and next phases: [assistant-plan.md](../assistant-plan.md).
 | `homepage` | Homepage (`home`) | start page with a status dot per app |
 | `atlas` | Homelab atlas | map of everything, built by [scripts/atlas](../../scripts/atlas/README.md); the page itself is not in git |
 | `portainer` | Portainer | web view of the cluster. Has cluster-admin: guard its password |
-| `nextcloud` | Nextcloud | files; SQLite database, admin login from OpenBao |
 
 ## How the media stack clicks together
 

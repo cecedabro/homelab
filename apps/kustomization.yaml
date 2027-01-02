@@ -18,7 +18,6 @@ resources:
   - monitoring/prometheus/alloy-rbac.yaml
   - projects/hva/externalsecret-portfolio-db.yaml
   - media/jellyfin/externalsecret-api.yaml
-  - projects/nextcloud/externalsecret.yaml
   - media/qbittorrent/externalsecret.yaml
   - ruilingen/prod/externalsecret.yaml
   - ruilingen/prod/externalsecret-db.yaml
@@ -86,7 +85,6 @@ resources:
   - platform/network-policies/assistant-hands-web.yaml
   - platform/network-policies/assistant-scopeo-copies.yaml
   - platform/network-policies/monitoring.yaml
-  - platform/network-policies/nextcloud.yaml
   - platform/network-policies/portainer.yaml
   - platform/network-policies/portfolio.yaml
   - platform/network-policies/ruilingen.yaml
@@ -133,7 +131,6 @@ configMapGenerator:
   - {name: readarr-values, namespace: flux-system, files: [values.yaml=media/readarr/values.yaml]}
   - {name: prowlarr-values, namespace: flux-system, files: [values.yaml=media/prowlarr/values.yaml]}
   - {name: jellyfin-values, namespace: flux-system, files: [values.yaml=media/jellyfin/values.yaml]}
-  - {name: nextcloud-values, namespace: flux-system, files: [values.yaml=projects/nextcloud/values.yaml]}
   - {name: portainer-values, namespace: flux-system, files: [values.yaml=platform/portainer/values.yaml]}
   - {name: openbao-values, namespace: flux-system, files: [values.yaml=platform/openbao/values.yaml]}
   - {name: metallb-values, namespace: flux-system, files: [values.yaml=platform/metallb/values.yaml]}

@@ -15,7 +15,13 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
 - **MetalLB on gpu-01**: its two pods there (`metallb-speaker`, `metallb-frr-k8s`) have no toleration for the GPU taint and would not come back after a
   delete. Not urgent: the other five nodes can announce the addresses. Fix: a toleration, or accept five nodes.
 - **HA control plane**: needs 3 etcd servers (2 is worse than 1); convert cp-01 from SQLite to embedded etcd first.
-  Rehearsed 2026-12-24; waits for the new RAM and worker-05.
+  Rehearsed 2026-12-24. New RAM done 2027-01-02. Idea of Cédric (2027-01-02): `k3s-worker-03` and `k3s-worker-04` as the two extra servers, later, once
+  the nodes have proven stable. Then worker-05 is not technically needed. To fix in the plan first:
+  - nine NetworkPolicies allow the API only at `192.168.50.10:6443` (assistant, cert-manager, external-secrets, monitoring, openbao, portainer):
+    add `.14` and `.22` before a second server joins;
+  - etcd snapshots on each server's own disk first, then a copy to the NAS (the NAS hangs on cp-01);
+  - a second CoreDNS pod on another node; `--disable servicelb` on the new servers; no taint on 03 and 04;
+  - repeat the disk test under Longhorn load, also on cp-01; check host firewalls and whether 03 and 04 are on Tailscale.
   Plan: [architecture/cluster.md](architecture/cluster.md). Owner's yes needed (control-plane count, datastore).
 - **NAS**: LVM linear over 4 x 1 TB, no redundancy, data mostly on the first drive, and the USB caddy runs at USB 2.0 speed. Advice so far: two larger
   CMR drives as a mirror, on USB 3. Backups are off-site in B2, media is not.

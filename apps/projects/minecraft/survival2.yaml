@@ -1,9 +1,10 @@
 # Second survival world ("Cedrics Survival 2"). Same recipe as the first two servers (NetherNet, see
 # service-nethernet.yaml) but a plain Deployment instead of the Helm chart, so the TCP probes below are
-# part of the manifest and survive a redeploy. LAN only for now: 192.168.50.115, TCP 19132 + UDP 32000-32019.
-# After the FIRST start /data/server.properties must get two lines (done by hand, they live on the volume):
+# part of the manifest and survive a redeploy. LAN: 192.168.50.115, TCP 19132 + UDP 32000-32019. From outside: port 19134.
+# After the FIRST start /data/server.properties must get three lines (done by hand, they live on the volume):
 #   transport=nethernet
-#   server-udp-ports=192.168.50.115:32000-32019:32000-32019
+#   server-udp-ports=32200-32219:32000-32019
+#   server-public-ip=<public ip of the relay>
 # Undo: remove `- minecraft/survival2.yaml` from apps/kustomization.yaml and delete these objects
 # (`kubectl -n minecraft delete deploy,svc,pvc -l app=minecraft-survival2`; the PVC holds the world).
 apiVersion: v1

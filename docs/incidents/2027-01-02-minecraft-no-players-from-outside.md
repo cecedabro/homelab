@@ -1,8 +1,8 @@
 # Minecraft: nobody outside the home network could join
 
 - **Date noticed:** 2027-01-02 (Cédric: "glitched for quite some time now"); broken since 2026-12-12 at the latest
-- **Status:** Mitigated (survival and creative answer from the internet again; a real join from outside is still to be tested)
-- **Affected:** survival and creative for players outside the home network. Survival 2 never had a way in from outside
+- **Status:** Mitigated (all three servers answer from the internet; a real join from outside is still to be tested)
+- **Affected:** survival and creative for players outside the home network. Survival 2 had no way in from outside before this fix
 - **Noticed by:** Cédric
 
 ## Symptom
@@ -29,10 +29,12 @@ Three things at once:
 - New `apps/projects/minecraft/pi-forward.sh`: a systemd service `minecraft-forward` sets the rules at every boot. Cédric ran `install`.
   It also switched off the two old RakNet relays and already has rules for survival 2 (TCP 19134, UDP 32200-32219).
 - Survival and creative: `server-public-ip=<public ip>` plus `server-udp-ports` without an address, pods restarted, nobody was online.
-- Change rows: [2027-01-02-4 and -5](../changes/changes-2027-01.md).
+- Survival 2 opened too, the same day: two forwards added in the modem (TCP 19134, UDP 32200-32219) and the same kind of setting.
+  The router there is a Ziggo SmartWifi modem, not the Fritz!Box of the older docs.
+- Change rows: [2027-01-02-4, -5 and -6](../changes/changes-2027-01.md).
 
 ## Verification
-`curl http://<public ip>:19132/` and `:19133/` give the server's own 404, five out of five. The UDP part is only proven by a player who joins.
+`curl http://<public ip>:19132/` and `:19133/` give the server's own 404, five out of five; later `:19134/` too, three out of three. The UDP part is only proven by a player who joins.
 
 ## Next time (quick check + fix)
 - `curl -m 5 http://<public ip>:19132/`: 404 = good. Refused = rules on the Pi (`sudo /usr/local/sbin/minecraft-forward status`).
@@ -44,7 +46,7 @@ Three things at once:
 - Rules survive a restart of the Pi: done (the restart itself is not tested).
 - Follow a changing public address automatically, for the players and for `server-public-ip`: proposed.
 - Probe on the public ports: proposed.
-- Survival 2: needs two forwards in the router, then `server-public-ip`: open.
+- Survival 2 from outside: done.
 - Allow-list: Cédric does not want it for now (2027-01-02), so anyone with an Xbox account who finds the address can join.
 
 ## Recurrences

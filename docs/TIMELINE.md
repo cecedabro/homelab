@@ -10,6 +10,7 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 | 2027-01-02 | change [app-change] | Nextcloud removed for good (2027-01-02, Cédric said yes) | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-02-3) |
 | 2027-01-02 | change [network] | Relay Pi: forwarding of the Minecraft ports is a systemd service now and starts at boot, old RakNet relays ... | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-02-4) |
 | 2027-01-02 | change [app-change] | Minecraft survival and creative give players the public address of the relay | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-02-5) |
+| 2027-01-02 | change [network] | Minecraft survival 2 can be reached from outside | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-02-6) |
 | 2027-01-02 | incident | Minecraft: nobody outside the home network could join | [incidents/2027-01-02-minecraft-no-players-from-outside.md](incidents/2027-01-02-minecraft-no-players-from-outside.md) |
 | 2027-01-02 | incident | Nextcloud wrote about 52 GB a day and wore out three SSDs | [incidents/2027-01-02-nextcloud-wears-out-ssds.md](incidents/2027-01-02-nextcloud-wears-out-ssds.md) |
 | 2027-01-02 | incident | Nextcloud service stuck on an old finalizer | [incidents/2027-01-02-service-stuck-on-old-finalizer.md](incidents/2027-01-02-service-stuck-on-old-finalizer.md) |

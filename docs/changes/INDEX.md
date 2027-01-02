@@ -257,6 +257,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-29 | Sous-chef made ready for the internet | [changes-2026-12.md](changes-2026-12.md#2026-12-29-3) |
 | 2026-12-29 | Sous-chef is on the internet | [changes-2026-12.md](changes-2026-12.md#2026-12-29-4) |
 | 2027-01-02 | Relay Pi: forwarding of the Minecraft ports is a systemd service now and starts at boot, old RakNet relays ... | [changes-2027-01.md](changes-2027-01.md#2027-01-02-4) |
+| 2027-01-02 | Minecraft survival 2 can be reached from outside | [changes-2027-01.md](changes-2027-01.md#2027-01-02-6) |
 
 ## [secret]
 

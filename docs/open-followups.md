@@ -32,8 +32,8 @@ So a fresh checkout has them. Keep this short and true; remove a line when it is
   creates the paths).
 - **qBittorrent** sometimes stops moving data for new torrents, cause unknown ([incident](incidents/2026-12-09-qbittorrent-no-traffic.md)). An alert on
   low traffic is proposed.
-- **Minecraft networking**: outside play repaired 2027-01-02, a join from outside is still to be tested; survival 2 needs router forwards, and a changed
-  public address must be set by hand ([incident](incidents/2027-01-02-minecraft-no-players-from-outside.md)). Survival and creative are outside Flux and
+- **Minecraft networking**: outside play repaired 2027-01-02, a join from outside is still to be tested; a changed public
+  address must be set by hand ([incident](incidents/2027-01-02-minecraft-no-players-from-outside.md)). Survival and creative are outside Flux and
   their probes are hand-patched, so never `helm upgrade` them blindly ([README](../apps/projects/minecraft/README.md)).
   Survival 2 shows the way out: a plain Deployment with the probes in git.
 - **Flux `prune`**: still `false` ([decisions/0004-flux-prune-false.md](decisions/0004-flux-prune-false.md)); switching is the owner's call.

@@ -1,5 +1,8 @@
 # Minecraft Bedrock Server — Relay & Pong Fix
 
+> **Old, kept as history.** This describes the RakNet relay from before Bedrock 1.26.52. The relay now works with `pi-forward.sh`, see the
+> [README](README.md). Do **not** run the `helm upgrade` below.
+
 ## Overview
 
 This document covers the full architecture of the Minecraft Bedrock server setup running in the k3s homelab, the BDS RakNet bug encountered in versions 1.26.30.5 and 1.26.31.1, and the workaround implemented in the Pi 2 UDP relay to fix connectivity without waiting for Mojang to patch the server binary.

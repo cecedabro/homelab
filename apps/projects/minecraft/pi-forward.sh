@@ -1,56 +1,107 @@
 #!/usr/bin/env bash
-# Run ON the relay Pi (mom's network) as root: sudo bash pi-forward.sh
-# Forwards the public Minecraft NetherNet ports (arriving via the Fritz!Box) over Tailscale to the
-# MetalLB addresses in the cluster. Needs the Pi to accept cp-01's subnet route:
-#   sudo tailscale set --accept-routes
-# Survival: TCP 19132 + UDP 32000-32019            -> 192.168.50.104 (same ports)
-# Creative: TCP 19133 -> .113:19132, UDP 32100-32119 -> .113:32000-32019
-# Undo: sudo iptables -t nat -F MC-PRE; sudo iptables -t nat -F MC-POST   (or reboot if not persisted)
+# Runs ON the relay Pi as root. Passes the public Minecraft (NetherNet) ports, which arrive through that
+# network's router, over Tailscale to the MetalLB addresses in the cluster.
+#   sudo bash pi-forward.sh install   copy to /usr/local/sbin, start now and at every boot, switch off the old relays
+#   sudo bash pi-forward.sh status    show the rules with their counters
+#   sudo bash pi-forward.sh uninstall take it all away and switch the old relays on again (they are from the RakNet
+#                                     time and do not work with current Minecraft versions)
+# Needs the Pi to accept cp-01's subnet route: sudo tailscale set --accept-routes
+# Public port                            -> server (always TCP 19132 + UDP 32000-32019 there)
+#   TCP 19132, UDP 32000-32019           -> survival   192.168.50.104
+#   TCP 19133, UDP 32100-32119           -> creative   192.168.50.113
+#   TCP 19134, UDP 32200-32219           -> survival 2 192.168.50.115
+# A service and not iptables-persistent, because that would also save (and later restore) Tailscale's own rules.
 set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 
-SURVIVAL=192.168.50.104
-CREATIVE=192.168.50.113
+SERVERS=("192.168.50.104 19132 32000" "192.168.50.113 19133 32100" "192.168.50.115 19134 32200")
+BIN=/usr/local/sbin/minecraft-forward
+UNIT=/etc/systemd/system/minecraft-forward.service
+OLD=(minecraft-relay.service minecraft-relay-creative.service)
+ipt() { iptables -w 10 "$@"; }
 
-echo "Checking the route to the cluster..."
-if ! nc -zv -w3 "$SURVIVAL" 19132; then
-  echo "Cannot reach $SURVIVAL:19132. Run: sudo tailscale set --accept-routes  (and check cp-01 is online)"
-  exit 1
-fi
+remove() {
+  ipt -t nat -D PREROUTING -j MC-PRE 2>/dev/null || true
+  ipt -t nat -D POSTROUTING -j MC-POST 2>/dev/null || true
+  ipt -D FORWARD -j MC-FWD 2>/dev/null || true
+  for c in MC-PRE MC-POST; do ipt -t nat -F $c 2>/dev/null || true; ipt -t nat -X $c 2>/dev/null || true; done
+  ipt -F MC-FWD 2>/dev/null || true
+  ipt -X MC-FWD 2>/dev/null || true
+}
 
-sysctl -w net.ipv4.ip_forward=1
-echo 'net.ipv4.ip_forward=1' > /etc/sysctl.d/99-minecraft-forward.conf
+apply() {
+  remove
+  sysctl -qw net.ipv4.ip_forward=1
+  ipt -t nat -N MC-PRE
+  ipt -t nat -N MC-POST
+  ipt -N MC-FWD
+  local s ip tcp udp i
+  for s in "${SERVERS[@]}"; do
+    read -r ip tcp udp <<<"$s"
+    ipt -t nat -A MC-PRE -p tcp --dport "$tcp" -j DNAT --to-destination "$ip:19132"
+    # one rule per port, so that the mapping stays 1:1
+    for i in $(seq 0 19); do
+      ipt -t nat -A MC-PRE -p udp --dport $((udp + i)) -j DNAT --to-destination "$ip:$((32000 + i))"
+    done
+    # replies must come back through the Pi
+    ipt -t nat -A MC-POST -d "$ip" -o tailscale0 -j MASQUERADE
+    ipt -A MC-FWD -d "$ip" -o tailscale0 -j ACCEPT
+    ipt -A MC-FWD -s "$ip" -i tailscale0 -j ACCEPT
+  done
+  ipt -t nat -A PREROUTING -j MC-PRE
+  ipt -t nat -A POSTROUTING -j MC-POST
+  ipt -I FORWARD -j MC-FWD
+}
 
-# own chains so the script is re-runnable and easy to undo
-iptables -t nat -N MC-PRE 2>/dev/null || true
-iptables -t nat -N MC-POST 2>/dev/null || true
-iptables -t nat -F MC-PRE
-iptables -t nat -F MC-POST
-iptables -t nat -C PREROUTING -j MC-PRE 2>/dev/null || iptables -t nat -A PREROUTING -j MC-PRE
-iptables -t nat -C POSTROUTING -j MC-POST 2>/dev/null || iptables -t nat -A POSTROUTING -j MC-POST
+status() {
+  ipt -t nat -L MC-PRE -n -v
+  ipt -L MC-FWD -n -v
+}
 
-# survival
-iptables -t nat -A MC-PRE -p tcp --dport 19132 -j DNAT --to-destination "$SURVIVAL:19132"
-for p in $(seq 32000 32019); do
-  iptables -t nat -A MC-PRE -p udp --dport "$p" -j DNAT --to-destination "$SURVIVAL:$p"
-done
+install_service() {
+  install -o root -g root -m 755 "$0" "$BIN"
+  cat >"$UNIT" <<UNITEOF
+[Unit]
+Description=Minecraft port forwarding to the homelab
+Wants=network-online.target
+After=network-online.target tailscaled.service
 
-# creative (public port -> internal port, one rule per port so the mapping stays 1:1)
-iptables -t nat -A MC-PRE -p tcp --dport 19133 -j DNAT --to-destination "$CREATIVE:19132"
-for i in $(seq 0 19); do
-  iptables -t nat -A MC-PRE -p udp --dport $((32100 + i)) -j DNAT --to-destination "$CREATIVE:$((32000 + i))"
-done
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=$BIN apply
+ExecStop=$BIN remove
 
-# replies must return through the Pi
-iptables -t nat -A MC-POST -d 192.168.50.0/24 -o tailscale0 -j MASQUERADE
+[Install]
+WantedBy=multi-user.target
+UNITEOF
+  systemctl daemon-reload
+  systemctl enable minecraft-forward.service
+  systemctl restart minecraft-forward.service
+  systemctl disable --now "${OLD[@]}"
+  local s
+  for s in "${SERVERS[@]}"; do
+    timeout 5 bash -c "</dev/tcp/${s%% *}/19132" 2>/dev/null && echo "${s%% *}: reachable" || echo "${s%% *}: NOT reachable"
+  done
+  echo "Service: $(systemctl is-active minecraft-forward), at boot: $(systemctl is-enabled minecraft-forward)"
+  echo "Done."
+}
 
-# the filter table might drop forwarded packets
-iptables -C FORWARD -d 192.168.50.0/24 -j ACCEPT 2>/dev/null || iptables -I FORWARD -d 192.168.50.0/24 -j ACCEPT
-iptables -C FORWARD -s 192.168.50.0/24 -j ACCEPT 2>/dev/null || iptables -I FORWARD -s 192.168.50.0/24 -j ACCEPT
+uninstall_service() {
+  systemctl disable --now minecraft-forward.service || true
+  remove
+  rm -f "$UNIT" "$BIN"
+  systemctl daemon-reload
+  systemctl enable --now "${OLD[@]}"
+  echo "Removed."
+}
 
-# persist across reboots
-if command -v netfilter-persistent >/dev/null; then
-  netfilter-persistent save
-else
-  echo "Not persistent yet: sudo apt install iptables-persistent && sudo netfilter-persistent save"
-fi
-echo "Done."
+[ "$(id -u)" = 0 ] || { echo "Run with sudo."; exit 1; }
+case "${1:-}" in
+  apply) apply ;;
+  remove) remove ;;
+  status) status ;;
+  install) install_service ;;
+  uninstall) uninstall_service ;;
+  *) echo "Usage: $0 install|status|uninstall"; exit 2 ;;
+esac

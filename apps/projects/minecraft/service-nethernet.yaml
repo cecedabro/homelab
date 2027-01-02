@@ -5,7 +5,7 @@
 #   server-udp-ports=<advertised ip>:32000-32019:32000-32019        (external range : internal range)
 # so every address listed there must be reachable for TCP 19132 AND UDP 32000-32019.
 #   LAN (this file):   bedrock 192.168.50.104, creative 192.168.50.113 (MetalLB), same ports on both IPs
-#   Internet (later):  add a second entry with the public address, e.g. `,<public ip>:EXT-EXT:32000-32019`
+#   Internet: `server-public-ip=<public ip>` and `server-udp-ports=EXT-EXT:32000-32019` (a second address in server-udp-ports stops the server)
 # externalTrafficPolicy Cluster: with Local, kube-proxy on cp-01 (the Tailscale subnet router) drops packets that
 # the Pi forwards to these LB IPs, because cp-01 has no local endpoint. Cluster costs the real client source address.
 # The chart's own NodePort services (UDP 30000/30001, RakNet era) are still there for the old relay.

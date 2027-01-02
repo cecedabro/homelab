@@ -167,6 +167,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-31 | Sous-chef: 318 pictures to judge | [changes-2026-12.md](changes-2026-12.md#2026-12-31-2) |
 | 2026-12-31 | Sous-chef 0.16.0 (2026-12-31, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-31-3) |
 | 2027-01-02 | Nextcloud removed for good (2027-01-02, Cédric said yes) | [changes-2027-01.md](changes-2027-01.md#2027-01-02-3) |
+| 2027-01-02 | Minecraft survival and creative give players the public address of the relay | [changes-2027-01.md](changes-2027-01.md#2027-01-02-5) |
 
 ## [incident]
 
@@ -255,6 +256,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-28 | Prowlarr and FlareSolverr go out from the home address again, not through the VPN gateway | [changes-2026-12.md](changes-2026-12.md#2026-12-28-1) |
 | 2026-12-29 | Sous-chef made ready for the internet | [changes-2026-12.md](changes-2026-12.md#2026-12-29-3) |
 | 2026-12-29 | Sous-chef is on the internet | [changes-2026-12.md](changes-2026-12.md#2026-12-29-4) |
+| 2027-01-02 | Relay Pi: forwarding of the Minecraft ports is a systemd service now and starts at boot, old RakNet relays ... | [changes-2027-01.md](changes-2027-01.md#2027-01-02-4) |
 
 ## [secret]
 

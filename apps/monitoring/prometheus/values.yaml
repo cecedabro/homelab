@@ -268,7 +268,6 @@ extraScrapeConfigs: |
           - https://alertmanager.home.cedricschippers.dev/
           - https://longhorn.home.cedricschippers.dev/
           - https://portainer.home.cedricschippers.dev/
-          - https://nextcloud.home.cedricschippers.dev/
           - https://chat.home.cedricschippers.dev/
           - https://agent-status.home.cedricschippers.dev/
           - https://openbao.home.cedricschippers.dev/

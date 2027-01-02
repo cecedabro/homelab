@@ -89,12 +89,6 @@ config:
             href: https://portainer.home.cedricschippers.dev/#!/1/kubernetes/helm/minecraft/minecraft-creative?tab=resources
             description: "Connect via the relay, port 19133 (address in password manager)"
             icon: minecraft
-    - Cloud:
-        - Nextcloud:
-            href: https://nextcloud.home.cedricschippers.dev
-            description: Files, photos & calendar
-            icon: nextcloud
-            siteMonitor: http://192.168.50.108/status.php
     - Projects:
         - Ruilingen:
             href: https://ruilingen.app

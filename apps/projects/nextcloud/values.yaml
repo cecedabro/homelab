@@ -1,3 +1,7 @@
+# Switched off on 2027-01-02: hardly used, and the Mac client made it write about 50 GB a day to the SSDs.
+# All data stays (volume and NAS folder). Switch on again: set this to 1, and put the Homepage tile and the uptime check back.
+replicaCount: 0
+
 nextcloud:
   host: 192.168.50.108
   existingSecret:

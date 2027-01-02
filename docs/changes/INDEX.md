@@ -166,6 +166,7 @@ One table per category: date, one-line summary, link to the row. Format: [README
 | 2026-12-31 | Sous-chef 0.15.0 (2026-12-31, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-31-1) |
 | 2026-12-31 | Sous-chef: 318 pictures to judge | [changes-2026-12.md](changes-2026-12.md#2026-12-31-2) |
 | 2026-12-31 | Sous-chef 0.16.0 (2026-12-31, Cédric said yes) | [changes-2026-12.md](changes-2026-12.md#2026-12-31-3) |
+| 2027-01-02 | Nextcloud removed for good (2027-01-02, Cédric said yes) | [changes-2027-01.md](changes-2027-01.md#2027-01-02-3) |
 
 ## [incident]
 

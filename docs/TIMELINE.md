@@ -7,6 +7,8 @@ Changes link to the row in `docs/changes/`, incidents to their file (or the inci
 |---|---|---|---|
 | 2027-01-02 | change [node] | `k3s-worker-02`, `k3s-worker-04` and `k3s-worker-01` have 20 GB of memory instead of 8 | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-02-1) |
 | 2027-01-02 | change [node] | Apps spread by hand after the memory upgrade | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-02-2) |
+| 2027-01-02 | change [app-change] | Nextcloud removed for good (2027-01-02, Cédric said yes) | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-02-3) |
+| 2027-01-02 | incident | Nextcloud service stuck on an old finalizer | [incidents/2027-01-02-service-stuck-on-old-finalizer.md](incidents/2027-01-02-service-stuck-on-old-finalizer.md) |
 | 2027-01-01 | change [node] | `k3s-worker-03` has 20 GB of memory instead of 8 | [changes-2027-01.md](changes/changes-2027-01.md#2027-01-01-1) |
 | 2026-12-31 | change [app-change] | Sous-chef 0.15.0 (2026-12-31, Cédric said yes) | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-31-1) |
 | 2026-12-31 | change [app-change] | Sous-chef: 318 pictures to judge | [changes-2026-12.md](changes/changes-2026-12.md#2026-12-31-2) |
